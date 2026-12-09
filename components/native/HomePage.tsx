@@ -45,7 +45,7 @@ export default function HomePage({ content, config }: { content: unknown; config
             <p className="hero-lede">{firstSentence(doc.heroText)}</p>
           </div>
           <div className="tool-slot" id="tool">
-            <Detector t={t} defaultText="" />
+            <Detector t={t} />
             {note ? <p className="tool-note"><RichText text={note} /></p> : null}
           </div>
         </Container>

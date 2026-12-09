@@ -37,7 +37,7 @@ input[type=number]:focus-visible{outline:2px solid #8E1B36;outline-offset:1px;bo
 .btn-primary:hover{background:#B92E52}
 .btn-primary:active{background:#9C2544;transform:translateY(1px)}
 .btn-primary:focus-visible{outline:2px solid var(--paper-ink);outline-offset:2px}
-.btn-primary[aria-disabled=true],.btn-primary:disabled{background:#E6C3CC;color:#7A3040;cursor:not-allowed}
+.btn-primary[aria-disabled=true],.btn-primary:disabled{background:#E6C3CC;color:#7A3040;cursor:progress}
 .quiet{display:inline-flex;align-items:center;min-height:24px;padding:0;border:0;background:none;font:400 15px var(--f-body);color:var(--paper-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .quiet:hover{color:#8E1B36;text-decoration-thickness:2px}
 .quiet:focus-visible{outline:2px solid #8E1B36;outline-offset:2px}

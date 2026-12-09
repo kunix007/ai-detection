@@ -1070,13 +1070,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1421,5 +1414,12 @@
       ]
     }
   ],
-  "footerNote": "AI Detection is an independent site run by its owner and is not affiliated with GPTZero, ZeroGPT, Originality.ai, Copyleaks, Detect.ai or any school. A score is a probability estimate, never proof of authorship."
+  "footerNote": "AI Detection is an independent site run by its owner and is not affiliated with GPTZero, ZeroGPT, Originality.ai, Copyleaks, Detect.ai or any school. A score is a probability estimate, never proof of authorship.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

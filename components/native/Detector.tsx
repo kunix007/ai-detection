@@ -13,10 +13,17 @@ export const SAMPLE_TEXT =
   "Moreover, organizations must leverage innovative solutions to optimize their workflows and drive meaningful outcomes. " +
   "By embracing these strategies, teams can unlock new opportunities for growth and achieve lasting success.";
 
-export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: string }) {
+export function Detector({ t }: { t: UiStrings }) {
   const fieldId = useId();
+
   const thresholdId = useId();
-  const [text, setText] = useState(defaultText ?? SAMPLE_TEXT);
+  // The opening example: the source arrives filled with the spec's example
+  // passage, so the first click runs the check. It is ordinary input, scored
+  // only when the visitor presses the button (a result never appears unasked).
+  const initial = t.toolExampleSource;
+  const [text, setText] = useState(initial);
+  const [pristine, setPristine] = useState(initial.trim().length > 0);
+  const [focused, setFocused] = useState(false);
   const [threshold, setThreshold] = useState(40);
   const [phase, setPhase] = useState<Phase>("idle");
   const [progress, setProgress] = useState<ProgressState>({ stage: "download", value: 0 });
@@ -56,7 +63,6 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
   }, [t, text]);
 
   const flagged = result ? result.sentences.filter((sentence) => sentence.score >= threshold) : [];
-  const ready = text.trim().length > 0;
   const working = phase === "working";
   const percent = Math.round(progress.value * 100);
   const stageLabel =
@@ -80,7 +86,17 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
         className="field-input"
         data-tool-input="source"
         value={text}
+        data-pristine={pristine || undefined}
+        onFocus={() => {
+          if (pristine) {
+            setText("");
+            setPristine(false);
+          }
+          setFocused(true);
+        }}
+        onBlur={() => setFocused(false)}
         onChange={(event) => {
+          setPristine(false);
           setText(event.target.value);
           if (message === t.toolErrorEmpty) setMessage("");
           if (phase === "error") setPhase("idle");
@@ -119,7 +135,10 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
             type="button"
             className="quiet"
             data-shipsite-example
-            onClick={() => setText(SAMPLE_TEXT)}
+            onClick={() => {
+              setText(SAMPLE_TEXT);
+              setPristine(false);
+            }}
           >
             {t.toolUseSample}
           </button>
@@ -128,6 +147,7 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
             className="quiet"
             onClick={() => {
               setText("");
+              setPristine(false);
               setResult(null);
               setPhase("idle");
               setMessage("");
@@ -150,13 +170,12 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
         data-action="run"
         aria-disabled={working || undefined}
         aria-busy={working}
-        data-ready={ready}
         onClick={() => {
           if (working) return;
           void run();
         }}
       >
-        {working ? t.toolRunning : ready ? t.toolStart : t.toolStartEmpty}
+        {working ? t.toolRunning : t.toolStart}
       </button>
 
       {working ? (

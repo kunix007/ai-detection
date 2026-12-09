@@ -19,6 +19,7 @@ const primary = {
   toolSheetLine: "Paste your draft. The check runs in this tab; nothing is uploaded.",
   toolLabel: "Text to check",
   toolPlaceholder: "Paste an essay, an email, a story or a whole chapter. Any length.",
+  toolExampleSource: "Paste the draft you want checked. Any length works.",
   toolHint: "Every sentence gets its own score. Anything over the threshold is flagged.",
   toolThresholdLabel: "Flag sentences over",
   toolThresholdUnit: "%",

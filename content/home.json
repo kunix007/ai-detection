@@ -2,7 +2,7 @@
   "title": "AI Detection – Free AI Text Detector, No Sign-Up",
   "description": "Paste any text and see an overall AI-likelihood score plus a sentence-by-sentence view, free and with no sign up. The check runs in your browser, so your text stays on your device.",
   "h1": "AI detection in your browser, free and with no sign up",
-  "heroText": "Paste a draft and read one overall percentage for how likely it is AI-written, then every sentence scored on its own, with the flagged ones highlighted. The check runs on the model your browser downloads, so your text is not sent anywhere and there is no character limit. No account is needed for a result; [plans](/pricing/) only add saved reports, exports and batch checks.",
+  "heroText": "Paste a draft and read one overall percentage for how likely it is AI-written, then every sentence scored on its own. The check runs on the model your browser downloads, so your text is not sent anywhere, and paid [plans](/pricing/), coming soon, only add saved reports, exports and batch checks.",
   "ctas": [
     {
       "label": "Check my text",
@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Paste your draft",
-          "body": "Any length works: an email, an essay, a whole chapter. Nothing is capped, because nothing is counted on a server. Use sample text fills the box so you can see how a result reads before pasting your own, and Clear empties it."
+          "body": "Any length works: an email, an essay, a whole chapter. Nothing is capped, because nothing is counted on a server. The box opens with the sample already in it, so the first click shows how a result reads; Clear empties it for your own draft."
         },
         {
           "title": "Wait for the model to load",
@@ -104,11 +104,11 @@
   "faq": [
     {
       "question": "Is the check free?",
-      "answer": "Yes. Every check in the browser is free, with no character cap on a paste, and it does not ask you to sign in. Paid plans add saved reports, exports and batch checks; they never unlock the score itself, which you get at full depth on the free path."
+      "answer": "Yes. Every check in the browser is free, with no character cap on a paste, and it does not ask you to sign in. They never unlock the score itself, which you get at full depth on the free path."
     },
     {
       "question": "Do I need an account?",
-      "answer": "No. Paste your text and read the result without a sign up or an email address. An account is only needed to buy a plan and keep reports, and you reach it through the header."
+      "answer": "No. Paste your text and read the result without a sign up or an email address. No sign-in stands in front of the free check."
     },
     {
       "question": "Can it tell who wrote a paper?",

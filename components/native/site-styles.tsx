@@ -69,7 +69,7 @@ a{color:inherit}
 .field-number:focus-visible{outline:2px solid #8E1B36;outline-offset:1px;border-color:#8E1B36}
 .control-links{display:flex;align-items:center;gap:22px}
 .btn-primary.submit{display:block;width:100%;min-width:0;min-height:48px;margin-top:18px}
-.btn-primary.submit[data-ready="false"]{background:var(--rose-quiet);color:var(--ink);cursor:not-allowed}
+.btn-primary.submit[data-ready="false"]{background:var(--rose-quiet);color:var(--ink)}
 .btn-primary.submit[data-ready="false"]:hover{background:var(--rose-quiet)}
 .wait{margin-top:18px}
 .wait .stage{font-size:15px;margin:0 0 8px}
