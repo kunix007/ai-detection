@@ -1,0 +1,16 @@
+{
+  "name": "AI Detection",
+  "short_name": "AI Detection",
+  "description": "Paste your draft and get an overall AI-likelihood score plus a flag on every sentence, computed in your own browser. Free, no sign-up, no character cap.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b2b26",
+  "theme_color": "#0b2b26",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

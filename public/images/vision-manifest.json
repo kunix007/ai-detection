@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-09T10:50:28.127Z",
+  "assets": {
+    "/images/closed-laptop.png": {
+      "path": "/images/closed-laptop.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two hands rest on the lid of a closed silver laptop on a plain white surface; ports are visible along the side.",
+      "subjectTags": [
+        "hands",
+        "closed-laptop",
+        "white-surface",
+        "ports"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T10:50:28.127Z",
+      "sourceEtag": "fac334107ceffc57a7d255f161a12152"
+    },
+    "/images/laptop-evening.png": {
+      "path": "/images/laptop-evening.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "An open laptop sits on a wooden desk beside a printed document; sunlight falls on the wall, with chairs and items on the table.",
+      "subjectTags": [
+        "laptop",
+        "desk",
+        "dusk",
+        "printed-document",
+        "chair",
+        "sunlight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T10:50:28.127Z",
+      "sourceEtag": "0f37e1f8b709529fd7c49fd3f2730931"
+    },
+    "/images/marked-draft.png": {
+      "path": "/images/marked-draft.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand holding a green highlighter marks a sentence near the margin of an open printed book, with dense text and a pen visible.",
+      "subjectTags": [
+        "hand",
+        "highlighter",
+        "book",
+        "margin",
+        "printed-text"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T10:50:28.127Z",
+      "sourceEtag": "da77da71f07680298af65242187596d4"
+    },
+    "/images/two-readers.png": {
+      "path": "/images/two-readers.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two people sit on a yellow sofa and look at an open orange folder together; a patterned pillow and plant are visible.",
+      "subjectTags": [
+        "two-people",
+        "document",
+        "reading",
+        "sofa",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-09T10:50:28.127Z",
+      "sourceEtag": "7a2ac907c2656bb5098a4e3cae2a6a49"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-09T10:50:28.127Z"
+  }
+}

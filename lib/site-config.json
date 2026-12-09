@@ -1,0 +1,1425 @@
+{
+  "title": "AI Detection – Free AI Text Detector, No Sign-Up",
+  "description": "Paste your draft and get an overall AI-likelihood score plus a flag on every sentence, computed in your own browser. Free, no sign-up, no character cap.",
+  "brandName": "AI Detection",
+  "domain": "ai-detection.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Detection – Free AI Text Detector, No Sign-Up",
+      "description": "Paste any text and see an overall AI-likelihood score plus a sentence-by-sentence view, free and with no sign up. The check runs in your browser, so your text stays on your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "AI Detector",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "755baa4579bb521b68c503287f1478223734331ab8cb4e9029330f035741f46f",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:8040c354a41b51835a831179feafaee033a2f20ada57095e15e1c0fea452b89c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Detection Pricing – Free Browser Check and Pro Saved Reports",
+      "description": "The browser check is free with no sign up. Pro at $9.99 a month keeps your reports and adds exports and batches; Team adds seats and a shared library for a class.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "dc789eccf491f4d9e197783d306c313d032d9486665c148d7b8b56098bc697f5",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:6a2f06f7afdce2094045a141d2486fed33eb345df8ccf2d02a322c2223c5e760",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Detection – Send a Message About a Result",
+      "description": "Write to AI Detection through the form on this page: the text and the result you expected for a wrong score, billing dates for a paid plan, or a deletion request.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact AI Detection – Send a Message About a Result",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bdcbd3bd92e74573297117fcb4b45dafb07bbed3b2aa15ef8b2ff41abd1cc455",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:41cd5f4d86842708885b3f82816fb103c96840cdc53d7b887dabf46d296b4564",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Detection Privacy Policy – Your Text Stays in Your Browser",
+      "description": "What AI Detection does with your writing: text you paste is scored in your browser and never sent to us. What a saved report, sign-in and Stripe billing store.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "AI Detection Privacy Policy – Your Text Stays in Your Browser",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3ae46e8e400af96767f1458a752a2572beeba732485863b6e2c03aae349cffd7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7247cbefb1e872c48656e83ef3d0cf4d1a87ffd500c5dd5b207cb35f19920773",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Detection Terms of Use – How the Free Detector May Be Used",
+      "description": "The terms for AI Detection: a probability score is an estimate, never proof of authorship, and false positives happen. Accounts, plans, and what counts as acceptable use.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "AI Detection Terms of Use – How the Free Detector May Be Used",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0d50f84fcbc85a3b2457345dd8b3e869ee79752be29772e36163b1e24e69465a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:902e54dc18b41f6fd09e6ad834a47987d024bc74b77f5d8f63782f81744755d6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "AI Detection Cookies Policy – What This Site Stores",
+      "description": "The short list of cookies AI Detection uses: a sign-in session and checkout through the payment provider. A browser check writes no analytics cookie, and here is how to clear them.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "AI Detection Cookies Policy – What This Site Stores",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3f495b1a95a603e4879c3e13829ad24664165b9ec9f41731bb342c17917f89e4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5fbe6e07483432cf583923aa7eecc62a594939352b5c5a7db0fae6ff554de5d7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "AI Detection Refunds – Cancel or Ask for a Refund",
+      "description": "How to cancel an AI Detection plan, when a refund is available, how a billing error is corrected, and what to write to the contact form so it is handled in one reply.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "AI Detection Refunds – Cancel or Ask for a Refund",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "29564c9c24f2657932f5083dfe40e96e81307aac0a4e684cdca0a93aee56e9f4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d52a0e63b8d6e2998e1ec27224e3ca8c2224bbdbf224810f5a241d067d0e69aa",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    }
+  ],
+  "nav": [
+    {
+      "label": "AI Detector",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#0b2b26",
+    "surface": "#143a32",
+    "text": "#eff2ea",
+    "accent": "#d2385e",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "how-it-works"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 66,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0b2b26",
+      "surface": "#143a32",
+      "text": "#eff2ea",
+      "accent": "#d2385e",
+      "secondary": "#9fb2a8",
+      "gradient": {
+        "angle": 150,
+        "from": "#232d2d",
+        "to": "#472f37"
+      },
+      "font": "\"Public Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "headingFont": "\"Spectral\", Georgia, \"Times New Roman\", serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "media": "",
+      "cards": "",
+      "faq": "",
+      "actions": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0.04,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0.7,0.3,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every sentence gets its own number.",
+      "lede": "Paste a draft and see which sentences read as machine-written, scored in your browser with no sign-up and no character cap."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "variant": "首屏：左栏衬线标题与一段说明，右栏是一张纸（工具），两栏顶对齐",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "衬线大标题两到三行，下面一段说明，末尾两枚下划线文字链；标题下留照片位",
+                  "emphasis": "lead",
+                  "motion": "首屏不演动画，文字直接可见"
+                },
+                {
+                  "type": "media",
+                  "variant": "信纸比例的暗调照片，压进桌面，不加相框",
+                  "label": "A hand marking a printed page in the margin",
+                  "span": 12,
+                  "collapse": "hide"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "一张暖白纸：顶部一行衬线小字，字段、控制行与主按钮在同一张纸上，结果在同一张纸的下半页排成正文＋右页边分数列",
+                  "label": "Paste a draft, set the threshold, read the score",
+                  "capability": "browser-ai-detector",
+                  "motion": "结果整块上移 8px 淡入，240ms；分数按句依次出现"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "how it works：左边四步，右边一张傍晚窗边的桌面照",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "四步，序号与正文同字号，不装饰",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "label": "A laptop open on a desk in evening light",
+                  "span": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "分数怎么读：左边四条读法，右边两个人同看一份稿子",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "四条读法，无图标块，小标题下两行正文，卡片只有明度台阶",
+                  "source": "what-the-score-means"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "label": "Two people reading the same printed document",
+                  "span": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "不做什么 与 隐私 并排：左边四条限制，右边两段隐私加一张合上的笔记本",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "四个小标题各带一段，密排",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "两段，第二段后接照片",
+                  "source": "privacy"
+                },
+                {
+                  "type": "media",
+                  "label": "Hands resting on a closed laptop",
+                  "span": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "问答排两列，题用衬线、答在正文，不用分隔线，用间距分组"
+        },
+        {
+          "type": "actions",
+          "variant": "全页唯一收尾动作：下划线文字链 Check my text，指向本页 #check",
+          "label": "Check my text"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "定价首屏：一句给谁看的标题与导语，下面立刻是三个套餐，右侧不放图",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "左对齐 h1 与一段导语；不重复套餐按钮",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "三栏并排：Free / Pro（推荐，唯一强调色带与唯一实心按钮）/ Team；月付与年付由切换控制，大字价是今天要付的",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "每行一项差别，Free/Pro/Team 三列，推荐列轻底色；手机上一行一张带标签的卡",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "variant": "折叠问答，题用衬线小标题",
+            "source": "faq"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "页面底部一行信任信息，小字，不重复上面的数字",
+            "label": "Secure checkout. Cancel anytime; refund terms on the refund page."
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "联系页：左边标题、留言表单与‘写什么’，右边‘多久回’与‘帮不了的事’",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一段，随即是站点的留言表单（data-shipsite-contact）与状态行",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "按主题分行，每条只说该带什么信息",
+                    "source": "what-to-write-about"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "小标题加两三行，说回复渠道与预期",
+                    "source": "how-a-message-is-handled"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "小标题加两三行",
+                    "source": "what-this-site-cannot-help-with"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "法务页：左边正文分节，右边一列本页目录跟着滚",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一句摘要"
+                  },
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "what-happens-during-a-check"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "when-you-sign-in"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "payments"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "your-choices"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "changes-and-contact"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "本页目录，链到各节",
+                    "label": "On this page"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一句摘要"
+                  },
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "who-runs-this-site"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "what-a-score-is"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "accounts-plans-and-billing"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "acceptable-use"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "changes-and-ending-use"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "本页目录",
+                    "label": "On this page"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一句摘要"
+                  },
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "the-check-itself"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "what-this-site-does-store"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "managing-them"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "本页目录",
+                    "label": "On this page"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 与一句摘要"
+                  },
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "cancelling-a-plan"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "when-a-refund-is-available"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "how-to-ask"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "where-the-money-goes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "一个去联系表单的文字链，与退款清单并列",
+                    "label": "Message us about a charge"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "首屏：左栏衬线标题与一段说明，右栏是一张纸（工具），两栏顶对齐",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "衬线大标题两到三行，下面一段说明，末尾两枚下划线文字链；标题下留照片位",
+                    "emphasis": "lead",
+                    "motion": "首屏不演动画，文字直接可见"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "信纸比例的暗调照片，压进桌面，不加相框",
+                    "label": "A hand marking a printed page in the margin",
+                    "span": 12,
+                    "collapse": "hide"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "一张暖白纸：顶部一行衬线小字，字段、控制行与主按钮在同一张纸上，结果在同一张纸的下半页排成正文＋右页边分数列",
+                    "label": "Paste a draft, set the threshold, read the score",
+                    "capability": "browser-ai-detector",
+                    "motion": "结果整块上移 8px 淡入，240ms；分数按句依次出现"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "how it works：左边四步，右边一张傍晚窗边的桌面照",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "四步，序号与正文同字号，不装饰",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "label": "A laptop open on a desk in evening light",
+                    "span": 12
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "分数怎么读：左边四条读法，右边两个人同看一份稿子",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四条读法，无图标块，小标题下两行正文，卡片只有明度台阶",
+                    "source": "what-the-score-means"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "label": "Two people reading the same printed document",
+                    "span": 12
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "不做什么 与 隐私 并排：左边四条限制，右边两段隐私加一张合上的笔记本",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "四个小标题各带一段，密排",
+                    "source": "limits"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "两段，第二段后接照片",
+                    "source": "privacy"
+                  },
+                  {
+                    "type": "media",
+                    "label": "Hands resting on a closed laptop",
+                    "span": 12
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "问答排两列，题用衬线、答在正文，不用分隔线，用间距分组"
+          },
+          {
+            "type": "actions",
+            "variant": "全页唯一收尾动作：下划线文字链 Check my text，指向本页 #check",
+            "label": "Check my text"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "browser-ai-detector",
+      "title": "Sentence-level AI-likelihood check in the browser",
+      "jtbd": "Pasted text becomes one overall AI-likelihood percentage plus a per-sentence percentage, with every sentence above the threshold highlighted and scored, computed in the visitor's browser by a quantized text-classification model.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Text to check",
+          "placeholder": "Paste the draft you want checked. Any length works.",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a 600–2,500 word student essay or report pasted from a word processor"
+          }
+        },
+        {
+          "id": "threshold",
+          "kind": "number",
+          "label": "Highlight threshold (%)",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Overall AI-likelihood, the flagged count, and every sentence with its own score",
+        "description": "The result opens with the line 'Overall AI-likelihood: {P}%' and the line 'Sentences scored: {N}. Flagged: {F} over the {T}% threshold.' Then the pasted text is set sentence by sentence in a two-colum"
+      },
+      "acceptance": [
+        {
+          "id": "four-sentences",
+          "given": {
+            "source": "The committee met on Tuesday to review the proposals. Each member had read the draft in advance. Several points about the budget were raised. The group agreed to meet again next week.",
+            "threshold": "40"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Overall AI-likelihood:"
+            },
+            {
+              "kind": "contains",
+              "value": "Sentences scored: 4"
+            },
+            {
+              "kind": "contains",
+              "value": "over the 40% threshold"
+            }
+          ]
+        },
+        {
+          "id": "five-sentences-threshold-95",
+          "given": {
+            "source": "Writers often revise a paragraph several times before it is finished. A first draft may hold ideas that have not yet found their order. Reading the draft aloud is one way to hear where a sentence loses its footing. A small change to a transition can carry a reader across a difficult turn. The final version rarely resembles the first.",
+            "threshold": "95"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Sentences scored: 5"
+            },
+            {
+              "kind": "contains",
+              "value": "Flagged:"
+            },
+            {
+              "kind": "contains",
+              "value": "over the 95% threshold"
+            }
+          ]
+        },
+        {
+          "id": "eight-sentences-threshold-30",
+          "given": {
+            "source": "The library closes at ten on weeknights. I walked there after dinner with two books to return. The stairs were wet from the rain. A notice on the door said the reading room was closed for repairs. So I sat on the steps and read a chapter instead. Two students were arguing quietly about a seminar. The bus came late and the street was empty. I got home around midnight.",
+            "threshold": "30"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Sentences scored: 8"
+            },
+            {
+              "kind": "contains",
+              "value": "over the 30% threshold"
+            }
+          ]
+        },
+        {
+          "id": "empty-paste",
+          "given": {
+            "source": "",
+            "threshold": "40"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste some text"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The quantized classifier is downloaded once from the site's own files on the first check and then runs inside the visitor's browser. The pasted text is never uploaded and is discarded when the tab clo"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Pasted text becomes one overall AI-likelihood percentage plus a per-sentence percentage, with every sentence above the threshold highlighted and scored, computed in the visitor's browser by a quantized text-classification model."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "1a8a5a44bd841dcdf286487f8791db4d23491f5c00d7fbf4a769709c7b1d8848",
+  "assetPlan": [
+    {
+      "path": "/images/marked-draft.png",
+      "subject": "A hand marking a sentence in the margin of a printed page",
+      "purpose": "",
+      "alt": "A hand holding a pen over a printed page, marking a sentence in the margin",
+      "source": "https://images.pexels.com/photos/6958526/pexels-photo-6958526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/",
+      "license": "pexels-license",
+      "attribution": "kaboompics via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "On the home's left column under the headline, cropped to a 3:2 letterbox and pushed down two steps of brightness so it reads as part of the dark desk rather tha",
+      "shape": "3:2 letterbox, corners squared to the page radius"
+    },
+    {
+      "path": "/images/laptop-evening.png",
+      "subject": "A laptop open on a desk in evening light with a printed draft beside it",
+      "purpose": "",
+      "alt": "An open laptop on a wooden desk at dusk, a printed document lying beside it",
+      "source": "https://images.pexels.com/photos/3847603/pexels-photo-3847603.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/modern-freelance-workplace-with-laptop-on-wooden-table-3847603/",
+      "license": "pexels-license",
+      "attribution": "ready made via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as the section's right-hand figure, dark enough to sit on the pine field, 6px corners, one line of caption at 14px underneath; it is the section's aside, ne",
+      "shape": "3:2 rectangle, corners at the page radius",
+      "caption": "A laptop and a printed draft on the same desk, late in the day."
+    },
+    {
+      "path": "/images/two-readers.png",
+      "subject": "Two people reading the same printed document at a table",
+      "purpose": "",
+      "alt": "Two people at a table looking at the same printed document",
+      "source": "https://images.pexels.com/photos/7845230/pexels-photo-7845230.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/2-women-sitting-on-yellow-chair-7845230/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "what-the-score-means",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Right-hand aside beside the four reading notes, cropped to 4:3, dimmed and warmed so it belongs to the same desk; caption at 14px, no frame.",
+      "shape": "4:3 rectangle, corners at the page radius",
+      "caption": "One document, read by two people at once."
+    },
+    {
+      "path": "/images/closed-laptop.png",
+      "subject": "Hands resting on a closed laptop",
+      "purpose": "",
+      "alt": "Two hands resting on the lid of a closed laptop on a desk",
+      "source": "https://images.pexels.com/photos/5474290/pexels-photo-5474290.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-5474290/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "privacy",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A quiet full-width picture under the privacy paragraph in the narrow right-hand column, dimmed to the desk's tone, caption beneath at 14px; it is the last pictu",
+      "shape": "wide rectangle, corners at the page radius",
+      "caption": "Two hands on a closed lid, the draft already checked."
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/first-month-price.svg",
+      "subject": "First-month price",
+      "purpose": "",
+      "alt": "First-month price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "First-month price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/checks.svg",
+      "subject": "Checks",
+      "purpose": "",
+      "alt": "Checks",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Checks",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/documents.svg",
+      "subject": "Documents",
+      "purpose": "",
+      "alt": "Documents",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Documents",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/files-in-one-batch.svg",
+      "subject": "Files in one batch",
+      "purpose": "",
+      "alt": "Files in one batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Files in one batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/stored-reports.svg",
+      "subject": "Stored reports",
+      "purpose": "",
+      "alt": "Stored reports",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Stored reports",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/report-exports-pdf-or-docx.svg",
+      "subject": "Report exports (PDF or DOCX)",
+      "purpose": "",
+      "alt": "Report exports (PDF or DOCX)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Report exports (PDF or DOCX)",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/shareable-report-link.svg",
+      "subject": "Shareable report link",
+      "purpose": "",
+      "alt": "Shareable report link",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Shareable report link",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/seats-on-one-library.svg",
+      "subject": "Seats on one library",
+      "purpose": "",
+      "alt": "Seats on one library",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Seats on one library",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/disputed-report-reviewed-by-a-person.svg",
+      "subject": "Disputed report reviewed by a person",
+      "purpose": "",
+      "alt": "Disputed report reviewed by a person",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Disputed report reviewed by a person",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-the-check-runs.svg",
+      "subject": "Where the check runs",
+      "purpose": "",
+      "alt": "Where the check runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where the check runs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#0B2B26;--surface:#143A32;--text:#EFF2EA;--secondary:#9FB2A8;--accent:#D2385E;--on-accent:#FFFFFF;--paper:#F8F7F1;--paper-ink:#17231F;--paper-muted:#55665E;--paper-edge:#C9CDC2;--accent-ink:#8E1B36;--flag-tint:rgba(210,56,94,.12);--page:1200px;--measure:66ch;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:104px;--r-page:6px;--r-ctl:8px;--dur:240ms;--ease:cubic-bezier(.2,.7,.3,1);--f-display:\"Spectral\",Georgia,\"Times New Roman\",serif;--f-body:\"Public Sans\",system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}\nh1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}\nh1{font-size:clamp(32px,3.2vw,44px);line-height:1.08}\nh2{font-size:30px;line-height:1.15}\nh3{font-size:19px;line-height:1.35}\np,li,figcaption{text-wrap:pretty}\np{margin:0 0 var(--s4)}\na{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}\na:hover{text-decoration-thickness:2px}\na:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}\n.wrap{max-width:var(--page);margin:0 auto;padding:0 var(--s6)}\n.lead{font-size:19px;line-height:1.55;color:var(--text);max-width:var(--measure)}\n.prose p{max-width:var(--measure)}\n.site-head{display:flex;align-items:center;gap:var(--s5);height:72px;max-width:var(--page);margin:0 auto;padding:0 var(--s6)}\n.brand{display:flex;align-items:center;gap:var(--s3);font-weight:600;text-decoration:none;color:var(--text)}\n.nav{display:flex;gap:var(--s5);margin-left:var(--s6)}\n.nav a{font-size:15px;text-decoration:none;color:var(--secondary)}\n.nav a:hover,.nav a[aria-current=page]{color:var(--text);text-decoration:underline}\n.sheet{background:var(--paper);color:var(--paper-ink);border-radius:var(--r-page);padding:var(--s6);font-size:16px}\n.sheet a{color:var(--paper-ink)}\n.sheet a:hover{color:var(--accent-ink)}\n.sheet-line{font-family:var(--f-display);font-size:17px;color:var(--paper-muted);margin:0 0 var(--s5)}\n.field-label{display:block;font-size:14px;font-weight:600;margin:0 0 var(--s2)}\n.field-hint{font-size:14px;color:var(--paper-muted);margin:var(--s2) 0 0}\ntextarea{width:100%;min-height:132px;resize:vertical;border:1px solid var(--paper-edge);border-radius:var(--r-ctl);padding:14px 16px;font:400 16px/1.6 var(--f-body);color:var(--paper-ink);background:#FFFFFF}\ntextarea:hover{border-color:#8C9184}\ntextarea:focus-visible{outline:2px solid var(--accent-ink);outline-offset:1px;border-color:var(--accent-ink)}\ninput[type=number]{width:88px;height:44px;border:1px solid var(--paper-edge);border-radius:var(--r-ctl);padding:0 12px;font:600 16px var(--f-body);color:var(--paper-ink);background:#FFFFFF;appearance:textfield;-moz-appearance:textfield}\ninput[type=number]:hover{border-color:#8C9184}\ninput[type=number]:focus-visible{outline:2px solid var(--accent-ink);outline-offset:1px;border-color:var(--accent-ink)}\n.controls{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);margin-top:var(--s5)}\n.slider-legend{font-size:15px}\n.btn-primary{height:48px;min-width:200px;padding:0 var(--s5);border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font:600 16px var(--f-body);cursor:pointer;transition:background var(--dur) var(--ease),transform 90ms var(--ease)}\n.btn-primary:hover{background:#B92E52}\n.btn-primary:active{background:#9C2544;transform:translateY(1px)}\n.btn-primary:focus-visible{outline:2px solid var(--paper-ink);outline-offset:2px}\n.btn-primary[aria-disabled=true],.btn-primary:disabled{background:#E6C3CC;color:#7A3040;cursor:not-allowed}\n.quiet{display:inline-flex;align-items:center;min-height:24px;padding:0;border:0;background:none;font:400 15px var(--f-body);color:var(--paper-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}\n.quiet:hover{color:var(--accent-ink);text-decoration-thickness:2px}\n.quiet:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}\n.stage{font-size:15px;margin:0 0 var(--s2)}\n.bar{height:6px;border-radius:3px;background:#DFE2D8;overflow:hidden}\n.bar>span{display:block;height:100%;background:var(--accent);width:38%;transition:width var(--dur) var(--ease)}\n.result{margin-top:var(--s6)}\n.verdict{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s4);margin-bottom:var(--s4)}\n.verdict-num{font-family:var(--f-display);font-size:56px;line-height:.95;font-weight:600}\n.verdict-tally{font-size:15px;color:var(--paper-muted);margin:0}\n.doc{display:grid;grid-template-columns:minmax(0,1fr) 68px;column-gap:var(--s4);row-gap:var(--s2)}\n.s-text{grid-column:1;font-family:var(--f-display);font-size:17px;line-height:1.55;padding:2px 0}\n.s-score{grid-column:2;justify-self:end;font-size:14px;font-variant-numeric:tabular-nums;color:var(--paper-muted);padding-top:5px}\n.s--flag .s-text{background:var(--flag-tint);border-left:3px solid var(--accent);padding-left:9px;margin-left:-12px}\n.s--flag .s-score{color:var(--accent-ink);font-weight:600}\n.glimpse{font-size:14px;color:var(--paper-muted);margin:var(--s5) 0 0}\n.photo{width:100%;height:auto;display:block;border-radius:var(--r-page);object-fit:cover;filter:saturate(.94) contrast(1.02)}\nfigcaption{font-size:14px;color:var(--secondary);margin-top:var(--s2)}\n.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s8)}\n.faq dt{font-family:var(--f-display);font-size:19px;font-weight:600;margin-bottom:var(--s2)}\n.faq dd{margin:0;color:#D8DED6;font-size:16px}\n.foot{padding:var(--s8) 0;color:var(--secondary);font-size:14px}\n.foot a{color:var(--secondary)}\n@media (max-width:900px){.wrap,.site-head{padding:0 var(--s4)}h1{font-size:34px}h2{font-size:26px}.cols,.faq{grid-template-columns:1fr;display:block}.hero-photo{display:none}.btn-primary{width:100%;min-width:0}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "browser-ai-detector"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/marked-draft.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "AI Detector",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Trust and legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Detection is an independent site run by its owner and is not affiliated with GPTZero, ZeroGPT, Originality.ai, Copyleaks, Detect.ai or any school. A score is a probability estimate, never proof of authorship."
+}

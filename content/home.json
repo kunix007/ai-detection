@@ -1,0 +1,213 @@
+{
+  "title": "AI Detection – Free AI Text Detector, No Sign-Up",
+  "description": "Paste any text and see an overall AI-likelihood score plus a sentence-by-sentence view, free and with no sign up. The check runs in your browser, so your text stays on your device.",
+  "h1": "AI detection in your browser, free and with no sign up",
+  "heroText": "Paste a draft and read one overall percentage for how likely it is AI-written, then every sentence scored on its own, with the flagged ones highlighted. The check runs on the model your browser downloads, so your text is not sent anywhere and there is no character limit. No account is needed for a result; [plans](/pricing/) only add saved reports, exports and batch checks.",
+  "ctas": [
+    {
+      "label": "Check my text",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plans add",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the sentence-level check works",
+      "body": "The detector reads the text you paste and returns two things: an overall percentage and a per-sentence percentage for every sentence in it. It needs a recent desktop browser such as Chrome or Edge, because the model itself is downloaded once and then runs on your machine.",
+      "steps": [
+        {
+          "title": "Paste your draft",
+          "body": "Any length works. There is no character counter that stops you, because nothing is sent to a server to be counted."
+        },
+        {
+          "title": "Wait for the model to load",
+          "body": "The first check downloads the quantized classifier to your browser and is the slowest one; later checks reuse it."
+        },
+        {
+          "title": "Read the scores",
+          "body": "A single overall percentage sits above the text, and each sentence carries its own number, with the ones above the threshold highlighted."
+        },
+        {
+          "title": "Choose a second opinion where it matters",
+          "body": "A flagged sentence is a prompt to look again, not a verdict. Compare the wording against your own draft, and read [why a human text gets flagged](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection) before you act on a score."
+        }
+      ]
+    },
+    {
+      "id": "what-the-score-means",
+      "title": "Reading the overall and per-sentence scores",
+      "body": "The number is a probability score from a text classifier: how much the writing resembles the patterns the model learned as machine-generated, not a measurement of who typed it. Treat a high sentence as a place to re-read, and a low one as no proof either way.",
+      "items": [
+        {
+          "title": "One overall figure",
+          "body": "It summarizes the whole paste, so a single flagged paragraph in a long essay can be hidden inside it."
+        },
+        {
+          "title": "A number per sentence",
+          "body": "The sentence-level view is where you decide what to rewrite: a flag on one paragraph tells you more than the total does."
+        },
+        {
+          "title": "False positives happen",
+          "body": "People report being flagged on their own writing, and the rate is higher for writers working in a second language or with a predictable style, which the [encyclopaedia entry on the field](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection) documents."
+        },
+        {
+          "title": "A second opinion is fair",
+          "body": "If a human-written passage comes back high, a plain explanation of how you wrote it, and a second reading by a person, matters more than the percentage."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this detector does not do",
+      "body": "It checks pasted text only, it cannot tell you who wrote a document, and it is not evidence for an accusation. The free check is also the whole free product: nothing is held back behind a sign-in.",
+      "items": [
+        {
+          "title": "Text only, for now",
+          "body": "Document upload is not in this version; today you paste what you want checked, and a scanned image or a screenshot is not read."
+        },
+        {
+          "title": "No promises about accuracy",
+          "body": "This site publishes no accuracy figure, because none has been measured on its own model yet. Treat every score as a signal, not a result."
+        },
+        {
+          "title": "Not a plagiarism checker",
+          "body": "It looks at patterns in the writing, not at other documents, so a copied passage it finds unremarkable will still be copied."
+        },
+        {
+          "title": "No character cap to work around",
+          "body": "[GPTZero's pricing page](https://gptzero.me/pricing) caps a free paste at 10,000 characters and [ZeroGPT's](https://www.zerogpt.com/pricing) at 15,000, both as of 9 December 2026; here the length is not cut, because the work happens on your own machine."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy: your text stays on your device",
+      "body": "The paste is processed inside the page on your computer. No copy is uploaded to a server, and the site owner never receives or reads what you check; closing the tab discards it.",
+      "items": [
+        {
+          "title": "No account, no record of the text",
+          "body": "You do not sign in to get a result, and the site keeps no copy of what you pasted."
+        },
+        {
+          "title": "Saved reports are a paid choice",
+          "body": "A report you ask to save is stored under your account so you can reopen it; the [pricing page](/pricing/) says which plans include that."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the check free?",
+      "answer": "Yes. Every check in the browser is free, with no character cap on a paste, and it does not ask you to sign in. Paid plans add saved reports, exports and batch checks; they never unlock the score itself, which you get at full depth on the free path."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Paste your text and read the result without a sign up or an email address. An account is only needed to buy a plan and keep reports, and you reach it through the header."
+    },
+    {
+      "question": "Can it tell who wrote a paper?",
+      "answer": "No. An AI checker estimates how much a passage resembles machine-generated writing, and it cannot establish authorship. Use it on your own draft to decide what to revise, and never as proof that a particular person cheated."
+    },
+    {
+      "question": "Will my essay be uploaded or stored?",
+      "answer": "It will not be uploaded. The text is scored inside your browser, and nobody at AI Detection receives it. If you later pay to save a report, that saved copy is the only one that exists, and you can delete it."
+    },
+    {
+      "question": "Why did my own paragraph get flagged?",
+      "answer": "Short paragraphs, heavy use of formulaic transitions and writing by people in a second language are all common sources of false positives. Reread the flagged sentences, revise where the phrasing is genuinely generic, and get a second opinion before you change anything you are happy with."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "It is built for a recent desktop browser such as Chrome or Edge, which can hold the model in memory. On a phone the page may load but the check can fail, so use a computer when the result matters."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Detection",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "AI Detection",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "AI Detection",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "A recent desktop browser such as Chrome or Edge",
+        "url": "https://site.example/",
+        "description": "A free AI text detector that scores a pasted piece of writing overall and sentence by sentence inside the visitor's browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the check free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every check in the browser is free, with no character cap on a paste, and it does not ask you to sign in. Paid plans add saved reports, exports and batch checks; they never unlock the score itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Paste your text and read the result without a sign up or an email address. An account is only needed to buy a plan and keep reports."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it tell who wrote a paper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. An AI checker estimates how much a passage resembles machine-generated writing, and it cannot establish authorship. Use it on your own draft and never as proof that a person cheated."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my essay be uploaded or stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It will not be uploaded. The text is scored inside your browser, and nobody at AI Detection receives it. A report you pay to save is the only copy that exists, and you can delete it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is built for a recent desktop browser such as Chrome or Edge. On a phone the page may load but the check can fail."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

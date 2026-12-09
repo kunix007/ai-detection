@@ -1,0 +1,293 @@
+{
+  "title": "AI Detection Pricing – Free Browser Check and Pro Saved Reports",
+  "description": "The browser check is free with no sign up. Pro at $9.99 a month keeps your reports and adds exports and batches; Team adds seats and a shared library for a class.",
+  "h1": "AI Detection pricing",
+  "heroText": "These plans are for people who already run the free in-browser check and want the result kept, exported or shared: a student handing in a draft, a teacher or teaching assistant grading a class, two or three co-authors on one paper. Pick the plan that matches how many reports you keep and how many files you handle at once.",
+  "ctas": [
+    {
+      "label": "Start Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Team",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "team",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Prices are in US dollars. The monthly and yearly views bill the same plans at different periods, and the yearly view charges once for the year; the billing toggle opens on monthly and the yearly figures sit behind it.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. An overall score and every flagged sentence, with no character cap and no sign up. Checks run on your own device, so the free path finishes the whole job."
+        },
+        {
+          "title": "Pro — Recommended",
+          "body": "$4.99 for the first month, then $9.99 a month. 5,000 checks, 100 documents and 100 stored reports a month, exports as PDF or DOCX, one shareable link per report, 10 files a batch, 1 seat."
+        },
+        {
+          "title": "Team",
+          "body": "$19.99 a month. 20,000 checks, 400 documents, 500 stored reports and 200 exports a month, 50 files a batch, 3 seats on one shared library, and a disputed flag reviewed by a person within one working day."
+        },
+        {
+          "title": "Pro — yearly",
+          "body": "$8.25 a month, billed $99 a year, save 17% against twelve monthly payments. The same Pro limits as the monthly plan; it suits a student who will check drafts through several terms."
+        },
+        {
+          "title": "Team — yearly",
+          "body": "$16.58 a month, billed $199 a year, save 17% against twelve monthly payments. The same Team limits, for a class or a group that keeps one library across a school year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per difference; everything not listed here is identical between the plans.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro",
+          "Team"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9.99 a month ($99 a year)",
+              "$19.99 a month ($199 a year)"
+            ]
+          },
+          {
+            "cells": [
+              "First-month price",
+              "—",
+              "$4.99 for new customers, then $9.99",
+              "—"
+            ]
+          },
+          {
+            "cells": [
+              "Checks",
+              "The whole pasted text, no cap",
+              "5,000 a month",
+              "20,000 a month"
+            ]
+          },
+          {
+            "cells": [
+              "Documents",
+              "1 per check",
+              "100 a month",
+              "400 a month"
+            ]
+          },
+          {
+            "cells": [
+              "Files in one batch",
+              "1",
+              "10",
+              "50"
+            ]
+          },
+          {
+            "cells": [
+              "Stored reports",
+              "0",
+              "100",
+              "500"
+            ]
+          },
+          {
+            "cells": [
+              "Report exports (PDF or DOCX)",
+              "0",
+              "100 a month",
+              "200 a month"
+            ]
+          },
+          {
+            "cells": [
+              "Shareable report link",
+              "Not included",
+              "1 per report",
+              "1 per report"
+            ]
+          },
+          {
+            "cells": [
+              "Seats on one library",
+              "1",
+              "1",
+              "3"
+            ]
+          },
+          {
+            "cells": [
+              "Disputed report reviewed by a person",
+              "Not included",
+              "Not included",
+              "Within one working day, by email"
+            ]
+          },
+          {
+            "cells": [
+              "Where the check runs",
+              "Your browser",
+              "Your browser",
+              "Your browser"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Three things decide most purchases here: what is charged today, how a plan ends, and who can be reached when something goes wrong. A hosted payment provider takes every payment, so this site never sees your card. If a charge still looks wrong, the [contact form](/contact/) reaches the person who can fix it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the first month of Pro cost?",
+      "answer": "$4.99 for new customers, then $9.99 a month. The offer ends January 15, 2027, and after that a new subscription starts at $9.99 a month."
+    },
+    {
+      "question": "Can I cancel at any time?",
+      "answer": "Yes. Cancel from your account settings and the plan runs to the end of the period you already paid for, then drops to Free. Reports you already exported stay openable, read-only."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Write through the [contact form](/contact/) with the email on the account and the date of the charge. Refund eligibility, process and timing are set out on the [refund page](/refund/), and the hosted checkout states any tax."
+    },
+    {
+      "question": "Why is the yearly plan cheaper?",
+      "answer": "Pro is $99 a year, which is $8.25 a month and saves 17% against twelve monthly payments of $9.99. The yearly charge is taken once, at checkout."
+    },
+    {
+      "question": "What happens when I reach a limit?",
+      "answer": "The check in front of you still finishes, and the page shows which limit was reached and when it resets for the month. You can keep checking pasted text on Free the whole time."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Detection",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/",
+        "url": "https://site.example/pricing/",
+        "name": "AI Detection pricing",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Product",
+        "@id": "https://site.example/pricing/#pro",
+        "name": "AI Detection Pro",
+        "description": "Saved reports, exports and batch checks on top of the free in-browser AI text check.",
+        "brand": {
+          "@id": "https://site.example/#organization"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "priceValidUntil": "2027-01-15",
+            "availability": "https://schema.org/InStock"
+          },
+          {
+            "@type": "Offer",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.99",
+              "priceCurrency": "USD",
+              "billingDuration": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitCode": "MON"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "99",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "99",
+              "priceCurrency": "USD",
+              "billingDuration": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitCode": "ANN"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does the first month of Pro cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "$4.99 for new customers, then $9.99 a month. The offer ends January 15, 2027."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel at any time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel from your account settings and the plan runs to the end of the period you already paid for, then drops to Free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact form with the email on the account and the date of the charge. Eligibility, process and timing are set out on the refund page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the yearly plan cheaper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro is $99 a year, which is $8.25 a month and saves 17% against twelve monthly payments of $9.99."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

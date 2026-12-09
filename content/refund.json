@@ -1,0 +1,109 @@
+{
+  "title": "AI Detection Refunds – Cancel or Ask for a Refund",
+  "description": "How to cancel an AI Detection plan, when a refund is available, how a billing error is corrected, and what to write to the contact form so it is handled in one reply.",
+  "h1": "Refunds and cancellation",
+  "heroText": "A paid plan can be cancelled by its holder at any time, and a charge that should not have happened can be refunded. This page says when each applies, what to include in the request, and where the money goes back to.",
+  "ctas": [
+    {
+      "label": "Write to us about a charge",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See the plans and their billing periods",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling-a-plan",
+      "title": "Cancelling a plan",
+      "body": "Cancelling stops the next charge. The plan stays usable until the end of the period you have already paid for, so a monthly plan cancelled halfway through the month keeps working until that month ends.",
+      "items": [
+        {
+          "title": "How it is done",
+          "body": "Cancellation is part of the account's billing settings on the [pricing page](/pricing/). Nothing needs to be posted or spoken to a person, and no cancellation fee applies."
+        },
+        {
+          "title": "A yearly plan",
+          "body": "A yearly plan cancelled part-way through runs to the end of the year that was paid for and then stops. The unused months are not charged again; they are also not converted into a second refund unless the request falls inside the window below."
+        },
+        {
+          "title": "After it ends",
+          "body": "Saved reports stay readable until the paid period ends. After that the account drops to the free checker, which needs no sign in and keeps nothing."
+        }
+      ]
+    },
+    {
+      "id": "when-a-refund-is-available",
+      "title": "When a refund is available",
+      "body": "A request made within fourteen days of the first charge for a plan is refunded in full, provided the plan's paid checks have not been used. Beyond fourteen days, refunds are given where the charge was wrong rather than where the plan was simply not needed.",
+      "items": [
+        {
+          "title": "Charged twice or charged after cancelling",
+          "body": "A duplicate charge and a charge made after a confirmed cancellation are refunded in full, whenever they are noticed. Send the receipt date and the amount."
+        },
+        {
+          "title": "A plan that does not do what it said",
+          "body": "If a paid feature is not delivered, tell us what was missing. Where it cannot be delivered, the charge for that period is refunded."
+        },
+        {
+          "title": "What is not refunded",
+          "body": "A period in which the plan's checks were used is not refunded because the plan was larger than needed. The free checker stays open before a purchase, and the [terms page](/terms/) explains why a score is never a guarantee."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Every request comes through the form on the [contact page](/contact/), which reaches the owner directly. Include the receipt date, the amount, the plan name and one sentence on what went wrong.",
+      "items": [
+        {
+          "title": "What happens next",
+          "body": "The request is checked against the payment provider's record of the charge, and the answer comes back in a reply."
+        },
+        {
+          "title": "Nothing to send but facts",
+          "body": "No card numbers, no screenshots of a bank statement and no proof of identity are needed for a refund; the charge record already identifies the buyer."
+        },
+        {
+          "title": "A charge noticed months later",
+          "body": "A charge noticed months later is still worth reporting. A wrong charge is corrected whenever it surfaces."
+        }
+      ]
+    },
+    {
+      "id": "where-the-money-goes",
+      "title": "Where the money goes",
+      "body": "A refund goes back to the card that paid, through the payment provider, because AI Detection never holds the card details itself. The provider, not this site, controls how long the credit takes to appear on a statement.",
+      "items": [
+        {
+          "title": "Plan access after a refund",
+          "body": "A refunded plan ends when the refund is issued rather than at the end of the period, since the period has been paid back."
+        },
+        {
+          "title": "Questions about a refund already made",
+          "body": "Write again through the [contact page](/contact/) with the date of the original request. The [privacy policy](/privacy/) says what is stored about a purchase once a plan is over."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "AI Detection Refunds and Cancellation",
+    "url": "https://site.example/refund/",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Detection",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detection",
+      "url": "https://site.example/"
+    }
+  }
+}

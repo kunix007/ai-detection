@@ -1,0 +1,24 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-09 · 首页那张工具纸（.sheet）的运行前状态只有：一行衬线小字、Text to check 文本域与提示、控制行（阈值 + Use sample text + Clear）、以及独占一行占满纸内宽（约 571px）的 48px 玫瑰红主按钮；任何示例分数、占位条、假结果都不许在运行前出现。 — why: 首屏从未被浏览器渲染过，设计师只能按测量定死几何；把主按钮做成整宽提交条既满足"同组按钮同尺寸/不占满一列"的重复原则，也让"纸上唯一的实心色块"这一签名立住。谁要改回 200px 右对齐的小按钮，先量一遍 571px 控制行里它是否孤零零悬在第二行。 (from run_43920070-4cc-design)
+- 2026-12-09 · The site's design is "页边批注 / margin audit": a deep pine field (#0B2B26) with one warm-white sheet (#F8F7F1) as the tool, results typeset as the visitor's own sentences with their scores in a 68px right-hand margin (rose  — why: The only structural advantage over GPTZero/ZeroGPT is the per-sentence score, so the page's composition is that score column; a dashboard or a "98% AI" verdict page was rejected because it either matches the competitors or contradicts the copy that a score is  (from run_43920070-4cc-design)
+
+## Open issues
+- 2026-12-09 · The home first-screen render could not be drawn in this run: the owner's Cloudflare browser had spent its daily allowance (owner_browser_unavailable:daily_allowance_spent), so neither render_draft nor any visual QA of th — why: Every later stage must re-check the first screen in a real browser before trusting the layout: the sheet's height against the 900px fold, the 390px stacking, and the result's margin column were designed but never seen rendered. (from run_43920070-4cc-design)
+
+## Lessons
+_(none yet)_

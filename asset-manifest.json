@@ -1,0 +1,21 @@
+{
+  "available": [
+    "/images/closed-laptop.png",
+    "/images/laptop-evening.png",
+    "/images/marked-draft.png",
+    "/images/two-readers.png",
+    "/images/vision-manifest.json",
+    "/images/entities/price.svg",
+    "/images/entities/first-month-price.svg",
+    "/images/entities/checks.svg",
+    "/images/entities/documents.svg",
+    "/images/entities/files-in-one-batch.svg",
+    "/images/entities/stored-reports.svg",
+    "/images/entities/report-exports-pdf-or-docx.svg",
+    "/images/entities/shareable-report-link.svg",
+    "/images/entities/seats-on-one-library.svg",
+    "/images/entities/disputed-report-reviewed-by-a-person.svg",
+    "/images/entities/where-the-check-runs.svg"
+  ],
+  "missing": []
+}
