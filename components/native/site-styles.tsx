@@ -76,6 +76,7 @@ a{color:inherit}
 .wait-note{font-size:14px;color:var(--paper-muted,#55665E);margin:10px 0 0}
 .tool-error{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;padding:10px 12px;border-radius:var(--r-ctl,8px);background:rgba(210,56,94,.1);border-left:3px solid var(--accent,#D2385E);color:#7A2137;font-size:15px}
 .sheet .quiet{color:var(--paper-ink,#17231F)}
+.sheet-credit{margin-left:auto;font-size:12.5px;line-height:1.3;color:var(--paper-muted,#55665E);max-width:15em;text-align:right}
 .sheet .doc{display:flex;flex-direction:column;gap:2px;margin-top:20px}
 .sheet .s-row{display:grid;grid-template-columns:minmax(0,1fr) 64px;column-gap:16px;align-items:start;padding:3px 0}
 .sheet .s-row .s-text{grid-column:auto;font-family:Spectral,Georgia,serif;font-size:17px;line-height:1.55;overflow-wrap:anywhere}
@@ -101,13 +102,25 @@ a{color:inherit}
 
 /* plans */
 .plans{align-items:stretch}
+.billing-switch{display:inline-flex;gap:4px;padding:4px;margin:0 0 22px;border-radius:999px;background:rgba(248,247,241,.10)}
+.billing-switch button{appearance:none;border:0;background:transparent;color:var(--paper,#F8F7F1);font:inherit;font-size:.9375rem;font-weight:600;min-height:44px;padding:0 22px;border-radius:999px;cursor:pointer}
+.billing-switch button:hover{background:rgba(248,247,241,.18)}
+.billing-switch button:active{background:rgba(248,247,241,.28)}
+.billing-switch button[aria-pressed="true"]{background:var(--paper,#F8F7F1);color:#0B2B26}
+.billing-switch button:focus-visible{outline:3px solid var(--accent,#D2385E);outline-offset:2px}
+.plan-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));align-items:stretch}
+.plan-grid[hidden]{display:none}
 .plan{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:var(--r-page,16px);background:var(--surface-alt,#0F332C);color:var(--paper,#F8F7F1)}
 .plan[data-featured]{background:var(--paper,#F8F7F1);color:#16231F}
-.plan-title{margin:0;font-family:"Public Sans",sans-serif;font-size:1rem;font-weight:700;letter-spacing:.01em}
-.plan-text{margin:0;font-size:.9375rem;line-height:1.5}
-.plan[data-featured] .plan-text{color:#2B3A35}
-.plan-note{margin:0;font-size:.875rem;color:var(--text-muted)}
-.plan[data-featured] .plan-note{color:#41524B}
+.plan[data-featured] .plan-title{padding-bottom:2px}
+.plan-badge{align-self:flex-start;margin:0;padding:3px 11px;border-radius:999px;background:var(--accent,#D2385E);color:#fff;font-family:"Public Sans",sans-serif;font-size:.8125rem;font-weight:700}
+.plan-title{margin:0;font-family:"Public Sans",sans-serif;font-size:1.0625rem;font-weight:700;letter-spacing:.01em}
+.plan-price{display:flex;flex-direction:column;gap:4px;margin:0}
+.plan-figure{font-family:Spectral,Georgia,serif;font-size:2.15rem;font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.plan-terms{font-size:.875rem;line-height:1.45;color:var(--text-muted);max-width:34ch}
+.plan[data-featured] .plan-terms{color:#41524B}
+.plan-includes{margin:0;font-size:.9375rem;line-height:1.55;color:#E7E9E3}
+.plan[data-featured] .plan-includes{color:#2B3A35}
 .table-wrap{overflow-x:auto;max-width:100%}
 .compare{width:100%;border-collapse:collapse;font-size:.9375rem}
 .compare th,.compare td{padding:12px 14px;text-align:left;vertical-align:top}
@@ -153,6 +166,26 @@ a{color:inherit}
   .page-head h1,.hero h1{font-size:clamp(1.75rem,7vw,2.2rem)}
   .hero-lede,.page-head .lede{font-size:1.0625rem}
   .plan{padding:20px}
+  /* the phone first screen: the field, the settings and the start stay above the fold */
+  .hero{padding-block:18px 0}
+  .hero-lede{margin-top:10px}
+  .tool-slot{margin-top:16px}
+  .sheet{margin-top:14px;padding:16px 16px 18px}
+  .sheet-line{margin:0 0 12px;font-size:16px}
+  .sheet .field-label{margin-bottom:6px}
+  .sheet textarea.field-input{min-height:104px}
+  .sheet .field-hint{margin-top:6px;font-size:13px}
+  .controls{margin-top:12px;flex-direction:column;align-items:stretch;gap:6px}
+  .control-links{flex-wrap:wrap;gap:4px 18px}
+  .control-links .quiet{display:inline-flex;align-items:center;min-height:40px}
+  .btn-primary.submit{margin-top:12px}
+  .sheet-credit{margin-left:0;flex-basis:100%;max-width:none;text-align:left;font-size:12.5px}
+  /* a four-column comparison at phone width: tighter cells, so no column is cut off */
+  .table-wrap{margin-inline:0}
+  .compare{font-size:.8125rem}
+  .compare th,.compare td{padding:8px 6px}
+  .compare th:first-child,.compare td:first-child{padding-left:0}
+  .compare th:last-child,.compare td:last-child{padding-right:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 `;

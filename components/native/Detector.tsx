@@ -115,7 +115,12 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
           </span>
         </div>
         <div className="control-links">
-          <button type="button" className="quiet" onClick={() => setText(SAMPLE_TEXT)}>
+          <button
+            type="button"
+            className="quiet"
+            data-shipsite-example
+            onClick={() => setText(SAMPLE_TEXT)}
+          >
             {t.toolUseSample}
           </button>
           <button
@@ -132,6 +137,9 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
           >
             {t.toolClear}
           </button>
+          <span className="sheet-credit" data-shipsite-example-credit>
+            {t.toolSampleCredit}
+          </span>
         </div>
       </div>
 

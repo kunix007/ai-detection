@@ -23,6 +23,7 @@ const primary = {
   toolThresholdLabel: "Flag sentences over",
   toolThresholdUnit: "%",
   toolUseSample: "Use sample text",
+  toolSampleCredit: "The sample is a short AI-style paragraph written for this checker.",
   toolClear: "Clear",
   toolStart: "Check this text",
   toolStartEmpty: "Add text to check",

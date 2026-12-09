@@ -19,11 +19,11 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Prices are in US dollars. The monthly and yearly views bill the same plans at different periods, and the yearly view charges once for the year; the billing toggle opens on monthly and the yearly figures sit behind it.",
+      "body": "Prices are in US dollars; a plan without the word yearly is billed monthly. Checkout is closed at the moment, so no plan shows a buy button: the free check needs no account and no card, and the paid columns are what the plans give once they are on sale again.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. An overall score and every flagged sentence, with no character cap and no sign up. Checks run on your own device, so the free path finishes the whole job."
+          "body": "$0. An overall score and every flagged sentence, with no character cap and no sign up. The check runs on your own device, so the free path finishes the whole job; the model downloads once, 34 MB, the first time you run it."
         },
         {
           "title": "Pro — Recommended",
@@ -46,7 +46,7 @@
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row per difference; everything not listed here is identical between the plans.",
+      "body": "Every column runs the same check: paste text of any length, press Check, and the result comes back as your own sentences with a score in the margin, which the threshold control re-sorts. The paid columns do not change the verdict. They keep it: a stored report you can reopen, a PDF or DOCX export, one share link per report, and batches of files checked together instead of one paste at a time.",
       "table": {
         "caption": "Plan comparison",
         "columns": [

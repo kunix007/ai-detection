@@ -19,23 +19,23 @@
     {
       "id": "how-it-works",
       "title": "How the sentence-level check works",
-      "body": "The detector reads the text you paste and returns two things: an overall percentage and a per-sentence percentage for every sentence in it. It needs a recent desktop browser such as Chrome or Edge, because the model itself is downloaded once and then runs on your machine.",
+      "body": "The checker reads the text you paste and returns two things: an overall percentage and a percentage for every sentence in it. The model is downloaded once into the tab and then runs on your machine, so it works in any recent browser, a phone included, and the text is never sent anywhere to be scored.",
       "steps": [
         {
           "title": "Paste your draft",
-          "body": "Any length works. There is no character counter that stops you, because nothing is sent to a server to be counted."
+          "body": "Any length works: an email, an essay, a whole chapter. Nothing is capped, because nothing is counted on a server. Use sample text fills the box so you can see how a result reads before pasting your own, and Clear empties it."
         },
         {
           "title": "Wait for the model to load",
-          "body": "The first check downloads the quantized classifier to your browser and is the slowest one; later checks reuse it."
+          "body": "The first check downloads the 34 MB classifier and is the slowest one; every check after it reuses the copy in the tab and starts at once. The progress line names the stage it is on: downloading, starting the detector, then scoring the sentences."
         },
         {
           "title": "Read the scores",
-          "body": "A single overall percentage sits above the text, and each sentence carries its own number, with the ones above the threshold highlighted."
+          "body": "One overall figure sits above your text, and each sentence carries its own number in the right-hand margin, with the ones over the threshold marked. The slider under the box starts at 40%; raise it and only the strongest sentences stay marked, lower it and the borderline ones join them, without running the check again."
         },
         {
           "title": "Choose a second opinion where it matters",
-          "body": "A flagged sentence is a prompt to look again, not a verdict. Compare the wording against your own draft, and read [why a human text gets flagged](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection) before you act on a score."
+          "body": "A marked sentence is a prompt to look again, not a verdict. Compare the wording against your own draft, and read [why a human text gets flagged](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection) before you act on a score."
         }
       ]
     },
@@ -46,11 +46,11 @@
       "items": [
         {
           "title": "One overall figure",
-          "body": "It summarizes the whole paste, so a single flagged paragraph in a long essay can be hidden inside it."
+          "body": "It summarizes the whole paste, so a single flagged paragraph in a long essay can be hidden inside it. The margin column is where that paragraph becomes visible."
         },
         {
           "title": "A number per sentence",
-          "body": "The sentence-level view is where you decide what to rewrite: a flag on one paragraph tells you more than the total does."
+          "body": "The sentence-level view is where you decide what to rewrite: a flag on one paragraph tells you more than the total does, and the threshold lets you set where a flag starts."
         },
         {
           "title": "False positives happen",
@@ -65,11 +65,11 @@
     {
       "id": "limits",
       "title": "What this detector does not do",
-      "body": "It checks pasted text only, it cannot tell you who wrote a document, and it is not evidence for an accusation. The free check is also the whole free product: nothing is held back behind a sign-in.",
+      "body": "It checks text you paste, it cannot tell you who wrote a document, and it is not evidence for an accusation. The free check is also the whole free product: the overall score, every sentence score and the threshold are free, with no sign-in in front of them.",
       "items": [
         {
           "title": "Text only, for now",
-          "body": "Document upload is not in this version; today you paste what you want checked, and a scanned image or a screenshot is not read."
+          "body": "Document upload is not in this version: you paste what you want checked, and a scanned page or a screenshot is not read."
         },
         {
           "title": "No promises about accuracy",
@@ -80,15 +80,15 @@
           "body": "It looks at patterns in the writing, not at other documents, so a copied passage it finds unremarkable will still be copied."
         },
         {
-          "title": "No character cap to work around",
-          "body": "[GPTZero's pricing page](https://gptzero.me/pricing) caps a free paste at 10,000 characters and [ZeroGPT's](https://www.zerogpt.com/pricing) at 15,000, both as of 9 December 2026; here the length is not cut, because the work happens on your own machine."
+          "title": "Very short text scores weakly",
+          "body": "A one-line answer gives the model little to read: a few sentences at 30% say far less than a paragraph at 30%, and a pasted fragment is the least reliable thing this page can check."
         }
       ]
     },
     {
       "id": "privacy",
       "title": "Privacy: your text stays on your device",
-      "body": "The paste is processed inside the page on your computer. No copy is uploaded to a server, and the site owner never receives or reads what you check; closing the tab discards it.",
+      "body": "The paste is scored inside the page on your computer. No copy is uploaded to a server, and the site owner never receives or reads what you check; closing the tab discards it. The only thing the first run fetches is the model file itself, from this site's own address.",
       "items": [
         {
           "title": "No account, no record of the text",

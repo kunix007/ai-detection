@@ -96,9 +96,8 @@ export function CopySection({ section, className }: { section: DocSection; class
       lead={section.body ? <RichText text={section.body} /> : undefined}
       className={className}
     >
-      {Array.isArray(section.table) && section.table.length ? <Table table={section.table} /> : null}
-      {!Array.isArray(section.table) && isPlans && items.length ? <PlanCards items={items} /> : null}
-      {!Array.isArray(section.table) && !isPlans && Array.isArray(section.table) ? <Table table={section.table} /> : null}
+      {section.table ? <Table table={section.table} /> : null}
+      {!section.table && isPlans && items.length ? <PlanCards items={items} /> : null}
       {items.length && !isPlans ? (
         <SectionItems items={items} ordered={Boolean(section.steps)} />
       ) : null}

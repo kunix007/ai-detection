@@ -1,7 +1,7 @@
 import { Container, Section, Closing } from "../Layout";
 import { PageShell } from "../site/SiteChrome";
 import { SiteStyles } from "./site-styles";
-import { CopySections, FaqList, RichText, type DocFaq, type DocSection } from "./PageSections";
+import { CopySection, FaqList, RichText, type DocFaq, type DocSection } from "./PageSections";
 
 type PricingContent = {
   h1?: string;
@@ -29,12 +29,20 @@ export default function PricingPage({ content, config }: { content: unknown; con
             {doc.heroText ? <p className="lede">{doc.heroText}</p> : null}
           </div>
         </Container>
-        <CopySections sections={doc.sections} />
-        {doc.faq?.length ? (
-          <Section id="pricing-questions" title="Before you choose">
-            <FaqList faq={doc.faq} />
-          </Section>
-        ) : null}
+        {(doc.sections ?? []).map((section, index) =>
+          section.id === "faq" ? (
+            <Section
+              key="faq"
+              id="faq"
+              title={section.title}
+              lead={section.body ? <RichText text={section.body} /> : undefined}
+            >
+              <FaqList faq={doc.faq} />
+            </Section>
+          ) : (
+            <CopySection key={section.id ?? index} section={section} />
+          ),
+        )}
         <Closing
           id="check-free"
           title="The check itself is free"
