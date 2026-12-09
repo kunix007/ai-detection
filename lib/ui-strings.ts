@@ -9,6 +9,7 @@
 const primary = {
   brandName: "AI Detection",
   skipToTool: "Skip to the text checker",
+  skipToContent: "Skip to content",
   menu: "Menu",
   navLabel: "Main",
   footerLegalLabel: "Legal",
@@ -43,6 +44,21 @@ const primary = {
   toolScrollHint: "Sentence scores",
 
   // Errors sit beside the control that caused them.
+  toolWordsChecked: "Words checked: {count}",
+
+  // The chrome and the pages around the tool.
+  headerCta: "Check your text",
+  footerProductLabel: "Product",
+  footerLegalGroupLabel: "Trust and legal",
+  contactName: "Your name",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message stored. A person reads it and replies to the email you gave.",
+  contactFailed: "The message did not reach us. Try again in a moment.",
+  contactRequired: "Write a message and an email address so we can reply.",
+
   toolErrorEmpty: "Paste some text first, then run the check.",
   toolErrorLoad: "The detector could not start in this browser. Reload the page to try again.",
   toolRetry: "Try again",

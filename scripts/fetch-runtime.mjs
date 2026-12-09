@@ -6,7 +6,7 @@
 // wasm engine comes from the installed package, so the browser never fetches
 // it from a CDN.
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile, copyFile, stat } from "node:fs/promises";
+import { mkdir, readFile, writeFile, copyFile, stat, readdir, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -88,15 +88,51 @@ await writeFile(
 );
 
 // The ONNX runtime's wasm engine, from the installed package (no CDN).
+//
+// This build of onnxruntime-web 1.31 asks for the `asyncify` wasm factory (the
+// scripts it needs are bundled; the feature flags pick the asyncify variant),
+// whose wasm binary is 27 MB — over the 25 MB asset limit, so it is written in
+// parts as well and the page joins them before the runtime instantiates it.
 const ortPkg = JSON.parse(await readFile(path.join("node_modules", "onnxruntime-web", "package.json"), "utf8"));
 const ortDist = path.join("node_modules", "onnxruntime-web", "dist");
-for (const file of ["ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"]) {
-  const source = path.join(ortDist, file);
-  const info = await stat(source);
-  if (info.size > 25 * 1024 * 1024) throw new Error(`${file} is over the 25 MB asset limit`);
-  await copyFile(source, path.join(ortDir, file));
+const ORT_MODULE = "ort-wasm-simd-threaded.asyncify.mjs";
+const ORT_WASM = "ort-wasm-simd-threaded.asyncify.wasm";
+await copyFile(path.join(ortDist, ORT_MODULE), path.join(ortDir, ORT_MODULE));
+
+const ortPartsDir = path.join(ortDir, "parts");
+await mkdir(ortPartsDir, { recursive: true });
+const ortWasm = await readFile(path.join(ortDist, ORT_WASM));
+const ortParts = [];
+for (let offset = 0, index = 0; offset < ortWasm.byteLength; offset += PART_BYTES, index += 1) {
+  const slice = ortWasm.subarray(offset, Math.min(offset + PART_BYTES, ortWasm.byteLength));
+  const name = `${String(index).padStart(2, "0")}.bin`;
+  await writeFile(path.join(ortPartsDir, name), slice);
+  ortParts.push({ path: `/runtime/ort/parts/${name}`, bytes: slice.byteLength });
 }
+await writeFile(
+  path.join(ortDir, "manifest.json"),
+  JSON.stringify({ module: ORT_MODULE, wasm: ORT_WASM, total: ortWasm.byteLength, parts: ortParts }),
+);
 await writeFile(path.join(ortDir, "version.json"), JSON.stringify({ version: ortPkg.version }));
 
+// The bundler also copies the ONNX runtime's wasm binary into the Next static
+// folder. That copy is 26.9 MB, over Cloudflare's 25 MB limit for one asset, and
+// the page never uses it: the wasm engine is served as parts under /runtime/ort/
+// and handed to the runtime by the page's fetch hook. Drop the oversized copy.
+const mediaDir = path.join(dist, "_next", "static", "media");
+if (existsSync(mediaDir)) {
+  for (const entry of await readdir(mediaDir)) {
+    if (!/^ort-wasm.*\.wasm$/.test(entry)) continue;
+    const file = path.join(mediaDir, entry);
+    const size = (await stat(file)).size;
+    if (size <= 25 * 1024 * 1024) continue;
+    await rm(file);
+    console.log(`runtime: removed unused ${entry} (${(size / 1048576).toFixed(1)} MB)`);
+  }
+}
+
 const total = parts.reduce((sum, part) => sum + part.bytes, 0);
-console.log(`runtime: detector model ${(total / 1048576).toFixed(1)} MB in ${parts.length} parts, onnxruntime ${ortPkg.version}`);
+console.log(
+  `runtime: detector model ${(total / 1048576).toFixed(1)} MB in ${parts.length} parts, ` +
+    `onnxruntime ${ortPkg.version} wasm ${(ortWasm.byteLength / 1048576).toFixed(1)} MB in ${ortParts.length} parts`,
+);

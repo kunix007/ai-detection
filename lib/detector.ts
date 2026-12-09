@@ -13,11 +13,15 @@ export type Progress = { stage: Stage; value: number };
 
 const MANIFEST_URL = "/runtime/detector/manifest.json";
 const RUNTIME_DIR = "/runtime/detector/";
+const ORT_MANIFEST_URL = "/runtime/ort/manifest.json";
+const ORT_WASM_NAME = "ort-wasm-simd-threaded.asyncify.wasm";
 const MODEL_HOST_PATH = "/detector/resolve/";
 
 type Manifest = { total: number; parts: { path: string; bytes: number }[] };
 
 let modelResponse: Response | null = null;
+let ortWasmBlob: Blob | null = null;
+let ortWasmLoading: Promise<void> | null = null;
 let pipelinePromise: Promise<unknown> | null = null;
 let loading: Promise<void> | null = null;
 let shimInstalled = false;
@@ -65,6 +69,18 @@ function installFetchShim(): void {
   const original = globalThis.fetch.bind(globalThis);
   globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (url.includes(ORT_WASM_NAME)) {
+      if (!ortWasmBlob) return Promise.resolve(new Response("", { status: 503 }));
+      return Promise.resolve(
+        new Response(ortWasmBlob, {
+          status: 200,
+          headers: {
+            "content-type": "application/wasm",
+            "content-length": String(ortWasmBlob.size),
+          },
+        }),
+      );
+    }
     const marker = url.indexOf(MODEL_HOST_PATH);
     if (marker === -1) return original(input as RequestInfo, init);
     const rest = url.slice(marker + MODEL_HOST_PATH.length).split("?")[0];
@@ -103,6 +119,38 @@ async function downloadModel(onProgress: (fraction: number) => void): Promise<vo
   });
 }
 
+async function loadOrtWasm(): Promise<void> {
+  if (ortWasmBlob) return;
+  if (ortWasmLoading) return ortWasmLoading;
+  ortWasmLoading = (async () => {
+    const response = await fetch(ORT_MANIFEST_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error(`ort manifest ${response.status}`);
+    const manifest = (await response.json()) as Manifest;
+    const chunks: Uint8Array[] = [];
+    let received = 0;
+    for (const part of manifest.parts) {
+      const partResponse = await fetch(part.path, { cache: "force-cache" });
+      if (!partResponse.ok) throw new Error(`ort part ${part.path} ${partResponse.status}`);
+      const buffer = new Uint8Array(await partResponse.arrayBuffer());
+      received += buffer.byteLength;
+      chunks.push(buffer);
+    }
+    const bytes = new Uint8Array(received);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    ortWasmBlob = new Blob([bytes], { type: "application/wasm" });
+  })();
+  try {
+    await ortWasmLoading;
+  } catch (error) {
+    ortWasmLoading = null;
+    throw error;
+  }
+}
+
 /** Load the classifier once per page; later calls reuse it. */
 export async function loadModel(onProgress: (progress: Progress) => void): Promise<void> {
   if (pipelinePromise) return;
@@ -112,6 +160,7 @@ export async function loadModel(onProgress: (progress: Progress) => void): Promi
       await downloadModel((fraction) => onProgress({ stage: "download", value: fraction * 0.86 }));
     }
     onProgress({ stage: "load", value: 0.9 });
+    await loadOrtWasm();
     installFetchShim();
     const tf = (await import("@huggingface/transformers")) as unknown as {
       pipeline: (task: string, model: string, options?: Record<string, unknown>) => Promise<unknown>;

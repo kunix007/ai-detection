@@ -67,7 +67,7 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
         : formatMessage(t.stageScore, { percent });
 
   return (
-    <div className="sheet" id="tool" data-capability="browser-ai-detector" data-operation="tool-spec" data-state={phase}>
+    <div className="sheet" id="checker" data-capability="browser-ai-detector" data-operation="tool-spec" data-state={phase}>
       <p className="sheet-line">{t.toolSheetLine}</p>
 
       <label className="field-label" htmlFor={fieldId}>
@@ -140,8 +140,9 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
         className="btn-primary submit"
         data-jtbd-action="run"
         data-action="run"
-        aria-disabled={!ready || working}
+        aria-disabled={working || undefined}
         aria-busy={working}
+        data-ready={ready}
         onClick={() => {
           if (working) return;
           void run();
@@ -204,14 +205,14 @@ export function Detector({ t, defaultText }: { t: UiStrings; defaultText?: strin
                     data-score={sentence.score}
                   >
                     <span className="s-text">{sentence.text}</span>
-                    <span className="s-score" aria-label={formatMessage(t.toolSentenceScore, { percent: sentence.score })}>
+                    <span className="s-score" role="note" aria-label={formatMessage(t.toolSentenceScore, { percent: sentence.score })}>
                       {Math.round(sentence.score)}%
                     </span>
                   </div>
                 );
               })}
             </div>
-            <p className="result-foot">Words checked: {countWords(text)}</p>
+            <p className="result-foot">{formatMessage(t.toolWordsChecked, { count: countWords(text) })}</p>
           </div>
         ) : null}
       </div>
