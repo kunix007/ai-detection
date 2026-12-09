@@ -1,0 +1,97 @@
+{
+  "title": "Contact AI Detection – Send a Message About a Result",
+  "description": "Write to AI Detection through the form on this page: the text and the result you expected for a wrong score, billing dates for a paid plan, or a deletion request.",
+  "h1": "Contact AI Detection",
+  "heroText": "AI Detection is run by its owner, and every message sent through the form on this page reaches that person directly. There is no phone line and no ticket desk behind a queue: you write once, describe the problem, and the reply comes back to the address you give in the form.",
+  "ctas": [
+    {
+      "label": "Check a piece of text first",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Most messages fall into one of the five subjects below. Pick the one that fits and include the details listed with it, so the answer can come back in the first reply instead of the second.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Send the text you pasted, or a short excerpt, with the percentage you expected and why. If a sentence was highlighted that reads as human-written, name it: a false positive on a short or formal passage is the most common complaint about any free AI detector."
+        },
+        {
+          "title": "Saved reports and document uploads",
+          "body": "Say which plan you are on and what failed: a report that will not open, an upload that was rejected, or a count that looks short. Include the date and the file type."
+        },
+        {
+          "title": "A paid plan or a billing question",
+          "body": "Give the date and amount of the charge from your receipt, the plan name, and what you want to happen. Do not send card numbers; billing runs through the payment provider, and the site never stores them."
+        },
+        {
+          "title": "Privacy, deletion or a saved report you want removed",
+          "body": "Tell us what to delete: the account, the saved reports, or a specific upload. If you want the account closed as well, say so in the same message rather than sending a second one."
+        },
+        {
+          "title": "A feature you want, or a bug you found",
+          "body": "Describe the job you were trying to do and where it stopped. A screenshot of the error helps, and so does the browser you used, because the checker runs in your browser and some older ones cannot load the model. The [privacy policy](/privacy/) says what happens to a text you paste before you send anything."
+        }
+      ]
+    },
+    {
+      "id": "how-a-message-is-handled",
+      "title": "How a message is handled",
+      "body": "Write in the message field of the form on this page; it is the only way to reach AI Detection, and the reply comes to the address you type into it. Expect an answer within a few working days.",
+      "items": [
+        {
+          "title": "One subject per message",
+          "body": "A message about a wrong score and a message about a charge get handled in different places. Two short messages reach the right answer faster than one long one."
+        },
+        {
+          "title": "What the reply will not contain",
+          "body": "No promise that a score was right or wrong until the text has been read again. If the second opinion changes nothing, the reply will say so plainly."
+        },
+        {
+          "title": "Nothing is automated away",
+          "body": "There is no bot answering first. A person reads the message and writes back."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Some requests arrive that no detector can answer honestly, and it is better to say so here than to leave them waiting in a form.",
+      "items": [
+        {
+          "title": "Grading and discipline decisions",
+          "body": "AI Detection gives a probability, not a verdict. It cannot overturn a mark, write to a school on your behalf, or rule on whether a submission broke a course rule. Those decisions belong to the institution that made them."
+        },
+        {
+          "title": "Making text pass a checker",
+          "body": "The site reports what it reads. It does not rewrite a draft so that a detector scores it differently, and it will not be used as a tool for that."
+        },
+        {
+          "title": "Legal or policy advice",
+          "body": "Whether a detector's output may be used in a hiring, admissions or publishing process is a question for the organisation running that process and, where it matters, for a lawyer."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact AI Detection",
+    "url": "https://site.example/contact/",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Detection",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detection",
+      "url": "https://site.example/"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+name = "shipsite-site-prj-a9d29b75-4db-ai-detection"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shipsite-ai-detection-production"
+database_id = "e2922837-0eb8-4e53-8bf6-95689b36dcab"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+SHIPSITE_PROJECT_ID = "prj_a9d29b75-4db"
+NEXT_PUBLIC_SITE_URL = "https://prj-a9d29b75-4db-ai-detection.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "shipsite-site-prj-a9d29b75-4db-ai-detection-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "shipsite-ai-detection-preview"
+database_id = "957a8085-35f5-4993-8595-03d348a2813c"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_a9d29b75-4db"
+NEXT_PUBLIC_SITE_URL = "https://prj-a9d29b75-4db-ai-detection.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+[env.production]
+name = "shipsite-site-prj-a9d29b75-4db-ai-detection"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "shipsite-ai-detection-production"
+database_id = "e2922837-0eb8-4e53-8bf6-95689b36dcab"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_a9d29b75-4db"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-a9d29b75-4db-ai-detection.arthurlee2008.workers.dev"
+SHIPSITE_ENVIRONMENT = "production"

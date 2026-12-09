@@ -1,0 +1,119 @@
+{
+  "title": "AI Detection Privacy Policy – Your Text Stays in Your Browser",
+  "description": "What AI Detection does with your writing: text you paste is scored in your browser and never sent to us. What a saved report, sign-in and Stripe billing store.",
+  "h1": "Privacy at AI Detection",
+  "heroText": "A check with AI Detection runs in your browser. The text you paste is scored on your own device and is not uploaded, stored or read by anyone here; the model that scores it is fetched once and then works offline inside the page. This policy says what is held when you go further than a one-off check, by signing in, saving a report or paying for a plan.",
+  "ctas": [
+    {
+      "label": "Run a check without an account",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-happens-during-a-check",
+      "title": "What happens during a check",
+      "body": "Everything in a free check happens inside the page you are looking at, on your machine. The site's server hands the browser the page and the model file and is not told what you pasted.",
+      "items": [
+        {
+          "title": "Your text",
+          "body": "It stays in the text box and in your device's memory while the check runs. It is not written to a database, a log or an analytics event, and it is gone when you close the tab."
+        },
+        {
+          "title": "The model",
+          "body": "The quantized classifier that scores sentences is downloaded when you open the page, then runs locally. A new model version arrives the next time you load the page, so the version that scored a draft is the one that ran in that tab."
+        },
+        {
+          "title": "No account, no trace",
+          "body": "A free check needs no sign up, so there is no profile, no history and no usage record tied to you. Reloading the page clears the result."
+        }
+      ]
+    },
+    {
+      "id": "when-you-sign-in",
+      "title": "When you sign in",
+      "body": "Adding an account is what makes a result exist after the tab closes, and it is the only reason to sign in. Sign-in goes through Google, so AI Detection receives your name, address and the account identifier Google issues, and never your Google password.",
+      "items": [
+        {
+          "title": "Saved reports",
+          "body": "A report you choose to save holds the pasted text, the overall percentage and the per-sentence scores, so you can reopen it. It lives in the site's own database until you delete it; the current plans and how many reports each one keeps are listed on the pricing page."
+        },
+        {
+          "title": "Document uploads",
+          "body": "A document you upload is read to produce its report and, if you save that report, is kept as part of it. It is used for that purpose alone and is never used to train a model."
+        },
+        {
+          "title": "Deleting it",
+          "body": "Open the report and delete it, or ask for the whole account to be closed through the contact page. Deletion removes the stored copy; nothing is kept in a backup indefinitely."
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Card details are entered on the payment provider's own screen, never on this site, and AI Detection sees only the plan, the amount, the last four digits and the receipt address. The provider's own privacy policy covers the data it processes to take a payment.",
+      "items": [
+        {
+          "title": "What is kept after a purchase",
+          "body": "A record of the plan, its start and renewal dates, and the receipt address, so the plan can be honoured and questions about it answered."
+        },
+        {
+          "title": "No selling, no sharing",
+          "body": "Data collected here is not sold and is not passed to advertisers. It leaves the site only where a service is needed to run it, such as Google for sign-in and the payment provider for billing."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can use the free checker without ever accepting a cookie that tracks you, and you can use it without an account. Where a request needs a person, the contact page is the way in.",
+      "items": [
+        {
+          "title": "Access and correction",
+          "body": "Ask through the contact page for a copy of what is stored about your account, or to correct the address attached to it."
+        },
+        {
+          "title": "Requests that need identity",
+          "body": "A deletion request is checked against the signed-in account before anything is removed, so a stranger cannot ask for someone else's reports by typing their address."
+        },
+        {
+          "title": "Browser-level control",
+          "body": "Clearing site data in your browser wipes the model download and any local state along with the cookies described on the [cookies page](/cookies/)."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and contact",
+      "body": "This policy is updated when what the site stores actually changes, and the date at the top of the page moves with it. A question about it goes through the form on the [contact page](/contact/), as does a request to delete an account. If a paid plan is involved, the [refund page](/refund/) says what happens to money already paid."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "AI Detection Privacy Policy",
+    "url": "https://site.example/privacy/",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Detection",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detection",
+      "url": "https://site.example/"
+    }
+  }
+}

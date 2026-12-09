@@ -1,0 +1,76 @@
+// The site's own API, mounted by worker.mjs ahead of the static assets.
+// Only what the pages call: the contact form's store and the plans the page sells.
+
+import { TIERS } from "./plans.mjs";
+
+const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
+}
+
+function clean(value, max) {
+  return String(value ?? "").trim().slice(0, max);
+}
+
+function isEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+}
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+  const email = clean(body.email, 254);
+  const message = clean(body.message, 5000);
+  const name = clean(body.name, 120);
+  if (!isEmail(email)) return json({ ok: false, error: "email_invalid" }, 400);
+  if (message.length < 2) return json({ ok: false, error: "message_empty" }, 400);
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  const id = crypto.randomUUID();
+  const createdAt = new Date().toISOString();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+    )
+      .bind(id, "/contact/", JSON.stringify({ name, email, message }), createdAt)
+      .run();
+  } catch {
+    return json({ ok: false, error: "storage_failed" }, 500);
+  }
+  return json({ ok: true, id });
+}
+
+function handlePlans() {
+  return json({
+    project: TIERS.project,
+    currency: "usd",
+    plans: TIERS.plans,
+  });
+}
+
+function handleStatus(env) {
+  const test = Boolean(env.PAYMENT_TEST_PRIVATE_KEY && env.PAYMENT_TEST_MERCHANT_ID);
+  const live = Boolean(env.PAYMENT_PRIVATE_KEY && env.PAYMENT_MERCHANT_ID);
+  const preview = String(env.SHIPSITE_ENVIRONMENT ?? "") === "preview" || !live;
+  const bound = preview ? test : live;
+  return json({
+    keysBound: bound,
+    mode: preview ? "test" : "live",
+    project: env.SHIPSITE_PROJECT_ID ?? null,
+    products: TIERS.plans.map((plan) => plan.id),
+    salesOpen: false,
+  });
+}
+
+export async function handleApi(request, env, url) {
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/api/contact" || path === "/api/_site/contact") return handleContact(request, env);
+  if (path === "/api/pay/plans" || path === "/api/pay/plan") return handlePlans();
+  if (path === "/api/pay/status") return handleStatus(env);
+  return null;
+}

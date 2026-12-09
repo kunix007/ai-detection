@@ -1,0 +1,124 @@
+{
+  "title": "AI Detection Terms of Use – How the Free Detector May Be Used",
+  "description": "The terms for AI Detection: a probability score is an estimate, never proof of authorship, and false positives happen. Accounts, plans, and what counts as acceptable use.",
+  "h1": "AI Detection terms of use",
+  "heroText": "AI Detection is an independent site that runs a text classifier and reports the result. Using it means accepting these terms, so they are written to be read once: what the number means, what an account adds, and where the tool must not be used.",
+  "ctas": [
+    {
+      "label": "Run a check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the plans cost",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-runs-this-site",
+      "title": "Who runs this site",
+      "body": "AI Detection is run by its owner as an independent site. It is not owned by, endorsed by or connected to any school, publisher, employer or other detection service, and it has no access to their records or decisions.",
+      "items": [
+        {
+          "title": "Independence",
+          "body": "Any resemblance in the report format to another service is a shared convention of the category, not a partnership. Names of other companies belong to them."
+        },
+        {
+          "title": "What that means for you",
+          "body": "A report from here is not a certificate and carries no institutional authority. It is evidence you may show, alongside your own account of how a text was written."
+        }
+      ]
+    },
+    {
+      "id": "what-a-score-is",
+      "title": "What a score is",
+      "body": "The tool gives one overall AI-likelihood percentage and a percentage for each sentence, and nothing more than that. It is a [probability score](/), not a finding of fact, and it can be wrong on short texts, formal prose, translated writing and writing by people who use English as a second language.",
+      "items": [
+        {
+          "title": "False positives are real",
+          "body": "A human-written passage can score high. That is a known limit of this class of classifier, not a defect to be worked around with a different phrase, and it is why a score is never the only basis for a decision about an author."
+        },
+        {
+          "title": "The model changes",
+          "body": "The classifier behind the page is a versioned model, and when a new model version replaces it the same text may score differently. A saved report keeps the result it was saved with."
+        },
+        {
+          "title": "No accuracy promise",
+          "body": "The site publishes no accuracy figure because it has measured none. Treat the percentage as one signal among several."
+        }
+      ]
+    },
+    {
+      "id": "accounts-plans-and-billing",
+      "title": "Accounts, plans and billing",
+      "body": "A free check needs no sign up. An account is needed to save a report or upload a document, and a paid plan is needed for the larger allowances.",
+      "items": [
+        {
+          "title": "Prices and limits",
+          "body": "Current plan names, prices and allowances are stated only on the [pricing page](/pricing/), and they are the ones that apply at the moment you buy."
+        },
+        {
+          "title": "Automatic renewal",
+          "body": "A paid plan renews for the same period until it is cancelled, at the price shown when it was bought. Cancelling before the renewal date stops the next charge and keeps the plan usable until the current period ends."
+        },
+        {
+          "title": "Money back",
+          "body": "The [refund page](/refund/) sets out the window for a refund, how to ask for one, and how a billing error is corrected."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the checker on writing you are entitled to check. That covers your own drafts, text you have permission to review, and material you are assessing with the author's knowledge.",
+      "items": [
+        {
+          "title": "Academic integrity",
+          "body": "In course work, a report can show you whether a paragraph reads as machine-written so you can revise it; it does not decide whether work broke a rule. A student who has the checker's report and an instructor's policy in front of them still owes the reader their own writing."
+        },
+        {
+          "title": "What is not allowed",
+          "body": "Do not use the site to assess other people's work without permission, to hide the use of a detector, to probe or overload the service, or to present a report as an official finding."
+        },
+        {
+          "title": "Your content stays yours",
+          "body": "Text and documents you submit remain yours. You give the site only the permission needed to process them for the check you asked for, and to store a report if you save one."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-ending-use",
+      "title": "Changes and ending use",
+      "body": "These terms change when the product does, and the revision date on the page moves with the change. Continuing to use the site after a change means accepting it.",
+      "items": [
+        {
+          "title": "Stopping",
+          "body": "You can stop using the site at any time and ask through the [contact page](/contact/) for your account and its reports to be deleted."
+        },
+        {
+          "title": "Limits of liability",
+          "body": "The site is provided as it is. To the extent the law allows, the owner is not liable for a decision made about a person on the strength of a score, or for a loss that follows from relying on one. The [home page](/) shows how a check runs before an account or a plan is involved."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "AI Detection Terms of Use",
+    "url": "https://site.example/terms/",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Detection",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detection",
+      "url": "https://site.example/"
+    }
+  }
+}
