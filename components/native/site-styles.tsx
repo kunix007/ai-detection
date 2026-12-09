@@ -102,7 +102,7 @@ a{color:inherit}
 
 /* plans */
 .plans{align-items:stretch}
-.billing-switch{display:inline-flex;gap:4px;padding:4px;margin:0 0 22px;border-radius:999px;background:rgba(248,247,241,.10)}
+.billing-switch{display:inline-flex;align-self:flex-start;width:fit-content;gap:4px;padding:4px;margin:0 0 22px;border-radius:999px;background:rgba(248,247,241,.10)}
 .billing-switch button{appearance:none;border:0;background:transparent;color:var(--paper,#F8F7F1);font:inherit;font-size:.9375rem;font-weight:600;min-height:44px;padding:0 22px;border-radius:999px;cursor:pointer}
 .billing-switch button:hover{background:rgba(248,247,241,.18)}
 .billing-switch button:active{background:rgba(248,247,241,.28)}
