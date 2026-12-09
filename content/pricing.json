@@ -5,20 +5,14 @@
   "heroText": "These plans are for people who already run the free in-browser check and want the result kept, exported or shared: a student handing in a draft, a teacher or teaching assistant grading a class, two or three co-authors on one paper. Pick the plan that matches how many reports you keep and how many files you handle at once.",
   "ctas": [
     {
-      "label": "Start Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "label": "Check a draft free",
+      "href": "/#tool",
+      "primary": true
     },
     {
-      "label": "Start Team",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "team",
-      "provider": "stripe"
+      "label": "Compare the plans",
+      "href": "#plans",
+      "primary": false
     }
   ],
   "sections": [

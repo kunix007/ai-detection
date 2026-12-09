@@ -1,31 +1,53 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { Header, Footer } from "../Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
-
-type NavItem = { label: string; href: string; current?: boolean };
 
 export type ChromeConfig = {
   brandName?: string;
   brandLogo?: string | null;
-  nav?: NavItem[];
-  footerGroups?: Array<{ title: string; links: NavItem[] }>;
+  nav?: { label: string; href: string }[];
+  footerGroups?: Array<{ title: string; links: { label: string; href: string }[] }>;
   footerNote?: string;
 };
 
+/** "/pricing/" and "/pricing" are the same page to the visitor. */
+function samePage(a: string, b: string): boolean {
+  const tidy = (value: string) => (value.length > 1 ? value.replace(/\/+$/, "") : value);
+  return tidy(a) === tidy(b);
+}
+
 /** A link in the header row: the site's own <a>, marked when it is the page the visitor is on. */
-function NavLink({ item }: { item: NavItem }) {
+function NavLink({ item, here }: { item: { label: string; href: string }; here: string }) {
   return (
-    <a className="nav-link" href={item.href} aria-current={item.current ? "page" : undefined}>
+    <a className="nav-link" href={item.href} aria-current={samePage(item.href, here) ? "page" : undefined}>
       {item.label}
     </a>
   );
 }
 
 /**
- * The site's header: the brand, the two links the visitor needs, and the way into the checker at the right end.
+ * The site's header: the brand, its links, and the way into the checker at the right end.
  * Below 1024px the links fold into one drawer while the brand and the action stay on the row (Layout.Header).
+ * Which link is current comes from the router; a page may pass currentPath to be explicit.
  */
-export function SiteHeader({ config, language, skipHref = "#main", current }: { config: ChromeConfig; language?: string; skipHref?: string; current?: string }) {
+export function SiteHeader({
+  config,
+  language,
+  skipHref = "#main",
+  currentPath,
+  current,
+}: {
+  config: ChromeConfig;
+  language?: string;
+  skipHref?: string;
+  currentPath?: string;
+  current?: string;
+}) {
+  const pathname = usePathname();
+  const here = currentPath ?? current ?? pathname ?? "/";
   const nav = config.nav ?? [];
   const brandName = config.brandName ?? "AI Detection";
   const t = uiStringsFor(language ?? "en");
@@ -42,7 +64,7 @@ export function SiteHeader({ config, language, skipHref = "#main", current }: { 
             <span>{brandName}</span>
           </a>
         }
-        links={nav.map((item) => <NavLink key={item.href} item={{ ...item, current: item.href === current }} />)}
+        links={nav.map((item) => <NavLink key={item.href} item={item} here={here} />)}
         actions={<a className="header-cta" href="/#tool">{cta}</a>}
       />
     </>
@@ -51,6 +73,7 @@ export function SiteHeader({ config, language, skipHref = "#main", current }: { 
 
 /** The site's footer: one column per group of links, every page somewhere in it, then the small print. */
 export function SiteFooter({ config, language }: { config: ChromeConfig; language?: string }) {
+  void language;
   const groups = config.footerGroups ?? [];
   const year = new Date().getFullYear();
   return (
@@ -75,10 +98,24 @@ export function SiteFooter({ config, language }: { config: ChromeConfig; languag
 }
 
 /** Every page renders this: the header, the page itself, the footer. */
-export function PageShell({ config, language, current, skipHref, children }: { config: ChromeConfig; language?: string; current?: string; skipHref?: string; children: ReactNode }) {
+export function PageShell({
+  config,
+  language,
+  current,
+  currentPath,
+  skipHref,
+  children,
+}: {
+  config: ChromeConfig;
+  language?: string;
+  current?: string;
+  currentPath?: string;
+  skipHref?: string;
+  children: ReactNode;
+}) {
   return (
     <div className="page">
-      <SiteHeader config={config} language={language} current={current} skipHref={skipHref} />
+      <SiteHeader config={config} language={language} current={current} currentPath={currentPath} skipHref={skipHref} />
       {children}
       <SiteFooter config={config} language={language} />
     </div>
