@@ -11,7 +11,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main className="home">
+      <main id="main" className="home">
           <header className="home-head">
             <h1>{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText ?? "")}</p>
@@ -48,7 +48,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                 <table className="price-table">
                   <caption>
                     {section.table.caption}
-                    {section.table.lastCheckedAt ? (
+                    {section.table.lastCheckedAt && section.table.rows.some((row) => row.sourceUrl) ? (
                       <> · checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time></>
                     ) : null}
                   </caption>

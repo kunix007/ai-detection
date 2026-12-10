@@ -28,7 +28,7 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main className="page-main">
+      <main id="main" className="page-main">
         <Container>
         <header className="page-head">
             <h1>{content.h1}</h1>
@@ -76,12 +76,7 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
           <Section id="comparison" title={comparison.title}>
             {comparison.body ? <p>{comparison.body}</p> : null}
             <table className="price-table">
-              <caption>
-                {comparison.table.caption}
-                {comparison.table.lastCheckedAt ? (
-                  <> · checked <time dateTime={comparison.table.lastCheckedAt}>{comparison.table.lastCheckedAt}</time></>
-                ) : null}
-              </caption>
+              <caption>{comparison.table.caption}</caption>
               <thead>
                 <tr>{comparison.table.columns.map((col) => <th key={col}>{col}</th>)}</tr>
               </thead>

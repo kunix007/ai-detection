@@ -9,7 +9,7 @@ export function LegalPage({ content, config, route }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main className="page-main">
+      <main id="main" className="page-main">
         <Container>
           <header className="page-head">
             <h1>{content.h1}</h1>

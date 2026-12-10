@@ -17,7 +17,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   return (
     <header className="site-header">
       <Container className="bar">
-        <a className="skip" href="#draft-check">
+        <a className="skip" href={pathname === "/" ? "#draft-check" : "#main"}>
           {t.skip}
         </a>
         <Link className="brand" href="/">
