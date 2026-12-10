@@ -44,22 +44,33 @@ img { max-width: 100%; height: auto; }
 .skip {
   position: absolute;
   left: 12px;
-  top: -48px;
+  top: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   background: var(--ink);
   color: var(--sheet);
   padding: 8px 12px;
   z-index: 20;
   text-decoration: underline;
 }
-.skip:focus { top: 8px; color: var(--sheet); }
+.skip:focus { height: auto; width: auto; overflow: visible; clip: auto; top: 8px; color: var(--sheet); }
 
 .site-header, .site-footer {
-	  box-sizing: border-box;
-	  width: 100%;
-	  max-width: var(--container, 1200px);
-	  margin-inline: auto;
-	  padding-inline: var(--gutter, clamp(16px, 4vw, 32px));
-	}
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--container, 1200px) + 2 * var(--gutter, clamp(16px, 4vw, 32px)));
+  margin-inline: auto;
+  padding-inline: var(--gutter, clamp(16px, 4vw, 32px));
+}
+.home > .frame, .prose {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--container, 1200px) + 2 * var(--gutter, clamp(16px, 4vw, 32px)));
+  margin-inline: auto;
+  padding-inline: var(--gutter, clamp(16px, 4vw, 32px));
+}
 	.site-header { position: sticky; top: 0; z-index: 10; background: #F4F1E6; color: #1C1915; }
 	.site-header .bar.ss-container,
 	.site-footer .foot-grid.ss-container {
@@ -85,7 +96,7 @@ img { max-width: 100%; height: auto; }
 .phone-panel { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 16px; }
 .phone-panel a { min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--ink); }
 
-.home { max-width: none; margin: 0; padding: 4px 0 64px; }
+.home { width: 100%; margin: 0; padding: 4px 0 64px; }
 .home-head { max-width: 720px; margin-bottom: 8px; }
 .home-head h1 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.05; margin: 0 0 4px; }
 .home-head .lede { margin: 0; color: var(--sheet); font-size: 17px; max-width: 62ch; }
@@ -205,7 +216,7 @@ img { max-width: 100%; height: auto; }
 .is-clear .margin b { color: var(--clear); }
 .again { margin-top: 12px; }
 
-.prose { max-width: none; margin: 0; padding: 0 0 var(--space-section); }
+.prose { padding-bottom: var(--space-section); }
 	.prose > section { max-width: 80ch; margin-inline: 0; }
 .prose section { margin-top: var(--space-section); }
 .prose h2 { font-size: 32px; margin: 0 0 12px; }

@@ -12,15 +12,15 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main className="home">
-        <Container>
+        <div className="frame">
           <header className="home-head">
             <h1>{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText ?? "")}</p>
           </header>
           <DraftCheck t={t} />
-        </Container>
+        </div>
       </main>
-      <Container className="prose">
+      <div className="prose">
         {sections.map((section) => (
           <section key={section.id} id={section.id}>
             <h2>{section.title}</h2>
@@ -78,7 +78,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             {t.checkReady}
           </a>
         </p>
-      </Container>
+      </div>
       <SiteFooter config={config} />
     </>
   );

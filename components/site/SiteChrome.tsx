@@ -16,10 +16,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const pathname = usePathname() || currentPath || "/";
   return (
     <header className="site-header">
-      <a className="skip" href="#draft-check">
-        {t.skip}
-      </a>
       <Container className="bar">
+        <a className="skip" href="#draft-check">
+          {t.skip}
+        </a>
         <Link className="brand" href="/">
           {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
