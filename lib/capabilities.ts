@@ -5,7 +5,19 @@ import type { CapabilityContract, CapabilityRunner } from "./capability-runtime"
 export const capabilityContracts: CapabilityContract[] = [];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
-
+  "draft-check": async (values) => {
+    const text = String(values.text ?? "");
+    if (text.trim().length < 40) {
+      return { status: "empty", message: "too_short" };
+    }
+    const { scoreDraft } = await import("./detect");
+    const score = scoreDraft(text);
+    return {
+      status: "success",
+      text: String(Math.round(score.overall * 100)),
+      value: { label: "score", value: String(Math.round(score.overall * 100)) },
+    };
+  },
 };
 
 export function capabilityById(id?: string): CapabilityContract | undefined {
