@@ -98,6 +98,7 @@ export function DraftCheck({ t }: { t: UiStrings }) {
     <PaywallMoments>
       <div className="sheet" data-tool="draft-check" data-capability="draft-check" data-operation="check" data-state={phase} id="draft-check">
         <p className="sheet-kicker">{t.textHint}</p>
+        <p className="sample-credit" data-shipsite-example-credit="">{t.sampleCredit}</p>
         <label className="field" htmlFor={textId}>
           <span className="field-label">{t.textLabel}</span>
           <textarea
@@ -162,6 +163,7 @@ export function DraftCheck({ t }: { t: UiStrings }) {
           <button
             type="button"
             className="linkish"
+            data-shipsite-example=""
             onClick={() => {
               setText(SAMPLE_TEXT);
               setFileName("");

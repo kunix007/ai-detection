@@ -77,7 +77,7 @@
         },
         {
           "title": "English is the language it reads",
-          "body": "The cues are English function words and English formulaic phrases. A draft in another language will not get a meaningful percentage. The public write-up of a research detector in this area is [How Close is ChatGPT to Human Experts? Comparison Corpus, Evaluation, and Detection](https://arxiv.org/abs/2301.07597). This page does not run that paper's model."
+          "body": "The cues are English function words and English formulaic phrases. A draft in another language will not get a meaningful percentage. This page scores those cues in the browser. It does not download or run a published neural detector."
         },
         {
           "title": "It never rewrites the draft",
