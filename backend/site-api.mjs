@@ -31,7 +31,9 @@ async function handleContact(request, env) {
   if (!isEmail(email)) return json({ ok: false, error: "email_invalid" }, 400);
   if (message.length < 2) return json({ ok: false, error: "message_empty" }, 400);
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
-  const id = crypto.randomUUID();
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const id = "msg_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
   const createdAt = new Date().toISOString();
   try {
     await env.DB.prepare(
