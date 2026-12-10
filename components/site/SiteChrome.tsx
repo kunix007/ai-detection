@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { Container } from "@/components/Layout";
 
 function pathOf(href: string) {
   return href.split("#")[0] || "/";
@@ -18,7 +19,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       <a className="skip" href="#draft-check">
         {t.skip}
       </a>
-      <div className="bar">
+      <Container className="bar">
         <Link className="brand" href="/">
           {config.brandLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -49,7 +50,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             })}
             </div>
         </details>
-      </div>
+      </Container>
     </header>
   );
 }
@@ -58,7 +59,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
   const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
-      <div className="foot-grid">
+      <Container className="foot-grid">
         {groups.map((group) => (
           <nav key={group.title} aria-label={group.title}>
             <p className="foot-title">{group.title}</p>
@@ -71,8 +72,8 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             </ul>
           </nav>
         ))}
-      </div>
-      {config.footerNote ? <p className="foot-note">{config.footerNote}</p> : null}
+      </Container>
+      {config.footerNote ? <Container><p className="foot-note">{config.footerNote}</p></Container> : null}
     </footer>
   );
 }
