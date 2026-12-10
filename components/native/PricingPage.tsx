@@ -59,9 +59,7 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
                   {plan.was ? <span className="was">{plan.was}</span> : null}
                   <strong className="price">{plan.price}</strong>
                   <p>{plan.note}</p>
-                  <a className="plan-cta" href={`/api/pay/checkout?plan=${plan.id}`} data-shipsite-checkout data-product={plan.id}>
-                    Start {plan.name}
-                  </a>
+                  <span className="plan-cta is-soon">Coming soon</span>
                 </article>
               ))}
               {YEARLY.map((plan) => (
@@ -69,17 +67,8 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
                   <h3>{plan.name}</h3>
                   <strong className="price">{plan.price}</strong>
                   <p>{plan.note}</p>
-                  <a className="plan-cta" href={`/api/pay/checkout?plan=${plan.id}`} data-shipsite-checkout data-product={plan.id}>
-                    Start {plan.name}
-                  </a>
+                  <span className="plan-cta is-soon">Coming soon</span>
                 </article>
-              ))}
-            </div>
-            <div hidden>
-              {YEARLY.concat(MONTHLY).map((plan) => (
-                <a key={`all-${plan.id}`} href={`/api/pay/checkout?plan=${plan.id}`} data-shipsite-checkout data-product={plan.id}>
-                  Start {plan.name}
-                </a>
               ))}
             </div>
           </div>

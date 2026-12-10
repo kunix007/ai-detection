@@ -555,7 +555,7 @@
     "privacyNote": "The file and the text never leave the browser for scoring."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform","text-transform"],"toolPromises":["Extract the text of a visitor's PDF, DOCX or TXT file in the browser, score it with an on-device classifier, and show one overall percentage plus each flagged sentence."],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform","text-transform"],"toolPromises":["Extract the text of a visitor's PDF, DOCX or TXT file in the browser, score it with an on-device classifier, and show one overall percentage plus each flagged sentence."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},

@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { AccountArea } from "@/components/AccountArea";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -7,9 +9,10 @@ function pathOf(href: string) {
   return href.split("#")[0] || "/";
 }
 
-export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath: string }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
   const nav = config.nav ?? [];
+  const pathname = usePathname() || currentPath || "/";
   return (
     <header className="site-header">
       <a className="skip" href="#draft-check">
@@ -25,7 +28,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </Link>
         <nav className="desk-nav" aria-label={config.brandName}>
           {nav.map((item) => {
-            const on = pathOf(item.href) === currentPath;
+            const on = pathOf(item.href) === pathname;
             return (
               <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined}>
                 {item.label}
@@ -33,22 +36,18 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             );
           })}
         </nav>
-        <div className="bar-end">
-          <AccountArea />
-        </div>
         <details className="phone-nav">
           <summary>{t.navOpen}</summary>
           <div className="phone-panel">
             {nav.map((item) => {
-              const on = pathOf(item.href) === currentPath;
+              const on = pathOf(item.href) === pathname;
               return (
                 <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined}>
                   {item.label}
                 </Link>
               );
             })}
-            <AccountArea layout="list" />
-          </div>
+            </div>
         </details>
       </div>
     </header>

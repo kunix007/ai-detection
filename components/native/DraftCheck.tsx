@@ -5,18 +5,9 @@ import { scoreDraft, percent, type DraftScore } from "@/lib/detect";
 import { extractFile, ExtractError } from "@/lib/extract-text";
 import { SAMPLE_TEXT } from "@/lib/sample-text";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { OfferCard, WaitCompare, PaywallMoments } from "@/components/Paywall";
+import { PaywallMoments } from "@/components/Paywall";
 
-const PRO_HREF = "/api/pay/checkout?plan=pro_monthly";
-const OFFER = {
-  id: "pro_monthly",
-  tierId: "pro_monthly",
-  button: "",
-  terms: "",
-  href: PRO_HREF,
-};
-
-type Phase = "idle" | "working" | "done" | "error";
+type Phase = "idle" | "working" | "success" | "error";
 
 export function DraftCheck({ t }: { t: UiStrings }) {
   const textId = useId();
@@ -92,21 +83,20 @@ export function DraftCheck({ t }: { t: UiStrings }) {
       }
       setProgress(100);
       setResult(scored);
-      setPhase("done");
+      setPhase("success");
     } catch {
       setPhase("error");
       setError(t.errorGeneric);
     }
   }
 
-  const offer = { ...OFFER, button: t.offerButton, terms: t.offerTerms };
   const flagged = result
     ? result.sentences.filter((s) => percent(s.score) >= threshold).length
     : 0;
 
   return (
     <PaywallMoments>
-      <div className="sheet" data-tool="draft-check" data-capability="draft-check" data-operation="check" id="draft-check">
+      <div className="sheet" data-tool="draft-check" data-capability="draft-check" data-operation="check" data-state={phase} id="draft-check">
         <p className="sheet-kicker">{t.textHint}</p>
         <label className="field" htmlFor={textId}>
           <span className="field-label">{t.textLabel}</span>
@@ -120,7 +110,7 @@ export function DraftCheck({ t }: { t: UiStrings }) {
             onChange={(e) => {
               setText(e.target.value);
               setFileName("");
-              if (phase === "done" || phase === "error") resetResult();
+              if (phase === "success" || phase === "error") resetResult();
             }}
           />
         </label>
@@ -194,16 +184,19 @@ export function DraftCheck({ t }: { t: UiStrings }) {
           </button>
         </div>
 
+        <div className="capability-actions">
         <button
           type="button"
-          className="check"
+          className="check primary"
           data-tool-action="check"
+          data-jtbd-action="check"
           aria-disabled={ready && phase !== "working" ? undefined : "true"}
           aria-busy={phase === "working" ? "true" : undefined}
           onClick={() => void check()}
         >
           {phase === "working" ? t.checking : ready ? t.checkReady : t.checkWait}
         </button>
+        </div>
 
         {error ? (
           <p className="sheet-error" role="alert">
@@ -224,20 +217,11 @@ export function DraftCheck({ t }: { t: UiStrings }) {
               <span style={{ width: `${progress}%` }} />
             </div>
             <p className="stage">{stage}</p>
-            <WaitCompare
-              offer={offer}
-              title={t.waitNote}
-              freeSeconds={12}
-              paidSeconds={4}
-              freeLabel={t.checking}
-              paidLabel={t.offerButton}
-              dismissLabel={t.notNow}
-            />
           </div>
         ) : null}
 
-        {phase === "done" && result ? (
-          <div className="result" data-tool-output="" data-state="answered">
+        {phase === "success" && result ? (
+          <div className="result" data-tool-output="" data-state="success">
             <div className="overall">
               <p className="overall-num">{percent(result.overall)}%</p>
               <p className="overall-label">{t.resultOverall}</p>
@@ -264,13 +248,6 @@ export function DraftCheck({ t }: { t: UiStrings }) {
             <button type="button" className="linkish again" onClick={() => resetResult()}>
               {t.again}
             </button>
-            <OfferCard
-              moment="result"
-              offer={offer}
-              title={t.offerTitle}
-              bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
-              workaround={t.offerBody}
-            />
           </div>
         ) : null}
       </div>

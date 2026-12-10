@@ -56,10 +56,10 @@ img { max-width: 100%; height: auto; }
 .site-header { position: sticky; top: 0; z-index: 10; background: #F4F1E6; color: #1C1915; }
 .site-header .brand, .site-header .brand span, .site-header .desk-nav a, .site-header .phone-nav, .site-header .phone-nav summary { color: #1C1915; background: transparent; }
 .bar {
-  max-width: 1120px;
+  max-width: var(--container, 1200px);
   margin: 0 auto;
   min-height: var(--header-h);
-  padding: 0 20px;
+  padding: 0 var(--gutter, clamp(16px, 4vw, 32px));
   display: flex;
   align-items: center;
   gap: 20px;
@@ -74,7 +74,7 @@ img { max-width: 100%; height: auto; }
 .phone-panel { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 16px; }
 .phone-panel a { min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--ink); }
 
-.home { max-width: 1120px; margin: 0 auto; padding: 12px 20px 64px; }
+.home { max-width: var(--container, 1200px); margin: 0 auto; padding: 12px var(--gutter, clamp(16px, 4vw, 32px)) 64px; }
 .home-head { max-width: 720px; margin-bottom: 16px; }
 .home-head h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; margin: 0 0 8px; }
 .home-head .lede { margin: 0; color: var(--sheet); font-size: 17px; max-width: 62ch; }
@@ -203,17 +203,17 @@ img { max-width: 100%; height: auto; }
 .steps h3, .items h3 { margin: 0 0 6px; font-size: 20px; }
 .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: var(--accent); font-weight: 700; }
 
-.site-footer { background: var(--pine-deep); color: var(--text); padding: 36px 20px 28px; }
-.foot-grid { max-width: 1120px; margin: 0 auto; display: flex; gap: 48px; flex-wrap: wrap; }
+.site-footer { background: var(--pine-deep); color: var(--text); padding: 36px 0 28px; }
+.foot-grid { max-width: var(--container, 1200px); margin: 0 auto; padding: 0 var(--gutter, clamp(16px, 4vw, 32px)); display: flex; gap: 48px; flex-wrap: wrap; }
 .foot-title { margin: 0 0 8px; font-family: var(--heading-font); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .site-footer a { text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
 .site-footer a:hover { text-decoration: underline; }
-.foot-note { max-width: 1120px; margin: 28px auto 0; color: var(--muted); font-size: 14px; }
+.foot-note { max-width: var(--container, 1200px); margin: 28px auto 0; padding: 0 var(--gutter, clamp(16px, 4vw, 32px)); color: var(--muted); font-size: 14px; }
 
 .page-main { background: var(--sheet); color: var(--ink); }
 .page-main a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.page-head, .page { max-width: 1120px; margin: 0 auto; padding: 28px 20px 8px; }
+.page-head, .page { max-width: var(--container, 1200px); margin: 0 auto; padding: 28px var(--gutter, clamp(16px, 4vw, 32px)) 8px; }
 .page-head h1, .page h1 { font-size: clamp(32px, 4vw, 44px); margin: 0 0 12px; color: var(--ink); }
 .page-head .lede { max-width: var(--measure); color: var(--ink-soft); }
 
