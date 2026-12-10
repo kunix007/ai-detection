@@ -3,6 +3,7 @@
 
 import { TIERS } from "./plans.mjs";
 import { handleEvents } from "./events.mjs";
+import { ensureSchema } from "./schema.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
@@ -37,6 +38,7 @@ async function handleContact(request, env) {
   const id = "msg_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
   const createdAt = new Date().toISOString();
   try {
+    await ensureSchema(env.DB);
     await env.DB.prepare(
       "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
     )

@@ -71,6 +71,8 @@ function eventId() {
   return "evt_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+import { ensureSchema } from "./schema.mjs";
+
 export async function handleEvents(request, env) {
   if (request.method !== "POST") {
     return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
@@ -97,6 +99,7 @@ export async function handleEvents(request, env) {
   const occurredAt = new Date().toISOString();
   const cutoff = new Date(Date.now() - RETAIN_MS).toISOString();
   try {
+    await ensureSchema(env.DB);
     await env.DB.prepare(
       "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
     )
