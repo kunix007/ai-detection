@@ -6,6 +6,7 @@ import { extractFile, ExtractError } from "@/lib/extract-text";
 import { SAMPLE_TEXT } from "@/lib/sample-text";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { PaywallMoments } from "@/components/Paywall";
+import { recordEvent } from "@/lib/events";
 
 type Phase = "idle" | "working" | "success" | "error";
 
@@ -23,6 +24,7 @@ export function DraftCheck({ t }: { t: UiStrings }) {
   const [drag, setDrag] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const attempt = useRef(0);
   const ready = text.trim().length > 0 || fileName.length > 0;
 
   function resetResult() {
@@ -72,6 +74,12 @@ export function DraftCheck({ t }: { t: UiStrings }) {
     setPhase("working");
     setStage(t.progressScore);
     setProgress(62);
+    attempt.current += 1;
+    recordEvent("task_start", {
+      tool: "draft-check",
+      attempt_id: attempt.current,
+      ...(attempt.current > 1 ? { retry: true } : {}),
+    });
     const source = text;
     await new Promise((r) => setTimeout(r, 40));
     try {
@@ -79,14 +87,22 @@ export function DraftCheck({ t }: { t: UiStrings }) {
       if (scored.sentences.length === 0) {
         setPhase("error");
         setError(t.errorEmpty);
+        recordEvent("task_error", { tool: "draft-check", attempt_id: attempt.current, reason: "empty" });
         return;
       }
       setProgress(100);
       setResult(scored);
       setPhase("success");
+      recordEvent("task_complete", {
+        tool: "draft-check",
+        attempt_id: attempt.current,
+        overall: percent(scored.overall),
+        sentences: scored.sentences.length,
+      });
     } catch {
       setPhase("error");
       setError(t.errorGeneric);
+      recordEvent("task_error", { tool: "draft-check", attempt_id: attempt.current, reason: "error" });
     }
   }
 
@@ -247,9 +263,11 @@ export function DraftCheck({ t }: { t: UiStrings }) {
                 );
               })}
             </ol>
-            <button type="button" className="linkish again" onClick={() => resetResult()}>
-              {t.again}
-            </button>
+            <div className="result-actions">
+              <button type="button" className="linkish again" onClick={() => resetResult()}>
+                {t.again}
+              </button>
+            </div>
           </div>
         ) : null}
       </div>

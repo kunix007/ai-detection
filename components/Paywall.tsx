@@ -34,7 +34,8 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode, RefObject } from "react";
+import { recordEvent } from "@/lib/events";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -199,10 +200,19 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
+function reportCheckout(offer: PaywallOffer): void {
+  recordEvent("checkout", { plan: offer.tierId, offer: offer.id });
+}
+
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a
+        href={offer.href}
+        {...ctaMarks(moment, offer, marks)}
+        style={look.button}
+        onClick={() => reportCheckout(offer)}
+      >{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );

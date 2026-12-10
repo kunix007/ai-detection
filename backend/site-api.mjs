@@ -2,6 +2,7 @@
 // Only what the pages call: the contact form's store and the plans the page sells.
 
 import { TIERS } from "./plans.mjs";
+import { handleEvents } from "./events.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
@@ -74,5 +75,6 @@ export async function handleApi(request, env, url) {
   if (path === "/api/contact" || path === "/api/_site/contact") return handleContact(request, env);
   if (path === "/api/pay/plans" || path === "/api/pay/plan") return handlePlans();
   if (path === "/api/pay/status") return handleStatus(env);
+  if (path === "/api/_site/events") return handleEvents(request, env);
   return null;
 }
