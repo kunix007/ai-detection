@@ -19,34 +19,34 @@
     {
       "id": "how-it-works",
       "title": "What the check returns",
-      "body": "AI Detection reads the text you give it and returns one overall percentage plus every sentence it flags. That result is the whole check, on the free run and on a paid plan.",
+      "body": "The check on this page splits your text into sentences and scores each one for machine-like wording. You get one overall percentage and a score beside every sentence.",
       "steps": [
         {
           "title": "Give it text or a file",
-          "body": "Paste the draft, or open one PDF, DOCX or TXT file. Document upload extracts the text in your browser. A PDF is useful only when it already has a text layer."
+          "body": "Paste the draft in Text to check, or open one PDF, DOCX or TXT file. Document upload extracts the words in your browser. A PDF is useful only when it already has a text layer."
+        },
+        {
+          "title": "Set the flag line, then Check this draft",
+          "body": "Flag a sentence at is a slider from 40 to 90. A sentence at or above that line is marked. The button stays quiet until there is text, then it reads Check this draft."
         },
         {
           "title": "Read the overall percentage",
-          "body": "The score is how much of the passage the classifier treats as machine-written. It is one number for the whole text, not a grade and not a verdict."
+          "body": "The number is the mean of the sentence scores, shown as a percentage. It is how even, formulaic and low-burst the wording looks. It is not a grade and not a verdict."
         },
         {
-          "title": "Read the sentence-level flags",
-          "body": "Each flagged sentence is marked so you can edit that line, or leave it, before you hand the draft in. Unflagged sentences stay unmarked."
-        },
-        {
-          "title": "Keep the report only if you need it",
-          "body": "The free result stays on this screen. Saving it, exporting a marked file, sharing a link or running a batch is what a paid plan adds. Prices and monthly allowances are on [pricing](/pricing/)."
+          "title": "Read the sentence scores",
+          "body": "Each sentence is printed with its own percentage in the right margin. Sentences at or above your line are marked so you can edit that line, or leave it. Use sample text loads a short public-domain passage; Clear empties the box."
         }
       ]
     },
     {
       "id": "what-the-score-means",
       "title": "What the percentage means",
-      "body": "A high percentage means the wording looks like common machine-written patterns. It does not name who typed the sentences, and it is not proof of cheating.",
+      "body": "A high percentage means the wording looks even, formulaic and low in burstiness. It does not name who typed the sentences, and it is not proof of cheating.",
       "items": [
         {
           "title": "Use it as a second opinion",
-          "body": "Run the draft, read the flags, and decide which lines to rewrite. Do not treat the percentage as an accusation against yourself or anyone else."
+          "body": "Run the draft, read the marked sentences, and decide which lines to rewrite. Do not treat the percentage as an accusation against yourself or anyone else."
         },
         {
           "title": "Human-written text can still flag",
@@ -54,18 +54,18 @@
         },
         {
           "title": "A miss is also possible",
-          "body": "The same page notes that Turnitin has stated a 15% false-negative rate: machine-written text the tool does not flag. A low score is not a certificate of human authorship."
+          "body": "The same page notes that Turnitin has stated a 15% false-negative rate: machine-written text a detector does not flag. A low score here is not a certificate of human authorship."
         },
         {
-          "title": "Style is what these tools see",
-          "body": "Detection looks for unusually even grammar, formulaic transitions and predictable word choices, the patterns listed in [Wikipedia's signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). It does not compare your file to a database of essays."
+          "title": "Style is what this check sees",
+          "body": "The score uses sentence-length variation, formulaic transitions, repeated wording and function-word rate, the patterns listed in [Wikipedia's signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). It does not compare your file to a database of essays."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What this check will not do",
-      "body": "The classifier is an English text model published in a public research paper. Its limits follow from that, and from running the whole job in the browser.",
+      "body": "The score is an on-device reading of English wording cues. Its limits follow from that, and from running the whole job in the browser.",
       "items": [
         {
           "title": "Files stay small on purpose",
@@ -76,12 +76,12 @@
           "body": "A photo of a page, or a PDF made only of images, has no text layer. The tool will not invent words from a picture."
         },
         {
-          "title": "English is the language it knows",
-          "body": "The published paper trains and tests the detector on English. A draft in another language will not get a meaningful percentage. The write-up is [How Close is ChatGPT to Human Experts? Comparison Corpus, Evaluation, and Detection](https://arxiv.org/abs/2301.07597)."
+          "title": "English is the language it reads",
+          "body": "The cues are English function words and English formulaic phrases. A draft in another language will not get a meaningful percentage. The public write-up of a research detector in this area is [How Close is ChatGPT to Human Experts? Comparison Corpus, Evaluation, and Detection](https://arxiv.org/abs/2301.07597). This page does not run that paper's model."
         },
         {
           "title": "It never rewrites the draft",
-          "body": "There is no paraphrase, humanizer or bypass. If a sentence is flagged, you edit it yourself."
+          "body": "There is no paraphrase, humanizer or bypass. If a sentence is marked, you edit it yourself."
         },
         {
           "title": "It does not decide misconduct",
@@ -92,15 +92,15 @@
     {
       "id": "privacy",
       "title": "The draft stays on this device",
-      "body": "Classification runs in your browser, so nothing in the draft is sent away to be scored. The detector itself is the public English model described in [How Close is ChatGPT to Human Experts? Comparison Corpus, Evaluation, and Detection](https://arxiv.org/abs/2301.07597).",
+      "body": "Scoring runs in your browser, so the draft is not uploaded to be scored. The site records only an anonymous summary of each job, never the sentences.",
       "items": [
         {
           "title": "No account for a check",
-          "body": "The first screen runs with no sign up. Sign-in exists only when you choose to keep reports under a paid plan."
+          "body": "The first screen runs with no sign up. Nothing on this page asks you to create an account before you see the percentage."
         },
         {
-          "title": "Saving is a separate choice",
-          "body": "A report is stored only after you save it on a paid plan. An unsaved check is not kept after you leave the page."
+          "title": "The result stays on this screen",
+          "body": "An unsaved check is not kept after you leave the page. Saving a report is not offered on this launch."
         },
         {
           "title": "Independent of the brands named",
@@ -207,7 +207,7 @@
       "steps": [
         {
           "title": "Run it on this draft",
-          "body": "Paste the text, or open the PDF, DOCX or TXT file, and read the percentage before you submit."
+          "body": "Paste the text, or open the PDF, DOCX or TXT file, set the flag line, and read the percentage before you submit."
         }
       ]
     }
@@ -215,7 +215,7 @@
   "faq": [
     {
       "question": "Is this an AI checker I can use without an account?",
-      "answer": "Yes. The check on this page runs with no sign up. An account is only for saving reports on a paid plan, which [pricing](/pricing/) describes."
+      "answer": "Yes. The check on this page runs with no sign up. You paste text or open a file and press Check this draft."
     },
     {
       "question": "Can I check a PDF?",
@@ -227,11 +227,11 @@
     },
     {
       "question": "What if my own writing scores as machine-written?",
-      "answer": "That happens. A professor on [Reddit](https://www.reddit.com/r/Professors/comments/18nbwlg/ai_detection_for_essays/) reported their own writing scored as fully machine-written. Read the flagged sentences and decide; do not treat the number as final."
+      "answer": "That happens. A professor on [Reddit](https://www.reddit.com/r/Professors/comments/18nbwlg/ai_detection_for_essays/) reported their own writing scored as fully machine-written. Read the marked sentences and decide; do not treat the number as final."
     },
     {
-      "question": "Does a paid plan change the score?",
-      "answer": "No. The same on-device classifier scores every check. A paid plan adds a library of saved reports, exports, share links and batch runs. The allowances are on [pricing](/pricing/)."
+      "question": "Does the flag line change the overall percentage?",
+      "answer": "No. The overall percentage is the mean of the sentence scores. Flag a sentence at only decides which sentences are marked. Move the slider and the marks follow; the mean does not."
     },
     {
       "question": "How do I ask about a result that looks wrong?",

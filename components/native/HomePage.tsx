@@ -42,6 +42,32 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
                 ))}
               </ul>
             ) : null}
+            {section.table ? (
+              <div className="table-wrap">
+                <table className="price-table">
+                  <caption>
+                    {section.table.caption}
+                    {section.table.lastCheckedAt ? (
+                      <> · checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time></>
+                    ) : null}
+                  </caption>
+                  <thead>
+                    <tr>{section.table.columns.map((col) => <th key={col}>{col}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row) => (
+                      <tr key={row.cells[0]}>
+                        {row.cells.map((cell, i) => (
+                          <td key={cell}>
+                            {i === 0 && row.sourceUrl ? <a href={row.sourceUrl}>{cell}</a> : cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
           </section>
         ))}
         <p>
