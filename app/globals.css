@@ -67,20 +67,22 @@ img { max-width: 100%; height: auto; }
 }
 .site-header { position: sticky; top: 0; z-index: 10; background: #F4F1E6; color: #1C1915; min-height: var(--header-h); }
 .site-header .bar.ss-container,
-.site-footer .ss-container {
-  max-width: calc(var(--container, 1200px) + 2 * var(--gutter, clamp(16px, 4vw, 32px)));
-  width: 100%;
-  margin-inline: auto;
-}
-.page-main > .ss-container,
-.page-main .ss-section > .ss-container,
-.page-main .ss-section[data-reading] > .ss-container {
-  max-width: calc(var(--container, 1200px) + 2 * var(--gutter, clamp(16px, 4vw, 32px)));
-  width: 100%;
-  margin-inline: auto;
-  padding-inline: 0;
-}
-.foot-note { margin-inline: 0; padding-inline: 0; }
+	.site-footer .ss-container,
+	.page-main > .ss-container,
+	.page-main .ss-section > .ss-container,
+	.page-main .ss-section[data-reading] > .ss-container {
+	  max-width: calc(var(--container, 1200px) + 2 * var(--gutter, clamp(16px, 4vw, 32px)));
+	  width: 100%;
+	  margin-inline: auto;
+	  padding-inline: var(--gutter, clamp(16px, 4vw, 32px));
+	}
+	.page-main > .ss-container > .ss-section > .ss-container {
+	  max-width: none;
+	  width: 100%;
+	  margin-inline: 0;
+	  padding-inline: 0;
+	}
+	.foot-note { flex-basis: 100%; margin: 28px 0 0; padding-inline: 0; }
 	.site-header .brand, .site-header .brand span, .site-header .desk-nav a, .site-header .phone-nav, .site-header .phone-nav summary { color: #1C1915; background: transparent; }
 .bar {
   position: relative;
@@ -266,7 +268,7 @@ img { max-width: 100%; height: auto; }
 
 .page-main { background: var(--sheet); color: var(--ink); padding: 0; width: 100%; max-width: none; margin: 0; padding-inline: 0; }
 .page-main a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.page-head { padding: 28px var(--gutter, 32px) 8px; max-width: none; margin-inline: 0; }
+.page-head { padding: 28px 0 8px; max-width: none; margin-inline: 0; box-sizing: border-box; }
 .page-main > .ss-container > .ss-section > .ss-container {
   max-width: none;
   width: 100%;

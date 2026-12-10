@@ -15,7 +15,6 @@ export function LegalPage({ content, config, route }: NativeRouteProps) {
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
           </header>
-        </Container>
         {sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body ? <p>{renderCopy(section.body)}</p> : null}
@@ -36,6 +35,7 @@ export function LegalPage({ content, config, route }: NativeRouteProps) {
             </div>
           </Section>
         ) : null}
+        </Container>
       </main>
       <SiteFooter config={config} />
     </>

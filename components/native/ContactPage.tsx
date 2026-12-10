@@ -43,7 +43,6 @@ export function ContactPage({ content, config, route }: NativeRouteProps) {
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
           </header>
-        </Container>
         <Section id="write" title={sections[0]?.title ?? "Write"}>
           {sections[0]?.body ? <p>{renderCopy(sections[0].body)}</p> : null}
           <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
@@ -63,6 +62,7 @@ export function ContactPage({ content, config, route }: NativeRouteProps) {
             ) : null}
           </Section>
         ))}
+        </Container>
       </main>
       <SiteFooter config={config} />
     </>
