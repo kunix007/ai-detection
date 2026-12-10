@@ -43,7 +43,7 @@ export function ContactPage({ content, config, route }: NativeRouteProps) {
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
           </header>
-        <Section id="write" title={sections[0]?.title ?? "Write"}>
+        <Section id={sections[0]?.id ?? "write"} title={sections[0]?.title ?? "Write"}>
           {sections[0]?.body ? <p>{renderCopy(sections[0].body)}</p> : null}
           <form className="contact-form" data-shipsite-contact onSubmit={onSubmit}>
             <label htmlFor="contact-email">{t.contactEmail}</label>
@@ -63,6 +63,12 @@ export function ContactPage({ content, config, route }: NativeRouteProps) {
           </Section>
         ))}
         </Container>
+        <div className="page-closing">
+          <p>
+            Ready to check a draft? The <a href="/">free AI checker</a> on the home page scores your text
+            sentence by sentence, with no sign up.
+          </p>
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

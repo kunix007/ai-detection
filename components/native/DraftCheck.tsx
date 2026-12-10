@@ -264,6 +264,31 @@ export function DraftCheck({ t }: { t: UiStrings }) {
               })}
             </ol>
             <div className="result-actions">
+              <button
+                type="button"
+                className="linkish"
+                data-shipsite-export=""
+                onClick={() => {
+                  const lines = [
+                    `AI detection report — ${percent(result.overall)}% overall`,
+                    `${flagged} of ${result.sentences.length} sentences flagged at ${threshold}%`,
+                    "",
+                    ...result.sentences.map((row) => `${percent(row.score)}%  ${row.text}`),
+                  ];
+                  const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = "ai-detection-report.txt";
+                  document.body.appendChild(a);
+                  a.click();
+                  a.remove();
+                  URL.revokeObjectURL(url);
+                  recordEvent("export", { tool: "draft-check", format: "txt" });
+                }}
+              >
+                Download report
+              </button>
               <button type="button" className="linkish again" onClick={() => resetResult()}>
                 {t.again}
               </button>

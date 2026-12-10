@@ -7,12 +7,12 @@ import type { NativeRouteProps } from "@/components/native/registry";
 import { renderCopy } from "./copy";
 
 const MONTHLY = [
-  { id: "pro_monthly", name: "Pro", price: "$4.99", note: "first month, then $9.99/month", was: "$9.99", lead: true },
-  { id: "team_monthly", name: "Team", price: "$19.99", note: "a month", was: "", lead: false },
+  { id: "pro_monthly", name: "Pro", price: "$4.99", note: "first month, then $9.99/month", lead: true },
+  { id: "team_monthly", name: "Team", price: "$19.99", note: "a month", lead: false },
 ];
 const YEARLY = [
-  { id: "pro_yearly", name: "Pro yearly", price: "$8.25", note: "a month, billed $99 yearly", was: "", lead: true },
-  { id: "team_yearly", name: "Team yearly", price: "$16.58", note: "a month, billed $199 yearly", was: "", lead: false },
+  { id: "pro_yearly", name: "Pro yearly", price: "$8.25", note: "a month, billed $99 yearly", lead: true },
+  { id: "team_yearly", name: "Team yearly", price: "$16.58", note: "a month, billed $199 yearly", lead: false },
 ];
 
 export function PricingPage({ content, config, route }: NativeRouteProps) {
@@ -28,10 +28,10 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="page-main">
+      <main id="main" className="page-main pricing-main">
         <Container>
         <header className="page-head">
-            <h1>{content.h1}</h1>
+            <h1 className="text-display">{content.h1}</h1>
             {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
         </header>
         <Section id="plans" title={plans?.title ?? "Plans"}>
@@ -55,7 +55,6 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
               {MONTHLY.map((plan) => (
                 <article key={plan.id} className={plan.lead ? "tier is-lead" : "tier"} hidden={yearly}>
                   <h3>{plan.name}</h3>
-                  {plan.was ? <span className="was">{plan.was}</span> : null}
                   <strong className="price">{plan.price}</strong>
                   <p>{plan.note}</p>
                   <span className="plan-cta is-soon">Coming soon</span>
