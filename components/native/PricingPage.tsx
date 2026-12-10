@@ -30,11 +30,10 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
       <SiteHeader config={config} currentPath={route.path} />
       <main className="page-main">
         <Container>
-          <header className="page-head">
+        <header className="page-head">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
-          </header>
-        </Container>
+        </header>
         <Section id="plans" title={plans?.title ?? "Plans"}>
           {plans?.body ? <p>{plans.body}</p> : null}
           <div className="plans" data-billing={yearly ? "yearly" : "monthly"}>
@@ -112,6 +111,7 @@ export function PricingPage({ content, config, route }: NativeRouteProps) {
             </div>
           </Section>
         ) : null}
+        </Container>
       </main>
       <SiteFooter config={config} />
     </>

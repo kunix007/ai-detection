@@ -12,13 +12,11 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main className="home">
-        <div className="frame">
           <header className="home-head">
             <h1>{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText ?? "")}</p>
           </header>
           <DraftCheck t={t} />
-        </div>
       </main>
       <div className="prose">
         {sections.map((section) => (
