@@ -5,17 +5,15 @@
     "/images/marked-draft.png",
     "/images/two-readers.png",
     "/images/vision-manifest.json",
-    "/images/entities/price.svg",
-    "/images/entities/first-month-price.svg",
-    "/images/entities/checks.svg",
-    "/images/entities/documents.svg",
-    "/images/entities/files-in-one-batch.svg",
-    "/images/entities/stored-reports.svg",
-    "/images/entities/report-exports-pdf-or-docx.svg",
-    "/images/entities/shareable-report-link.svg",
-    "/images/entities/seats-on-one-library.svg",
-    "/images/entities/disputed-report-reviewed-by-a-person.svg",
-    "/images/entities/where-the-check-runs.svg"
+    "/images/entities/gptzero-free.svg",
+    "/images/entities/zerogpt-free.svg",
+    "/images/entities/detectai-free.svg",
+    "/images/entities/originality-free.svg",
+    "/images/entities/copyleaks-free.svg",
+    "/images/entities/checks-a-month.svg",
+    "/images/entities/documents-a-month.svg",
+    "/images/entities/batch-files-in-one-run.svg",
+    "/images/entities/stored-reports.svg"
   ],
   "missing": []
 }

@@ -1,90 +1,50 @@
 {
-  "title": "AI Detection Cookies Policy – What This Site Stores",
-  "description": "The short list of cookies AI Detection uses: a sign-in session and checkout through the payment provider. A browser check writes no analytics cookie, and here is how to clear them.",
-  "h1": "Cookies at AI Detection",
-  "heroText": "The list is short. A free check does not need a tracking cookie, and the site runs no advertising network that would drop one. What is stored on your device belongs to two moments only: signing in to save a report, and paying for a plan.",
+  "title": "AI Detection cookies",
+  "description": "Cookies on AI Detection: what a billing-view cookie and a consent cookie remember, and what the site does not set.",
+  "h1": "Cookies",
+  "heroText": "AI Detection sets a small number of cookies so the pricing view and your consent choice survive a reload. The free check does not need a cookie to score text in your browser.",
   "ctas": [
     {
-      "label": "Run a check with no cookie prompt",
-      "href": "/",
+      "label": "Read the privacy notes",
+      "href": "/privacy/",
       "primary": true
     },
     {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
+      "label": "Ask a cookie question",
+      "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "the-check-itself",
-      "title": "The check itself",
-      "body": "Pasting text and reading the result writes nothing to a cookie. Your draft is scored by the model running inside the page, so there is no session identifier to link a check to you.",
+      "id": "which-cookies",
+      "title": "Which cookies",
+      "body": "Two cookies cover the jobs this site actually has. Neither is an advertising cookie.",
       "items": [
         {
-          "title": "Model download",
-          "body": "The classifier file is a large download the browser caches so a second check does not fetch it again. It is a file in the browser cache, not a cookie, and clearing site data removes it."
+          "title": "Billing view",
+          "body": "Remembers whether you last looked at monthly or yearly prices, so the toggle opens where you left it."
         },
         {
-          "title": "No analytics cookie",
-          "body": "The site does not load a third-party analytics script on the checker. Reloading the page leaves nothing behind but that cached file."
+          "title": "Consent",
+          "body": "Remembers that you saw this note, so the same banner is not shown on every page."
+        },
+        {
+          "title": "Payment provider",
+          "body": "Checkout may set the provider's own cookies while the charge is in progress. Those follow the provider's policy, not this page."
         }
       ]
     },
     {
-      "id": "what-this-site-does-store",
-      "title": "What this site does store",
-      "body": "Two kinds of cookie appear, and neither is there before you sign in or start a checkout.",
+      "id": "your-choice",
+      "title": "Your choice",
+      "body": "You can refuse the billing-view cookie in your browser settings. The checker still runs. Prices simply open on the monthly view each time.",
       "items": [
         {
-          "title": "Sign-in session",
-          "body": "When you sign in with Google, a session cookie keeps you signed in and lets a saved report load under your account. It lasts until you sign out or the session expires, whichever comes first."
-        },
-        {
-          "title": "Checkout",
-          "body": "When you buy a plan, the payment provider sets the cookies it needs to take a payment securely and to spot fraud. Those cookies belong to the provider and are described in its own policy, linked on its checkout screen."
-        },
-        {
-          "title": "Remembered choice",
-          "body": "If a preference such as the chosen billing period is remembered between visits, it is stored on your device for that convenience alone and holds no text you have checked."
-        }
-      ]
-    },
-    {
-      "id": "managing-them",
-      "title": "Managing them",
-      "body": "Cookies are controlled in the browser, not on this site. Every browser offers a screen that lists what a site stored and a button that removes it.",
-      "items": [
-        {
-          "title": "Blocking the session cookie",
-          "body": "The site still works for a free check, but signing in stops and a saved report cannot be opened. There is no middle setting that keeps one and drops the other."
-        },
-        {
-          "title": "Clearing everything",
-          "body": "Removing site data signs you out and drops the cached model, so the next visit downloads it again. Nothing on the server changes except what you asked to delete."
-        },
-        {
-          "title": "Requests about stored data",
-          "body": "For a copy of what your account holds, or to delete it, use the [contact page](/contact/); for what the site stores beyond cookies, the [privacy policy](/privacy/) covers it. A paid plan's money questions go to the [refund page](/refund/)."
+          "title": "Clearing them",
+          "body": "Clearing site data in the browser removes both cookies. Stored reports on a paid plan are account records, not cookies, and are covered on the privacy page."
         }
       ]
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "AI Detection Cookies Policy",
-    "url": "https://site.example/cookies/",
-    "inLanguage": "en",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "AI Detection",
-      "url": "https://site.example/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Detection",
-      "url": "https://site.example/"
-    }
-  }
+  ]
 }

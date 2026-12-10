@@ -1,11 +1,11 @@
 {
   "name": "AI Detection",
   "short_name": "AI Detection",
-  "description": "Paste your draft and get an overall AI-likelihood score plus a flag on every sentence, computed in your own browser. Free, no sign-up, no character cap.",
+  "description": "Check pasted text or a PDF for AI-written sentences in your browser. See one overall score and every flagged sentence. Your text never leaves your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0b2b26",
-  "theme_color": "#0b2b26",
+  "background_color": "#14342c",
+  "theme_color": "#14342c",
   "icons": [
     {
       "src": "/favicon.svg",

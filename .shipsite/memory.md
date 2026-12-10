@@ -21,4 +21,4 @@ _(none yet)_
 - 2026-12-09 · The home first-screen render could not be drawn in this run: the owner's Cloudflare browser had spent its daily allowance (owner_browser_unavailable:daily_allowance_spent), so neither render_draft nor any visual QA of th — why: Every later stage must re-check the first screen in a real browser before trusting the layout: the sheet's height against the 900px fold, the 390px stacking, and the result's margin column were designed but never seen rendered. (from run_43920070-4cc-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-10 · The components section must name primary button, secondary button, disabled, upload area, text input, select and slider in English, each with hover, focus-visible, active and disabled, or the design check does not see it — why: A Chinese components section was complete and still failed components: until those English names were written. (from run_15aef951-fc8-design)

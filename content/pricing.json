@@ -1,56 +1,93 @@
 {
-  "title": "AI Detection Pricing – Free Browser Check and Pro Saved Reports",
-  "description": "The browser check is free with no sign up. Pro at $9.99 a month keeps your reports and adds exports and batches; Team adds seats and a shared library for a class.",
-  "h1": "AI Detection pricing",
-  "heroText": "These plans are for people who already run the free in-browser check and want the result kept, exported or shared: a student handing in a draft, a teacher or teaching assistant grading a class, two or three co-authors on one paper. Pick the plan that matches how many reports you keep and how many files you handle at once.",
+  "title": "AI detector pricing | AI Detection",
+  "description": "AI detector pricing for writers and reviewers who check drafts often. Compare Free, Pro and Team on AI Detection, with secure checkout and cancel anytime.",
+  "h1": "AI detector pricing",
+  "heroText": "These plans are for writers, editors and review teams who paste or upload drafts often and want the check to finish on their own device. The [free ai detector](/) stays open with no account. Paid plans add batch files and saved reports.",
   "ctas": [
     {
-      "label": "Check a draft free",
-      "href": "/#tool",
-      "primary": true
+      "label": "Start free, no account",
+      "href": "/",
+      "primary": false
     },
     {
-      "label": "Compare the plans",
-      "href": "#plans",
-      "primary": false
+      "label": "Start Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro_yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Team",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "team",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Team yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "team_yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Prices are in US dollars; a plan without the word yearly is billed monthly. Checkout is closed at the moment, so no plan shows a buy button: the free check needs no account and no card, and the paid columns are what the plans give once they are on sale again.",
+      "body": "The toggle opens on monthly.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. An overall score and every flagged sentence, with no character cap and no sign up. The check runs on your own device, so the free path finishes the whole job; the model downloads once, 34 MB, the first time you run it."
+          "body": "$0. Paste or upload a draft and get a probability score plus flagged sentences, with no account. Move to Pro when a batch or a saved report is the next step."
         },
         {
-          "title": "Pro — Recommended",
-          "body": "$4.99 for the first month, then $9.99 a month. 5,000 checks, 100 documents and 100 stored reports a month, exports as PDF or DOCX, one shareable link per report, 10 files a batch, 1 seat."
+          "title": "Pro",
+          "body": "First month $4.99 for new customers, then $9.99/month — offer ends January 15, 2027. A cleaner result, plus batch files and saved reports."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$8.25 a month, save 17%, billed $99 yearly. Same Pro allowances, paid once a year. Best value against twelve months of the monthly plan."
         },
         {
           "title": "Team",
-          "body": "$19.99 a month. 20,000 checks, 400 documents, 500 stored reports and 200 exports a month, 50 files a batch, 3 seats on one shared library, and a disputed flag reviewed by a person within one working day."
+          "body": "$19.99 a month. For a review desk that checks many files in one sitting, with a larger batch and a larger report shelf."
         },
         {
-          "title": "Pro — yearly",
-          "body": "$8.25 a month, billed $99 a year, save 17% against twelve monthly payments. The same Pro limits as the monthly plan; it suits a student who will check drafts through several terms."
+          "title": "Team yearly",
+          "body": "$16.58 a month, save 17%, billed $199 yearly. Same Team allowances, paid once a year."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Monthly",
+          "body": "One bill a month. This is the view the page opens on."
         },
         {
-          "title": "Team — yearly",
-          "body": "$16.58 a month, billed $199 a year, save 17% against twelve monthly payments. The same Team limits, for a class or a group that keeps one library across a school year."
+          "title": "Yearly",
+          "body": "One bill a year."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "Every column runs the same check: paste text of any length, press Check, and the result comes back as your own sentences with a score in the margin, which the threshold control re-sorts. The paid columns do not change the verdict. They keep it: a stored report you can reopen, a PDF or DOCX export, one share link per report, and batches of files checked together instead of one paste at a time.",
+      "title": "What changes between plans",
+      "body": "Paid allowances are listed here. Yearly plans match the monthly plan beside them.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "Free, Pro and Team allowances",
         "columns": [
-          "Feature",
+          "Allowance",
           "Free",
           "Pro",
           "Team"
@@ -58,40 +95,24 @@
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$9.99 a month ($99 a year)",
-              "$19.99 a month ($199 a year)"
+              "Checks a month",
+              "On the free check",
+              "5000",
+              "20000"
             ]
           },
           {
             "cells": [
-              "First-month price",
-              "—",
-              "$4.99 for new customers, then $9.99",
-              "—"
+              "Documents a month",
+              "On the free check",
+              "100",
+              "400"
             ]
           },
           {
             "cells": [
-              "Checks",
-              "The whole pasted text, no cap",
-              "5,000 a month",
-              "20,000 a month"
-            ]
-          },
-          {
-            "cells": [
-              "Documents",
-              "1 per check",
-              "100 a month",
-              "400 a month"
-            ]
-          },
-          {
-            "cells": [
-              "Files in one batch",
-              "1",
+              "Batch files in one run",
+              "Not included",
               "10",
               "50"
             ]
@@ -99,185 +120,144 @@
           {
             "cells": [
               "Stored reports",
-              "0",
+              "Not included",
               "100",
               "500"
             ]
-          },
-          {
-            "cells": [
-              "Report exports (PDF or DOCX)",
-              "0",
-              "100 a month",
-              "200 a month"
-            ]
-          },
-          {
-            "cells": [
-              "Shareable report link",
-              "Not included",
-              "1 per report",
-              "1 per report"
-            ]
-          },
-          {
-            "cells": [
-              "Seats on one library",
-              "1",
-              "1",
-              "3"
-            ]
-          },
-          {
-            "cells": [
-              "Disputed report reviewed by a person",
-              "Not included",
-              "Not included",
-              "Within one working day, by email"
-            ]
-          },
-          {
-            "cells": [
-              "Where the check runs",
-              "Your browser",
-              "Your browser",
-              "Your browser"
-            ]
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-09"
       }
+    },
+    {
+      "id": "trust",
+      "title": "Checkout",
+      "body": "Secure checkout. Cancel anytime."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Three things decide most purchases here: what is charged today, how a plan ends, and who can be reached when something goes wrong. A hosted payment provider takes every payment, so this site never sees your card. If a charge still looks wrong, the [contact form](/contact/) reaches the person who can fix it."
+      "body": "Answers that the cards and the table do not cover."
     }
   ],
   "faq": [
     {
-      "question": "What does the first month of Pro cost?",
-      "answer": "$4.99 for new customers, then $9.99 a month. The offer ends January 15, 2027, and after that a new subscription starts at $9.99 a month."
+      "question": "When does the first-month price end?",
+      "answer": "The end date is printed on the Pro card, inside the intro label. After that date, a new Pro checkout uses the regular monthly price on that card. Yearly plans have no intro price."
     },
     {
-      "question": "Can I cancel at any time?",
-      "answer": "Yes. Cancel from your account settings and the plan runs to the end of the period you already paid for, then drops to Free. Reports you already exported stay openable, read-only."
+      "question": "How do I cancel?",
+      "answer": "Cancel from the billing page linked in your receipt. Cancellation stops the next renewal. Checks and stored reports you already paid for stay available until the end of that paid period."
     },
     {
-      "question": "How do refunds work?",
-      "answer": "Write through the [contact form](/contact/) with the email on the account and the date of the charge. Refund eligibility, process and timing are set out on the [refund page](/refund/), and the hosted checkout states any tax."
+      "question": "What is the refund rule?",
+      "answer": "A charge you did not mean to make, or a plan that never delivered a check you paid for, is refunded. Write through the form on the [contact page](/contact/) with the receipt date and the plan name. The cases are on the [refunds page](/refund/)."
     },
     {
-      "question": "Why is the yearly plan cheaper?",
-      "answer": "Pro is $99 a year, which is $8.25 a month and saves 17% against twelve monthly payments of $9.99. The yearly charge is taken once, at checkout."
+      "question": "Does a yearly plan renew by itself?",
+      "answer": "Yes. A yearly plan renews once a year at the yearly price you chose, until you cancel. The monthly equivalent on the card is only a way to compare it with paying month by month."
     },
     {
-      "question": "What happens when I reach a limit?",
-      "answer": "The check in front of you still finishes, and the page shows which limit was reached and when it resets for the month. You can keep checking pasted text on Free the whole time."
+      "question": "Where do saved reports live?",
+      "answer": "A report you choose to save is kept with the plan. How that is handled, and how to ask for deletion, is on the [privacy page](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "AI Detection",
-        "url": "https://site.example/"
-      },
-      {
         "@type": "WebPage",
-        "@id": "https://site.example/pricing/",
+        "@id": "https://site.example/pricing/#webpage",
         "url": "https://site.example/pricing/",
-        "name": "AI Detection pricing",
+        "name": "AI detector pricing",
         "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "publisher": {
-          "@id": "https://site.example/#organization"
+          "@type": "WebSite",
+          "name": "AI Detection",
+          "url": "https://site.example/"
         }
       },
       {
         "@type": "Product",
-        "@id": "https://site.example/pricing/#pro",
         "name": "AI Detection Pro",
-        "description": "Saved reports, exports and batch checks on top of the free in-browser AI text check.",
         "brand": {
-          "@id": "https://site.example/#organization"
+          "@type": "Organization",
+          "name": "AI Detection"
         },
+        "description": "Monthly and yearly checks for writers and review teams.",
         "offers": [
           {
             "@type": "Offer",
+            "name": "Pro",
             "price": "4.99",
             "priceCurrency": "USD",
             "priceValidUntil": "2027-01-15",
-            "availability": "https://schema.org/InStock"
+            "url": "https://site.example/pricing/",
+            "description": "First month $4.99 for new customers, then $9.99/month — offer ends January 15, 2027"
           },
           {
             "@type": "Offer",
-            "price": "9.99",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "9.99",
-              "priceCurrency": "USD",
-              "billingDuration": {
-                "@type": "QuantitativeValue",
-                "value": 1,
-                "unitCode": "MON"
-              }
-            }
-          },
-          {
-            "@type": "Offer",
+            "name": "Pro yearly",
             "price": "99",
             "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "99",
-              "priceCurrency": "USD",
-              "billingDuration": {
-                "@type": "QuantitativeValue",
-                "value": 1,
-                "unitCode": "ANN"
-              }
-            }
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Team",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Team yearly",
+            "price": "199",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
           }
         ]
       },
       {
         "@type": "FAQPage",
-        "@id": "https://site.example/pricing/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does the first month of Pro cost?",
+            "name": "When does the first-month price end?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "$4.99 for new customers, then $9.99 a month. The offer ends January 15, 2027."
+              "text": "The end date is printed on the Pro card, inside the intro label. After that date, a new Pro checkout uses the regular monthly price on that card. Yearly plans have no intro price."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel at any time?",
+            "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Cancel from your account settings and the plan runs to the end of the period you already paid for, then drops to Free."
+              "text": "Cancel from the billing page linked in your receipt. Cancellation stops the next renewal. Checks and stored reports you already paid for stay available until the end of that paid period."
             }
           },
           {
             "@type": "Question",
-            "name": "How do refunds work?",
+            "name": "What is the refund rule?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Write through the contact form with the email on the account and the date of the charge. Eligibility, process and timing are set out on the refund page."
+              "text": "A charge you did not mean to make, or a plan that never delivered a check you paid for, is refunded. Write through the form on the contact page with the receipt date and the plan name. The cases are on the refunds page."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is the yearly plan cheaper?",
+            "name": "Does a yearly plan renew by itself?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro is $99 a year, which is $8.25 a month and saves 17% against twelve monthly payments of $9.99."
+              "text": "Yes. A yearly plan renews once a year at the yearly price you chose, until you cancel. The monthly equivalent on the card is only a way to compare it with paying month by month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do saved reports live?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A report you choose to save is kept with the plan. How that is handled, and how to ask for deletion, is on the privacy page."
             }
           }
         ]
