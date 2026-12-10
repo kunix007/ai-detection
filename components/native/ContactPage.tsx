@@ -40,7 +40,7 @@ export function ContactPage({ content, config, route }: NativeRouteProps) {
       <main id="main" className="page-main">
         <Container>
           <header className="page-head">
-            <h1>{content.h1}</h1>
+            <h1 className="text-display">{content.h1}</h1>
             {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
           </header>
         <Section id={sections[0]?.id ?? "write"} title={sections[0]?.title ?? "Write"}>
