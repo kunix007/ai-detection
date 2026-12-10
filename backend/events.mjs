@@ -13,14 +13,6 @@ const MAX_BODY = 4096;
 const RATE_LIMIT = 60;
 const RATE_WINDOW_MS = 60_000;
 const RETAIN_MS = 90 * 24 * 60 * 60 * 1000;
-const ENSURE_TABLE = `CREATE TABLE IF NOT EXISTS shipsite_events (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  path TEXT,
-  props TEXT,
-  occurred_at TEXT NOT NULL,
-  sid TEXT
-)`;
 
 const buckets = new Map();
 
@@ -29,15 +21,6 @@ function json(data, status, extra) {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extra },
   });
-}
-
-function insertEvent(db, id, name, path, props, occurredAt, sid) {
-  return db
-    .prepare(
-      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
-    )
-    .bind(id, name, path, JSON.stringify(props), occurredAt, sid)
-    .run();
 }
 
 function visitorKey(request) {
@@ -114,16 +97,14 @@ export async function handleEvents(request, env) {
   const occurredAt = new Date().toISOString();
   const cutoff = new Date(Date.now() - RETAIN_MS).toISOString();
   try {
-    await insertEvent(env.DB, id, name, path, props, occurredAt, sid);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    )
+      .bind(id, name, path, JSON.stringify(props), occurredAt, sid)
+      .run();
     await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
   } catch {
-    // A local check Worker starts with an empty D1. Create the table once and retry.
-    try {
-      await env.DB.prepare(ENSURE_TABLE).run();
-      await insertEvent(env.DB, id, name, path, props, occurredAt, sid);
-    } catch {
-      return json({ ok: false, error: "storage_failed" }, 500);
-    }
+    return json({ ok: false, error: "storage_failed" }, 500);
   }
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
