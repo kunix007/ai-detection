@@ -53,14 +53,22 @@ img { max-width: 100%; height: auto; }
 }
 .skip:focus { top: 8px; color: var(--sheet); }
 
-.site-header { position: sticky; top: 0; z-index: 10; background: #F4F1E6; color: #1C1915; }
-.site-header .brand, .site-header .brand span, .site-header .desk-nav a, .site-header .phone-nav, .site-header .phone-nav summary { color: #1C1915; background: transparent; }
-.site-header .bar.ss-container,
-.site-footer .foot-grid.ss-container,
-.site-footer .foot-note {
-  max-width: var(--container, 1200px);
-  padding-inline: var(--gutter, clamp(16px, 4vw, 32px));
-}
+.site-header, .site-footer {
+	  box-sizing: border-box;
+	  width: 100%;
+	  max-width: var(--container, 1200px);
+	  margin-inline: auto;
+	  padding-inline: var(--gutter, clamp(16px, 4vw, 32px));
+	}
+	.site-header { position: sticky; top: 0; z-index: 10; background: #F4F1E6; color: #1C1915; }
+	.site-header .bar.ss-container,
+	.site-footer .foot-grid.ss-container {
+	  max-width: none;
+	  width: 100%;
+	  margin-inline: 0;
+	  padding-inline: 0;
+	}
+	.site-header .brand, .site-header .brand span, .site-header .desk-nav a, .site-header .phone-nav, .site-header .phone-nav summary { color: #1C1915; background: transparent; }
 .bar {
   min-height: var(--header-h);
   display: flex;
@@ -77,7 +85,7 @@ img { max-width: 100%; height: auto; }
 .phone-panel { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 16px; }
 .phone-panel a { min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--ink); }
 
-.home { max-width: var(--container, 1200px); margin: 0 auto; padding: 4px var(--gutter, clamp(16px, 4vw, 32px)) 64px; }
+.home { max-width: none; margin: 0; padding: 4px 0 64px; }
 .home-head { max-width: 720px; margin-bottom: 8px; }
 .home-head h1 { font-size: clamp(28px, 3.2vw, 36px); line-height: 1.05; margin: 0 0 4px; }
 .home-head .lede { margin: 0; color: var(--sheet); font-size: 17px; max-width: 62ch; }
@@ -197,7 +205,8 @@ img { max-width: 100%; height: auto; }
 .is-clear .margin b { color: var(--clear); }
 .again { margin-top: 12px; }
 
-.prose { max-width: var(--container, 1200px); margin: 0 auto; padding: 0 var(--gutter, clamp(16px, 4vw, 32px)) var(--space-section); }
+.prose { max-width: none; margin: 0; padding: 0 0 var(--space-section); }
+	.prose > section { max-width: 80ch; margin-inline: 0; }
 .prose section { margin-top: var(--space-section); }
 .prose h2 { font-size: 32px; margin: 0 0 12px; }
 .prose p, .prose li { max-width: var(--measure); }
@@ -206,22 +215,22 @@ img { max-width: 100%; height: auto; }
 .steps h3, .items h3 { margin: 0 0 6px; font-size: 20px; }
 .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: var(--accent); font-weight: 700; }
 
-.site-footer { background: var(--pine-deep); color: var(--text); padding: 36px 0 28px; }
+.site-footer { background: var(--pine-deep); color: var(--text); padding-block: 36px 28px; }
 .foot-grid { display: flex; gap: 48px; flex-wrap: wrap; }
 .foot-title { margin: 0 0 8px; font-family: var(--heading-font); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .site-footer a { text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; }
 .site-footer a:hover { text-decoration: underline; }
-.foot-note { margin: 28px auto 0; color: var(--muted); font-size: 14px; }
+.foot-note { margin: 28px 0 0; padding-inline: 0; color: var(--muted); font-size: 14px; }
 
 .page-main { background: var(--sheet); color: var(--ink); padding: 0; }
 .page-main a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.page-head { padding: 28px 0 8px; }
-.page-main .ss-section[data-reading] > .ss-container,
-.page-main .ss-container {
-  max-width: var(--container, 1200px);
-  padding-inline: var(--gutter, clamp(16px, 4vw, 32px));
-}
+.page-head { padding: 28px 0 8px; max-width: none; margin-inline: 0; }
+.page-main .ss-section > .ss-container,
+	.page-main .ss-section[data-reading] > .ss-container {
+			  max-width: var(--container, 1200px);
+			  margin-inline: auto;
+		}
 @media (min-width: 1024px) {
   .page-main .ss-section[data-reading] > .ss-container,
   .page-main .ss-section[data-reading] ~ .ss-section > .ss-container {

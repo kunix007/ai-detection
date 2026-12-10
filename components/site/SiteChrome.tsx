@@ -72,8 +72,8 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             </ul>
           </nav>
         ))}
+        {config.footerNote ? <p className="foot-note">{config.footerNote}</p> : null}
       </Container>
-      {config.footerNote ? <Container><p className="foot-note">{config.footerNote}</p></Container> : null}
     </footer>
   );
 }

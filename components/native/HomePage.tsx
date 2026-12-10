@@ -1,3 +1,4 @@
+import { Container } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { DraftCheck } from "@/components/native/DraftCheck";
 import { renderCopy } from "@/components/native/copy";
@@ -11,13 +12,15 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main className="home">
-        <header className="home-head">
-          <h1>{content.h1}</h1>
-          <p className="lede">{renderCopy(content.heroText ?? "")}</p>
-        </header>
-        <DraftCheck t={t} />
+        <Container>
+          <header className="home-head">
+            <h1>{content.h1}</h1>
+            <p className="lede">{renderCopy(content.heroText ?? "")}</p>
+          </header>
+          <DraftCheck t={t} />
+        </Container>
       </main>
-      <div className="prose">
+      <Container className="prose">
         {sections.map((section) => (
           <section key={section.id} id={section.id}>
             <h2>{section.title}</h2>
@@ -75,7 +78,7 @@ export function HomePage({ content, config, route }: NativeRouteProps) {
             {t.checkReady}
           </a>
         </p>
-      </div>
+      </Container>
       <SiteFooter config={config} />
     </>
   );
