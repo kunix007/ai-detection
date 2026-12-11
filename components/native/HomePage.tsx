@@ -1,82 +1,62 @@
-import { Container } from "@/components/Layout";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { DraftCheck } from "@/components/native/DraftCheck";
-import { renderCopy } from "@/components/native/copy";
+// The home page, composed from the approved comp: the indigo field carries
+// the headline and the checker sheet (the whole first screen), then the
+// page's sections run on warm bands in the approved order, ending back at
+// the tool.
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import DetectorTool from "@/components/native/DetectorTool";
+import { FaqBlock, SectionBlock, InlineText, type ImageRef, type PageSection } from "@/components/native/blocks";
+import { DEFAULT_PRESET_TEXT } from "@/lib/sample-texts";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
-export function HomePage({ content, config, route }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
-  const sections = content.sections ?? [];
+type Cta = { label: string; href: string; primary: boolean };
+type HomeContent = {
+  title: string;
+  description: string;
+  h1: string;
+  heroText: string;
+  ctas: Cta[];
+  sections: PageSection[];
+  faq: { question: string; answer: string }[];
+  hero?: ImageRef;
+  schema?: unknown;
+};
+
+type PageProps = NativeRouteProps;
+
+export default function HomePage({ route, content, config }: PageProps): ReactNode {
+  const c = content as unknown as HomeContent;
+  const s = uiStringsFor(config.language);
+  const closing = { label: c.ctas[0].label, href: "#check" };
+
   return (
     <>
-      <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="home">
-          <header className="home-head">
-            <h1>{content.h1}</h1>
-            <p className="lede">{renderCopy(content.heroText ?? "")}</p>
-          </header>
-          <DraftCheck t={t} />
-      </main>
-      <div className="prose">
-        {sections.map((section) => (
-          <section key={section.id} id={section.id}>
-            <h2>{section.title}</h2>
-            {section.body ? <p>{renderCopy(section.body)}</p> : null}
-            {section.steps ? (
-              <ol className="steps">
-                {section.steps.map((step) => (
-                  <li key={step.title}>
-                    <h3>{step.title}</h3>
-                    <p>{renderCopy(step.body ?? "")}</p>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {section.items ? (
-              <ul className="items">
-                {section.items.map((item) => (
-                  <li key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{renderCopy(item.body ?? "")}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {section.table ? (
-              <div className="table-wrap">
-                <table className="price-table">
-                  <caption>
-                    {section.table.caption}
-                    {section.table.lastCheckedAt && section.table.rows.some((row) => row.sourceUrl) ? (
-                      <> · checked <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time></>
-                    ) : null}
-                  </caption>
-                  <thead>
-                    <tr>{section.table.columns.map((col) => <th key={col}>{col}</th>)}</tr>
-                  </thead>
-                  <tbody>
-                    {section.table.rows.map((row) => (
-                      <tr key={row.cells[0]}>
-                        {row.cells.map((cell, i) => (
-                          <td key={cell}>
-                            {i === 0 && row.sourceUrl ? <a href={row.sourceUrl}>{cell}</a> : cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
-          </section>
+      <a className="skip-link" href="#main">{s.skipToContent}</a>
+      <SiteHeader config={config} route={route} />
+      <main id="main">
+        <section className="ss-hero ss-lines">
+          <div className="ss-hero-head">
+            <h1>{c.h1}</h1>
+            <p className="hero-lead">
+              <InlineText text={c.heroText} />
+            </p>
+          </div>
+          <div className="ss-hero-tool">
+            <DetectorTool s={s} withFiles presetText={DEFAULT_PRESET_TEXT} />
+          </div>
+        </section>
+        {c.sections.map((section, index) => (
+          <SectionBlock
+            key={section.id}
+            section={section}
+            closingAction={index === c.sections.length - 1 ? closing : undefined}
+          />
         ))}
-        <p>
-          <a className="back" href="#draft-check">
-            {t.checkReady}
-          </a>
-        </p>
-      </div>
+        <FaqBlock faq={c.faq} heading={s.faqHeading} />
+      </main>
       <SiteFooter config={config} />
     </>
   );

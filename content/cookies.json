@@ -1,50 +1,63 @@
 {
-  "title": "AI Detection cookies",
-  "description": "Cookies on AI Detection: what a billing-view cookie and a consent cookie remember, and what the site does not set.",
-  "h1": "Cookies",
-  "heroText": "AI Detection sets a small number of cookies so the pricing view and your consent choice survive a reload. The free check does not need a cookie to score text in your browser.",
+  "title": "Cookie Policy — AI Detection",
+  "description": "How AI Detection uses cookies: scans run in your browser, and only a few preference cookies are stored. Control or clear them any time.",
+  "h1": "Cookie policy",
+  "heroText": "This page explains what AI Detection stores on your device and why. The short version: scans run in your browser, so the text you check and its results never reach a server, and the only things stored are a few browser preferences you can clear at any time.",
   "ctas": [
     {
-      "label": "Read the privacy notes",
+      "label": "Read the privacy policy",
       "href": "/privacy/",
       "primary": true
     },
     {
-      "label": "Ask a cookie question",
+      "label": "Ask us about cookies",
       "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "which-cookies",
-      "title": "Which cookies",
-      "body": "Two cookies cover the jobs this site actually has. Neither is an advertising cookie.",
+      "id": "no-scan-storage",
+      "title": "Your scans stay local",
+      "body": "AI Detection does the analysis in your browser, on your device. Nothing you paste or upload is sent to a server, so there is no scan history on our side to manage or delete.",
       "items": [
         {
-          "title": "Billing view",
-          "body": "Remembers whether you last looked at monthly or yearly prices, so the toggle opens where you left it."
+          "title": "Text and results",
+          "body": "The text you check, the overall score, and the sentence-level highlights never leave your device. If you close the tab, they are gone."
         },
         {
-          "title": "Consent",
-          "body": "Remembers that you saw this note, so the same banner is not shown on every page."
-        },
-        {
-          "title": "Payment provider",
-          "body": "Checkout may set the provider's own cookies while the charge is in progress. Those follow the provider's policy, not this page."
+          "title": "No account, no tracking of use",
+          "body": "You can run a scan with no sign up, so there is no profile of what you scanned tied to you."
         }
       ]
     },
     {
-      "id": "your-choice",
-      "title": "Your choice",
-      "body": "You can refuse the billing-view cookie in your browser settings. The checker still runs. Prices simply open on the monthly view each time.",
+      "id": "what-we-do-store",
+      "title": "What is stored on your device",
+      "body": "A small number of browser entries keep the site working the way you left it. They contain no personal details beyond what you can see in them.",
       "items": [
         {
-          "title": "Clearing them",
-          "body": "Clearing site data in the browser removes both cookies. Stored reports on a paid plan are account records, not cookies, and are covered on the privacy page."
+          "title": "Preference entries",
+          "body": "Entries that remember simple choices, such as whether you have already read a notice. These last until you clear them."
+        },
+        {
+          "title": "Session entries",
+          "body": "Entries that exist only while your browser session is open, then expire on their own."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "This site runs no third-party advertising or cross-site tracking scripts, so no advertising cookie is set here."
         }
       ]
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "Every major browser lets you see and delete stored site data, or block it in its settings. Blocking site data may reset your preferences, but every scan still works the same way. To ask a question about what is stored, write to us through the form on the contact page."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }

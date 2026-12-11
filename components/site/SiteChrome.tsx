@@ -1,68 +1,119 @@
 "use client";
 
+// The site's own chrome: header, footer and skip link, in the indigo margin
+// desk design. Every page renders <SiteHeader/> at the top and <SiteFooter/>
+// at the bottom. The header renders config.nav with aria-current and the
+// brand from config.brandLogo (no account area: this site launches free
+// first, with no sign-in anywhere); the footer renders config.footerGroups
+// and config.footerNote.
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { SiteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
-import { Container } from "@/components/Layout";
+import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
+import type { Route, SiteConfig } from "@/lib/site-config";
 
-function pathOf(href: string) {
-  return href.split("#")[0] || "/";
+type ChromeProps = {
+  config: SiteConfig;
+  route?: Route;
+  language?: string;
+  // Optional: FrozenCopy and NativeToolHome pass it, but aria-current is
+  // derived from usePathname so a page that omits it still marks the current link.
+  currentPath?: string;
+};
+
+export function SkipLink({ label, target }: { label: string; target: string }) {
+  return (
+    <a className="skip-link" href={target}>
+      {label}
+    </a>
+  );
 }
 
-export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
-  const t = uiStringsFor(config.language);
+export function SiteHeader({ config, route, language, currentPath }: ChromeProps) {
+  const s = uiStringsFor(language);
+  const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const nav = config.nav ?? [];
-  const pathname = usePathname() || currentPath || "/";
+  const here = pathname || currentPath || route?.path || "";
+  const isActive = (href: string) => here === href || (href !== "/" && here.startsWith(href));
+
+  const linkProps = (href: string) => ({
+    "aria-current": isActive(href) ? ("page" as const) : undefined,
+    onClick: () => setOpen(false),
+  });
+
   return (
-    <header className="site-header">
-      <Container className="bar">
-        <a className="skip" href={pathname === "/" ? "#draft-check" : "#main"}>
-          {t.skip}
-        </a>
-        <Link className="brand" href="/">
-          {config.brandLogo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={config.brandLogo} alt="" width={28} height={28} />
-          ) : null}
-          <span>{config.brandName}</span>
+    <header className="ss-header ss-lines" ref={headerRef}>
+      <SkipLink label={s.skipToContent} target="#main" />
+      <div className="ss-header-row">
+        <Link className="ss-brand" href="/" aria-label={s.brandName}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={config.brandLogo ?? undefined} alt="" width={28} height={28} />
+          <span>{s.brandName}</span>
         </Link>
-        <nav className="desk-nav" aria-label={config.brandName}>
-          {nav.map((item) => {
-            const on = pathOf(item.href) === pathname;
-            return (
-              <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined}>
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="ss-nav" aria-label={s.primaryNav}>
+          {nav.map((item) => (
+            <Link key={item.href} href={item.href} {...linkProps(item.href)}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
-        <details className="phone-nav">
-          <summary>{t.navOpen}</summary>
-          <div className="phone-panel">
-            {nav.map((item) => {
-              const on = pathOf(item.href) === pathname;
-              return (
-                <Link key={item.href} href={item.href} aria-current={on ? "page" : undefined}>
+        <button
+          type="button"
+          className="ss-menu-btn"
+          aria-expanded={open}
+          aria-controls="ss-mobile-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? s.closeMenu : s.openMenu}
+        </button>
+      </div>
+      <div className="ss-menu" id="ss-mobile-menu" data-open={open}>
+        <div className="ss-menu-inner">
+          <ul>
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} {...linkProps(item.href)}>
                   {item.label}
                 </Link>
-              );
-            })}
-            </div>
-        </details>
-      </Container>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </header>
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
-  const groups = config.footerGroups ?? [];
+export function SiteFooter({ config, language }: ChromeProps) {
+  const s = uiStringsFor(language);
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="site-footer">
-      <Container className="foot-grid">
-        {groups.map((group) => (
+    <footer className="ss-footer ss-lines">
+      <div className="ss-footer-grid">
+        <div>
+          <div className="ss-footer-brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={config.brandLogo ?? undefined} alt="" width={28} height={28} />
+            <span>{s.brandName}</span>
+          </div>
+        </div>
+        {(config.footerGroups ?? []).map((group) => (
           <nav key={group.title} aria-label={group.title}>
-            <p className="foot-title">{group.title}</p>
+            <h2 className="ss-footer-title">{group.title}</h2>
             <ul>
               {group.links.map((link) => (
                 <li key={link.href}>
@@ -72,8 +123,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             </ul>
           </nav>
         ))}
-        {config.footerNote ? <p className="foot-note">{config.footerNote}</p> : null}
-      </Container>
+      </div>
+      <div className="ss-footer-small">
+        <p>{config.footerNote}</p>
+        <p>{formatMessage(s.copyright, { year })}</p>
+      </div>
     </footer>
   );
 }

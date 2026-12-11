@@ -1,113 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Container, Section, Cards } from "@/components/Layout";
-import type { NativeRouteProps } from "@/components/native/registry";
-import { renderCopy } from "./copy";
+import type { NativeRouteProps } from "./registry";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { InlineText, DataTable } from "./blocks";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-const MONTHLY = [
-  { id: "pro_monthly", name: "Pro", price: "$4.99", note: "first month, then $9.99/month", lead: true },
-  { id: "team_monthly", name: "Team", price: "$19.99", note: "a month", lead: false },
-];
-const YEARLY = [
-  { id: "pro_yearly", name: "Pro yearly", price: "$8.25", note: "a month, billed $99 yearly", lead: true },
-  { id: "team_yearly", name: "Team yearly", price: "$16.58", note: "a month, billed $199 yearly", lead: false },
-];
+function priceOf(section: { items?: { title?: string; body?: string }[] }, index: number) {
+  const item = section.items?.[index];
+  return { title: item?.title ?? "", body: item?.body ?? "", features: item?.body?.split("\n").slice(1) ?? [] };
+}
 
-export function PricingPage({ content, config, route }: NativeRouteProps) {
-  const [yearly, setYearly] = useState(false);
-  const sections = content.sections ?? [];
-  const plans = sections.find((s) => s.id === "plans");
-  const comparison = sections.find((s) => s.id === "comparison");
-  const trust = sections.find((s) => s.id === "trust");
-  const faqSection = sections.find((s) => s.id === "faq");
-  const shown = yearly ? YEARLY : MONTHLY;
-  void shown;
-
-  return (
-    <>
-      <SiteHeader config={config} currentPath={route.path} />
-      <main id="main" className="page-main pricing-main">
-        <Container>
-        <header className="page-head">
-            <h1 className="text-display">{content.h1}</h1>
-            {content.heroText ? <p className="lede">{renderCopy(content.heroText)}</p> : null}
-        </header>
-        <Section id="plans" title={plans?.title ?? "Plans"}>
-          {plans?.body ? <p>{plans.body}</p> : null}
-          <div className="plans" data-billing={yearly ? "yearly" : "monthly"}>
-            <div className="bill-toggle" role="group" aria-label="Billing period">
-              <button type="button" className={yearly ? "" : "is-on"} aria-pressed={!yearly} onClick={() => setYearly(false)}>
-                {plans?.steps?.[0]?.title ?? "Monthly"}
-              </button>
-              <button type="button" className={yearly ? "is-on" : ""} aria-pressed={yearly} onClick={() => setYearly(true)}>
-                {plans?.steps?.[1]?.title ?? "Yearly"}
-              </button>
-            </div>
-            <div className="plan-grid">
-              <article className="tier free">
-                <h3>Free</h3>
-                <strong className="price">$0</strong>
-                <p>{plans?.items?.[0]?.body}</p>
-                <a className="plan-cta" href="/">Start free, no account</a>
-              </article>
-              {MONTHLY.map((plan) => (
-                <article key={plan.id} className={plan.lead ? "tier is-lead" : "tier"} hidden={yearly}>
-                  <h3>{plan.name}</h3>
-                  <strong className="price">{plan.price}</strong>
-                  <p>{plan.note}</p>
-                  <span className="plan-cta is-soon">Coming soon</span>
-                </article>
-              ))}
-              {YEARLY.map((plan) => (
-                <article key={plan.id} className={plan.lead ? "tier is-lead" : "tier"} hidden={!yearly}>
-                  <h3>{plan.name}</h3>
-                  <strong className="price">{plan.price}</strong>
-                  <p>{plan.note}</p>
-                  <span className="plan-cta is-soon">Coming soon</span>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Section>
-        {comparison?.table ? (
-          <Section id="comparison" title={comparison.title}>
-            {comparison.body ? <p>{comparison.body}</p> : null}
-            <table className="price-table">
-              <caption>{comparison.table.caption}</caption>
-              <thead>
-                <tr>{comparison.table.columns.map((col) => <th key={col}>{col}</th>)}</tr>
-              </thead>
-              <tbody>
-                {comparison.table.rows.map((row) => (
-                  <tr key={row.cells[0]}>{row.cells.map((cell) => <td key={cell}>{cell}</td>)}</tr>
-                ))}
-              </tbody>
-            </table>
-          </Section>
-        ) : null}
-        {trust ? (
-          <Section id="trust" title={trust.title}>
-            {trust.body ? <p>{trust.body}</p> : null}
-          </Section>
-        ) : null}
-        {faqSection ? (
-          <Section id="faq" title={faqSection.title}>
-            {faqSection.body ? <p>{faqSection.body}</p> : null}
-            <div className="faq">
-              {(content.faq ?? []).map((item) => (
-                <div key={item.question}>
-                  <h3>{item.question}</h3>
-                  <p>{renderCopy(item.answer)}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
-        ) : null}
-        </Container>
-      </main>
-      <SiteFooter config={config} />
-    </>
-  );
+export default function PricingPage({ route, content, config }: NativeRouteProps) {
+  const s = uiStringsFor(config.language);
+  const [annual, setAnnual] = useState(true);
+  const salesPaused = !config.publicSalesAllowed;
+  return <><a className="skip-link" href="#main">{s.skipToContent}</a><SiteHeader config={config} route={route} language={config.language} />
+    <main id="main"><div className="ss-band pricing-page"><div className="container">
+      <header className="inner-head"><h1>{content.h1}</h1><p><InlineText text={content.heroText} /></p>
+        <div className="billing-toggle" role="group" aria-label={s.billingPeriod}><button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>{s.monthly}</button><button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>{s.annual}</button></div>
+      </header>
+      {salesPaused ? <p className="sales-paused" role="status">{s.salesPaused}</p> : null}
+      {content.sections.map((section) => {
+        if (section.id === "plans") return <section id={section.id} className="pricing-section plans-section" key={section.id}><h2 className="sr-only">{section.title}</h2><div className="pricing-tiers">{[0, 1, 2].map((tier) => {
+          const plan = priceOf(section, annual ? tier + 3 : tier);
+          const [price, period] = plan.title.split(" — ");
+          return <article className={`price-tier${tier === 1 ? " recommended" : ""}`} key={`${annual}-${tier}`}>{tier === 1 ? <p className="tier-badge">{s.recommended}</p> : null}<h3>{plan.body.split("\n")[0]}</h3><p className="tier-price">{price}</p><p className="tier-period">{period}</p><ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>{tier === 0 ? <a className="ss-secondary" href={content.ctas?.[0]?.href ?? "/free-ai-detector/"}>{content.ctas?.[0]?.label ?? s.reportCta}</a> : <p className="tier-unavailable">{s.salesPaused}</p>}</article>;
+        })}</div></section>;
+        if (section.id === "comparison") return <section id={section.id} className="pricing-section comparison-section" key={section.id}><h2>{section.title}</h2><p><InlineText text={section.body ?? ""} /></p>{section.table ? <><p className="table-checked">{s.lastChecked} <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time></p><DataTable table={section.table} /></> : null}</section>;
+        if (section.id === "faq") return <section id={section.id} className="pricing-section pricing-faq" key={section.id}><h2>{section.title}</h2>{content.faq?.map((item) => <details key={item.question}><summary>{item.question}</summary><p><InlineText text={item.answer} /></p></details>)}</section>;
+        return <section id={section.id} className="pricing-section trust-section" key={section.id}><h2>{section.title}</h2><p><InlineText text={section.body ?? ""} /></p>{section.items?.map((item) => <div key={item.title}><h3>{item.title}</h3><p><InlineText text={item.body ?? ""} /></p></div>)}</section>;
+      })}
+    </div></div></main><SiteFooter config={config} language={config.language} /></>;
 }

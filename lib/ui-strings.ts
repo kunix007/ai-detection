@@ -1,81 +1,128 @@
-const primary = {
-  skip: "Skip to the check",
-  navOpen: "Open menu",
-  navClose: "Close menu",
-  textLabel: "Text to check",
-  textHint: "Nothing is uploaded.",
-  textPlaceholder: "Paste a paragraph, an essay, or a whole page.",
-  fileLabel: "Or open a file",
-  chooseFile: "Choose a PDF, DOCX or TXT file",
-  fileChosen: "File ready: {name}",
-  thresholdLabel: "Flag sentences at or above",
-  thresholdValue: "{n}%",
-  sample: "Use sample text",
-  clear: "Clear",
-  checkWait: "Paste text or choose a file",
-  checkReady: "Check this draft",
-  checking: "Reading the draft",
-  progressExtract: "Extracting the text",
-  progressScore: "Scoring each sentence",
-  resultOverall: "Overall, machine-written patterns",
-  resultCount: "{flagged} of {total} sentences flagged",
-  resultWords: "{words} words",
-  marginFlag: "Flagged",
-  marginClear: "Clear",
-  again: "Check another draft",
-  errorEmpty: "Paste some text, or choose a file that has a text layer.",
-  errorTooLarge: "That file is over 8 MB. Split it and check the part you are handing in.",
-  errorUnsupported: "Open a PDF, DOCX or TXT file. Other formats are not read.",
-  errorUnreadable: "That file could not be read. If it is a scan, paste the text instead.",
-  errorGeneric: "The check stopped. Try again, or paste the text directly.",
-  waitNote: "A free check runs in this tab. Pro keeps the report.",
-  offerTitle: "Keep this report",
-  offerBody: "The score stays on this screen. Pro saves it, exports a marked file, and shares a link.",
-  offerBullet1: "Saved reports, a marked-file export, and a share link",
-  offerBullet2: "200 checks a month, files up to 8 MB",
-  offerBullet3: "Cancel any time from the billing portal",
-  offerButton: "Save reports on Pro, $9.99 first month",
-  offerTerms: "Then $9.99 a month. Cancel any time.",
-  notNow: "Not now",
-  sampleCredit: "Public-domain prose sample.",
-  footerNote: "Scores are a second opinion, not proof of who wrote a sentence.",
-  contactSending: "Sending",
-  contactSent: "Message stored. A reply goes to the address you gave.",
-  contactFail: "The message was not stored. Try again in a moment.",
-  contactEmail: "Email for the reply",
-  contactMessage: "Message",
-  contactSend: "Send the message",
-  priceMonthly: "Monthly",
-  priceYearly: "Yearly",
-  priceSave: "Save {n}",
-  billedYear: "Billed {amount} a year",
+// The words the site's own code writes, in every language the site serves.
+//
+// Page copy lives in content/*.json. Everything else a visitor reads comes
+// from here: a tool's labels, buttons, states and errors, the chrome's words,
+// the contact form. Pages pass uiStringsFor(language) to client tools as
+// props; a client component never imports lib/site-config.
+
+export type UiStrings = typeof en;
+
+const en = {
+  // — chrome —
+  skipToContent: "Skip to content",
+  reportCta: "Check text with the free detector",
+  salesPaused: "Paid subscriptions are not on sale right now. The complete on-screen result and text report remain free.",
+  lastChecked: "Last checked",
+  billingPeriod: "Billing period",
+  monthly: "Monthly",
+  annual: "Yearly",
   perMonth: "/ month",
-  currentPlan: "Current plan",
-  startFree: "Start on the free check",
-  recommended: "Most writers start here",
-  faqTitle: "Questions",
-  onThisPage: "On this page",
-} satisfies Record<string, string>;
+  perMonthAnnual: "/ month, billed yearly",
+  recommended: "Recommended",
+  contactFormLabel: "Send a message",
+  sendMessage: "Send message",
+  contactEmailAddress: "hello@ai-detection.com",
+  contactName: "Your name (optional)",
+  contactEmail: "Email for a reply",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSuccess: "Your message was stored and sent to the site owner.",
+  contactError: "The message could not be stored. Please try again or email hello@ai-detection.com.",
+  openMenu: "Menu",
+  closeMenu: "Close menu",
+  primaryNav: "Main navigation",
+  brandName: "AI Detection",
+  copyright: "© {year} AI Detection. Independent — not affiliated with the checkers compared on this site.",
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+  // — the checker's first screen —
+  textLabel: "Text to check",
+  textPlaceholder: "Paste text here…",
+  chooseFile: "Choose file",
+  replaceFile: "Choose a different file",
+  fileHint: "PDF, DOCX or TXT — checked on your device",
+  fileChosen: "Chosen: {name}",
+  checkFile: "Check this file",
+  checkFileEmpty: "Choose a file first",
+  checkAFile: "Check a file instead",
+  charCount: "{count} characters · no limit",
+  clear: "Clear",
+  trySample: "Try a sample text",
+  trySampleNext: "Try another sample — {title}",
 
-const translations: Record<string, Partial<UiStrings>> = {};
+  primaryNotReady: "Paste text to check",
+  primaryReady: "Analyze this text",
+  primaryWorking: "Checking…",
+  privacyLine: "Nothing is uploaded — the check runs in your browser.",
 
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  progressTitle: "Checking your text",
+  workLoadStart: "Loading the on-device checker — first run only, then it stays in your browser.",
+  workLoad: "Downloading the checker — {loaded} of {total} MB.",
+  workRead: "Reading your file — page {page} of {pages}.",
+  workReadSimple: "Reading your text.",
+  workScore: "Scoring part {done} of {total}.",
+  barLabel: "Check progress",
+
+  emptyError: "Paste some text to check first.",
+  errUnsupported: "That file type isn't supported — use a PDF, DOCX or TXT file.",
+  errTooLarge: "That file is over 30 MB — try a smaller one.",
+  errEmptyFile: "No readable text in that file.",
+  errUnreadable: "That file could not be read — it may be damaged or protected.",
+  errModel: "The on-device checker could not load — check your connection and try again.",
+  errGeneric: "Something went wrong — try again.",
+  retry: "Try again",
+
+  resultHeading: "Your result",
+  overallLabel: "Overall AI probability",
+  bandLow: "Likely human",
+  bandMixed: "Mixed signals",
+  bandHigh: "Likely AI",
+  legendHeading: "How to read the result",
+  legendLow: "Plain, grey score — likely human writing",
+  legendMixed: "Ink score — mixed signals",
+  legendHigh: "Highlighted — likely AI writing",
+  flaggedCount: "{flagged} of {total} sentences read as machine-written.",
+  disclaimer: "A score is an estimate, not evidence of cheating.",
+  shortCaveat: "Short inputs are hard to judge — treat this score with care.",
+  modelNote: "RoBERTa classifier, {backend} — on your device.",
+  reasonLabel: "Why flagged",
+  sentenceScoreLabel: "AI probability",
+  downloadReport: "Download report (.txt)",
+  savedNote: "Report saved.",
+  faqHeading: "Frequently asked questions",
+
+  // — sample chips (labels for lib/sample-texts.ts entries) —
+  sampleHuman1: "Three Men in a Boat, 1889",
+  sampleHuman2: "Pride and Prejudice, 1813",
+  sampleHuman3: "Little Women, 1868",
+  sampleAi1: "AI-style workplace memo",
+  sampleAi2: "AI-style remote-work essay",
+  sampleAi3: "AI-style wellness advice",
+
+  // — contact form —
+  formHeading: "Write to us",
+  emailLabel: "Your email",
+  emailPlaceholder: "you@example.com",
+  messageLabel: "Your message",
+  messagePlaceholder: "Tell us what happened, and what you expected.",
+  send: "Send message",
+  sending: "Sending…",
+  sent: "Thanks — your message is stored. Replies go to {email}.",
+  sendInvalid: "Add your email and a short message first.",
+  sendFailed: "That didn't send — check your connection and try again.",
+};
+
+export const uiStrings: Record<string, UiStrings> = {
+  en,
+};
+
+export function uiStringsFor(language?: string): UiStrings {
+  return uiStrings[language?.toLowerCase() ?? "en"] ?? en;
 }
 
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+/** "Downloading — {loaded} of {total} MB" + {loaded: 34, total: 121} → filled line. */
+export function formatMessage(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (whole, key: string) =>
+    Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : whole,
+  );
 }

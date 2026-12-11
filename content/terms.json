@@ -1,69 +1,50 @@
 {
-  "title": "AI Detection terms",
-  "description": "Terms for using AI Detection: what a probability score is, what it is not, and how plans are billed.",
-  "h1": "Terms",
-  "heroText": "AI Detection is an independent site run by its owner. It is not affiliated with any model maker or with any other detector. Using the checker means you accept the limits below.",
-  "ctas": [
-    {
-      "label": "See the plans",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Read the refund rule",
-      "href": "/refund/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Service | AI Detection",
+  "description": "The terms for using AI Detection: fair use of the checker, what a score may be relied on for, and how paid plans are billed and cancelled.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the free checker and the paid plans. In short: use the tool on text you have the right to check, and never treat a score as proof of authorship.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-you-get",
-      "title": "What you get",
-      "body": "You get a probability score and the sentences the classifier flagged. That is an estimate from the model version then in use, not a finding that a person did or did not write the draft.",
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "The checker is provided for inspecting text you have the right to process. Do not use it to process material you are not permitted to handle, and do not attempt to disrupt or automate abuse of the site.",
       "items": [
         {
-          "title": "Your drafts",
-          "body": "You keep the rights in text you paste or upload. The check needs a temporary right to read that text so it can return the score."
-        },
-        {
-          "title": "No decision by itself",
-          "body": "Do not treat the score as the only basis for a grade, a hiring call or a publication decision. A false positive is possible, and a low score is not a certificate of authorship."
-        },
-        {
-          "title": "Academic integrity",
-          "body": "If you review student work, the score is a prompt to read the draft again, not a misconduct finding. Your institution's academic integrity rules still govern what happens next."
+          "title": "No account for free use",
+          "body": "The free checker needs no account. Paid plans need one, so their entitlements can be enforced."
         }
       ]
     },
     {
-      "id": "plans-and-use",
-      "title": "Plans and acceptable use",
-      "body": "A paid plan is billed as the pricing page states, through the payment provider, until you cancel. The free check needs no account.",
+      "id": "results-and-no-warranty",
+      "title": "What a result may be relied on for",
+      "body": "Scores are informational. No detector is perfectly accurate, and a result from this site must never be the sole basis for an academic, employment or publishing decision about a person.",
       "items": [
         {
-          "title": "Do not misuse it",
-          "body": "Do not send text you have no right to read, and do not use the checker to harass a named person. Automated scraping of the checker is not allowed."
-        },
-        {
-          "title": "Model changes",
-          "body": "The model version can change. A score from an older version is not re-run unless you check the text again."
-        },
-        {
-          "title": "Stopping the service",
-          "body": "The owner may suspend a plan that breaks these terms. A charge for a period that never delivered a check is handled under the refund rule."
+          "title": "Service provided as is",
+          "body": "The tool is offered without a warranty of accuracy or uninterrupted availability, to the extent the law allows."
         }
       ]
     },
     {
-      "id": "independence",
-      "title": "Names and independence",
-      "body": "Product names that appear in explanations are used so you can tell the tools apart. AI Detection does not speak for those products and is not endorsed by them.",
-      "items": [
-        {
-          "title": "Who to write to",
-          "body": "Questions about these terms go through the form on the [contact page](/contact/). There is no separate legal desk."
-        }
-      ]
+      "id": "subscriptions",
+      "title": "Paid plans, cancellation and refunds",
+      "body": "Paid plans are billed as described on the pricing page. You can cancel at any time; cancellations and refunds follow the [refund & cancellation policy](/refund/)."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and questions",
+      "body": "These terms may change; the current version always lives on this page. Questions go through the [contact form](/contact/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detection"
+    }
+  }
 }
