@@ -1,68 +1,47 @@
 {
-  "title": "AI Detection: contact",
-  "description": "Write to AI Detection about a score that looks wrong, a missing feature, a plan or a billing charge, or a privacy request. Use the form on this page.",
+  "title": "Contact AI Detection — Send a Message | AI Detection",
+  "description": "Write to AI Detection about a result that looks wrong, a billing question, a privacy request or a missing feature. The owner reads every message from the form.",
   "h1": "Contact AI Detection",
-  "heroText": "Use the form on this page. A message about a score from the [free AI detector](/free-ai-detector/) should include the text you checked and the percentage you expected, so it can be looked at.",
-  "ctas": [
-    {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "The message form below goes straight to the site's owner, an independent operator who reads every message. Tell the site what you need and include the details listed for your kind of message so it can be acted on.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "The form is read by the owner. These are the messages that can be acted on.",
+      "body": "One kind of message at a time, with what helps most in each.",
       "items": [
         {
-          "title": "A score that looks wrong",
-          "body": "Include the draft text you checked and the percentage you expected, plus the sentences you think were flagged in error."
+          "title": "A result that looks wrong",
+          "body": "Paste the text you checked, the overall score you got, and what you expected. A specific example can actually be investigated; a general complaint cannot."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "Name the plan, the date of the charge and the amount. Payments run through Stripe, so include the email address on the payment if it differs from your account."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what data you are asking about — saved documents, account details or a contact message — and the site will confirm what exists and delete what you ask."
         },
         {
           "title": "A missing feature",
-          "body": "Say what you tried to do and what the page did instead. A file type the page does not open is a feature request, not a bug."
-        },
-        {
-          "title": "A plan or a charge",
-          "body": "Name the plan from [AI Detection pricing](/pricing/) and the date of the charge. Refund questions are answered on [Refunds and Cancellation](/refund/)."
-        },
-        {
-          "title": "Privacy or deletion",
-          "body": "Say which saved result you want removed and the account email it sits under. A free check keeps nothing to delete. How checks are stored is on [Privacy](/privacy/)."
+          "body": "Describe the job you could not finish. Feature requests from real tasks shape what gets built next."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What this page cannot help with",
-      "body": "Some requests have no answer this site can give.",
+      "id": "what-the-site-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "The checker produces an estimate, and that bounds what anyone here can honestly do.",
       "items": [
         {
-          "title": "A grade decision",
-          "body": "The score is an estimate. This site cannot say whether a student should pass, fail or be referred."
+          "title": "Judging a misconduct case",
+          "body": "The site cannot decide whether a student or colleague wrote a text, write letters for an academic-integrity process, or certify that any score proves anything."
         },
         {
-          "title": "Another product's account",
-          "body": "A login, a credit balance or a charge on another detector is theirs to resolve."
-        },
-        {
-          "title": "Legal advice",
-          "body": "Nothing sent through this form is legal advice about academic misconduct."
+          "title": "Guaranteeing a score",
+          "body": "No detector can promise an outcome in advance, so requests to certify a document before submission get the same honest answer: run the check and read the limits."
         }
       ]
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact AI Detection",
-    "url": "https://site.example/contact/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "AI Detection",
-      "url": "https://site.example/"
-    }
-  }
+  ]
 }

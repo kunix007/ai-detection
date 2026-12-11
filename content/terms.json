@@ -1,71 +1,44 @@
 {
-  "title": "AI Detection: terms",
-  "description": "Terms for using AI Detection. The score is an estimate, not a finding of authorship. The site is independent and not affiliated with any model maker.",
-  "h1": "Terms",
-  "heroText": "By checking a draft on the [free AI detector](/free-ai-detector/) or buying a plan you accept these terms. The percentage is an estimate of style, not a decision about who wrote the work.",
-  "ctas": [
-    {
-      "label": "Read the refunds page",
-      "href": "/refund/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Service | AI Detection",
+  "description": "The terms for using AI Detection: what the service provides, what scores mean, subscriptions and cancellation, and acceptable use.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the free checker and any paid plan on AI Detection. In short: the tool gives estimates, your content stays yours, and subscriptions cancel anytime.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-the-score-is",
-      "title": "What the score is",
-      "body": "The tool returns one AI percentage and a list of flagged sentences. That output is an estimate you use as a starting point for your own reading.",
+      "id": "the-service",
+      "title": "What the service provides",
+      "body": "AI Detection is an independent site, run by its owner, that checks text and documents for writing patterns typical of AI-generated content.",
       "items": [
         {
-          "title": "Not a finding",
-          "body": "A high percentage is not proof that a model wrote the draft, and a low one is not proof that a person did."
+          "title": "Estimates, not proof",
+          "body": "Every score is a probability estimate. It is not a certification of authorship and must not be presented as evidence in an academic-integrity, employment or legal decision on its own."
         },
         {
-          "title": "Your decision",
-          "body": "Any grade, referral or publication decision is yours. The site does not make it and does not defend it."
+          "title": "No affiliation",
+          "body": "AI Detection is not affiliated with, endorsed by, or connected to OpenAI, Google, Grammarly, GPTZero, Turnitin or any other company named on this site. Product names belong to their owners."
         }
       ]
     },
     {
-      "id": "plans-and-payment",
-      "title": "Plans and payment",
-      "body": "Paid plans are billed through the checkout on [AI Detection pricing](/pricing/). Prices, allowances and billing periods are stated there and are not repeated here.",
-      "items": [
-        {
-          "title": "Cancellation",
-          "body": "A monthly or yearly plan can be cancelled and then ends at the close of the period already paid."
-        },
-        {
-          "title": "Refunds",
-          "body": "Refund terms live on [Refunds and Cancellation](/refund/). A dispute about a charge starts with the [contact form](/contact/), with the date and the plan name."
-        }
-      ]
+      "id": "your-content",
+      "title": "Your content",
+      "body": "Text and files you check stay on your device. You keep all rights to anything you submit; the site claims no licence over it. What you save to a paid account stays stored until you delete it or cancel, and a saved document is removed when your account is closed."
     },
     {
-      "id": "independent-site",
-      "title": "An independent site",
-      "body": "AI Detection is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any model maker or any other detector.",
-      "items": [
-        {
-          "title": "Names used here",
-          "body": "Product names appear only to say what this site is not. They are the property of their owners."
-        },
-        {
-          "title": "Acceptable use",
-          "body": "Do not use the tool to harass a student, to fabricate a report, or to submit someone else's private draft without a reason tied to your role."
-        }
-      ]
+      "id": "subscriptions",
+      "title": "Subscriptions and billing",
+      "body": "Paid plans are billed monthly or yearly through Stripe and renew at the rate shown when you bought them unless you cancel first. You can cancel anytime and keep access to the end of the paid period. Refunds follow the refunds and cancellation page."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool for checking work you have a legitimate interest in checking. Do not use scores to accuse a person of misconduct without verifying through other means, and do not attempt to disrupt, overload or reverse-engineer the service."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The service is provided as is. To the extent the law allows, the site is not liable for decisions made on the basis of a detector score. If any term here is unenforceable, the rest still stand."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms",
-    "url": "https://site.example/terms/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "AI Detection",
-      "url": "https://site.example/"
-    }
-  }
+  ]
 }

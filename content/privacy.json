@@ -1,80 +1,48 @@
 {
-  "title": "AI Detection: privacy",
-  "description": "How AI Detection handles a draft you check, a file you open, an account, and a message you send. The free check runs on your device.",
-  "h1": "Privacy",
-  "heroText": "A free check on the [free AI detector](/free-ai-detector/) runs on your device. The draft you paste and the file you open are not uploaded, and that check is not stored.",
-  "ctas": [
-    {
-      "label": "Ask about your data",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Privacy Policy | AI Detection",
+  "description": "How AI Detection handles your data: text and files stay on your device, accounts and contact messages are stored only where the service needs them.",
+  "h1": "Privacy Policy",
+  "heroText": "AI Detection is built so the private part of the job — your text and your files — never reaches a server. This page covers the small exceptions.",
+  "ctas": [],
   "sections": [
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, and how long it took) so the owner can see whether the check is working. The draft you pasted and the text extracted from a file are not in that summary, and they are not stored unless you save a result under an account."
-    },
-    {
-      "id": "what-stays-on-device",
-      "title": "What stays on your device",
-      "body": "The classifier scores text in the browser. For a check you do not save, the draft, the extracted file text and the percentage remain on that device.",
+      "id": "on-your-device",
+      "title": "What never leaves your device",
+      "body": "The scan is local by design.",
       "items": [
         {
           "title": "Pasted text",
-          "body": "Text you paste is scored locally. It is not sent to a server unless you choose to save the result under an account."
+          "body": "Text you paste into the checker is scored in your browser and is not transmitted, logged or stored anywhere."
         },
         {
-          "title": "Opened files",
-          "body": "A PDF, DOCX or TXT is read in the browser to extract text. The file itself is not uploaded for a free check."
+          "title": "Files",
+          "body": "A PDF, DOCX or TXT file you open in the checker is read and extracted on your device. The site's servers never receive the file, a copy of it, or its name."
         }
       ]
     },
     {
-      "id": "what-an-account-keeps",
-      "title": "What an account keeps",
-      "body": "Saving a result is optional and requires an account. What is kept, and for how long, follows the plan you bought.",
+      "id": "what-is-stored",
+      "title": "What the site stores",
+      "body": "A few things have to live on the site's side of the connection.",
       "items": [
         {
-          "title": "Saved results",
-          "body": "A saved check stores the text you submitted and the percentage returned, so you can open it again during the history window."
+          "title": "Paid accounts",
+          "body": "If you buy Pro or Studio, an account stores your sign-in details and the documents you choose to save, up to your plan's limit. Delete a saved document and it is gone."
         },
         {
-          "title": "How long",
-          "body": "History length is a plan fact, stated on [AI Detection pricing](/pricing/). This page does not restate the day counts."
+          "title": "Payments",
+          "body": "Payments are processed by Stripe. The site receives your plan and payment status, not your full card details."
         },
         {
-          "title": "Deletion",
-          "body": "Write through the [contact form](/contact/), name the saved result, and include the account email. A check you never saved has nothing held to delete."
+          "title": "Contact messages",
+          "body": "A message sent through the contact form is kept so it can be answered and acted on. Include only the details you are comfortable sharing."
         }
       ]
     },
     {
-      "id": "messages",
-      "title": "Messages you send",
-      "body": "The contact form is stored by this site's own backend for the owner to read and reply to. It is not sold and not used to train a model.",
-      "items": [
-        {
-          "title": "What a message contains",
-          "body": "Whatever you type, including a draft you paste in to explain a wrong score. Send only what the question needs."
-        },
-        {
-          "title": "Who reads it",
-          "body": "The owner of this independent site. No other person is on staff to read it."
-        }
-      ]
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If this policy changes, the updated version is published on this page with a new date. Questions about it go through the contact form."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy",
-    "url": "https://site.example/privacy/",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "AI Detection",
-      "url": "https://site.example/"
-    }
-  }
+  ]
 }

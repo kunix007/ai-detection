@@ -1,126 +1,64 @@
 {
-  "title": "AI Detection refunds: cancel and billing errors",
-  "description": "Cancel Plus or Pro on AI Detection whenever you want. The paid period stays open. Wrong charges go through the contact form.",
-  "h1": "Refunds and cancellation",
-  "heroText": "Cancel Plus or Pro whenever you want. The next charge stops, and the period you already paid for stays open. What each plan costs is on [AI Detection pricing](/pricing/).",
-  "ctas": [
-    {
-      "label": "Write about a charge",
-      "href": "/contact/",
-      "primary": true
-    },
-    {
-      "label": "See plan prices",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "title": "AI Detection Refunds and Cancellation",
+  "description": "How to cancel an AI Detection plan, what cancelling stops, and how to ask for a refund through the contact form with the details we need.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "how-to-cancel",
-      "title": "How to cancel",
-      "body": "Send the cancellation through the [contact form](/contact/). Name the plan, whether it is monthly or yearly, and the date of the last charge.",
-      "steps": [
+      "id": "cancel-anytime",
+      "title": "Cancel anytime",
+      "body": "Both paid plans, Pro and Studio, are month-to-month or year-to-year with no contract. Cancelling stops the next charge; your plan stays active until the period you already paid for ends. Plan details and prices are on the [pricing page](/pricing/).",
+      "items": [
         {
-          "title": "Make the request clear",
-          "body": "Use the word cancel and the plan name in the same message. A receipt request alone is not a cancellation."
+          "title": "How to cancel",
+          "body": "Cancel in your account settings. If that fails for any reason, write through the [contact form](/contact/) with the email on the account and we will cancel it for you."
         },
         {
-          "title": "Yearly plans",
-          "body": "A yearly Plus or Pro plan is paid for the whole year. Cancelling does not split that year into monthly refunds."
-        },
-        {
-          "title": "Semester",
-          "body": "Semester is bought once and does not renew, so it has no cancellation step."
+          "title": "What you keep",
+          "body": "Cancelled plans keep their features to the end of the paid period, including saved documents and PDF export downloads within the plan limits."
         }
       ]
     },
     {
-      "id": "when-a-charge-is-refunded",
-      "title": "When a charge is refunded",
-      "body": "A refund covers a billing error or a paid plan that was not delivered. A disagreement with a result is not a refund.",
+      "id": "asking-for-refund",
+      "title": "Asking for a refund",
+      "body": "We review every refund request honestly. Write through the contact form and include the email on the account, the plan name, and the date and amount of the charge, so we can find the payment.",
       "items": [
         {
-          "title": "Plan not delivered",
-          "body": "If saved checks, a batch of files, or history for the plan you bought were unavailable after the charge, that charge is refunded. Include the plan name and the charge date."
+          "title": "The first-month offer",
+          "body": "The Pro plan opens at $1 for your first month, new customers only, then $9.95 a month, cancel anytime. If a first-month charge went through at the full price by mistake, tell us and we will refund the difference."
         },
         {
-          "title": "Charged twice",
-          "body": "Give both dates and the amounts you were shown. A duplicate charge is corrected. Do not include a card number."
-        },
-        {
-          "title": "Not a billing issue",
-          "body": "A second opinion means another check of the draft, not a reversed charge. For a model version question on a saved check, send the check date."
+          "title": "Duplicate or wrong charges",
+          "body": "A charge you did not expect, a duplicate, or a renewal after you cancelled is refunded once we can match it to your account."
         }
       ]
     },
     {
-      "id": "outside-a-billing-fix",
-      "title": "Outside a billing fix",
-      "body": "This page cannot change a grade, a school record, or a payment you made to a different company. Those requests have no path on this site.",
+      "id": "what-we-cannot-do",
+      "title": "What a refund cannot cover",
+      "body": "A refund is not a way to reverse a detection result. No detector is beyond error: scores can misjudge text in either direction, and a second opinion from another tool or a human reader is the right step when a result matters, not a chargeback.",
       "items": [
         {
-          "title": "School decisions",
-          "body": "A billing review does not edit a grade, a conduct file, or a school's copy of a paper."
+          "title": "If a result looks wrong",
+          "body": "Tell us through the contact form what you checked and what the result was. We use reports like these to improve the classifier, and we answer whether the behavior looks like a fault."
         },
         {
-          "title": "The agreement",
-          "body": "Purchase rules sit on the [terms page](/terms/). That page is the agreement you accept when you pay."
+          "title": "Before you rely on a score",
+          "body": "Treat the percentage as one signal, not a verdict. Academic decisions in particular deserve a second opinion and a conversation, not a single probability score."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Who reads a billing message?",
-      "answer": "AI Detection is an independent site run by its owner. That owner reads billing messages sent through the contact form. This site does not publish a phone number."
+      "question": "Does cancelling delete my saved documents right away?",
+      "answer": "No. Your plan stays active until the end of the period you paid for, and saved documents stay within that. What happens to account data after the period ends follows the privacy policy, and you can ask for deletion through the contact form at any time."
     },
     {
-      "question": "What if a local law requires a refund?",
-      "answer": "Use the contact form, name the place you live, and name the law that you believe applies. The review follows that law."
+      "question": "How long does a refund take?",
+      "answer": "We review requests as fast as we can match them to the payment. Once approved, the refund goes back through Stripe to the card you paid with; how fast your bank posts it depends on the bank, usually within a few business days."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/refund/#webpage",
-        "url": "https://site.example/refund/",
-        "name": "AI Detection refunds: cancel and billing errors",
-        "description": "Cancel Plus or Pro on AI Detection whenever you want. The paid period stays open. Wrong charges go through the contact form.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "AI Detection",
-          "url": "https://site.example/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "AI Detection",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Who reads a billing message?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "AI Detection is an independent site run by its owner. That owner reads billing messages sent through the contact form. This site does not publish a phone number."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if a local law requires a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use the contact form, name the place you live, and name the law that you believe applies. The review follows that law."
-            }
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }
