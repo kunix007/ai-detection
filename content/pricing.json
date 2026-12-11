@@ -1,147 +1,164 @@
 {
-  "title": "AI Detection pricing: Plus, Pro and Semester",
-  "description": "AI Detection pricing for teachers who want saved checks. Plus is $9 a month, Pro is $19 a month, and Semester is $19 once. Cancel anytime.",
+  "title": "AI Detector Pricing — Free Plan and Paid Plans | AI Detection",
+  "description": "AI Detection plans compared: a free in-browser checker, Pro with an intro first month, and Studio for high-volume saved documents, PDF exports and batch scans. Cancel anytime.",
   "h1": "AI Detection pricing",
-  "heroText": "Plans are for a teacher who checks drafts through a term and wants the results kept. The check on the [free AI detector](/free-ai-detector/) page stays available without a plan.",
-  "offerNotes": {
-    "results": {
-      "one": "draft checked on this site in the last 7 days.",
-      "many": "drafts checked on this site in the last 7 days.",
-      "none": "No completed draft checks are recorded on this site in the last 7 days yet — this line counts real checks here, never an estimate."
-    },
-    "cancel": "Cancel Plus or Pro whenever you want: the next charge stops and the period you already paid stays open. A refund covers a billing error or a paid plan that was not delivered — the terms are on [Refunds and Cancellation](/refund/)."
-  },
-  "ctas": [
-    {
-      "label": "Start Plus",
-      "href": "/pricing/",
-      "primary": true
-    },
-    {
-      "label": "Check a draft free",
-      "href": "/free-ai-detector/",
-      "primary": false
-    }
-  ],
+  "heroText": "Students and teachers check one document at a time and need nothing more than the free checker. Writers, editors and reviewers who work through documents every week save time on saved records, downloadable reports and batch scans. Pick the shape that matches your week.",
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Pick the plan that matches how many drafts you keep. A yearly plan shows its monthly equivalent here; Semester is a one-term pass that does not renew.",
+      "title": "The plans",
+      "body": "Monthly and yearly billing cover the same features; the yearly price is simply lower per month. The toggle above the cards switches between them.",
       "items": [
         {
-          "title": "Free",
-          "body": "No account. The estimate and each flagged sentence stay on this visit only."
+          "title": "Free — $0",
+          "body": "The full in-browser checker, no sign-up: paste text or add a PDF, DOCX or TXT file and get the overall score plus each flagged sentence. [Use the free checker](/free-ai-detector/)."
         },
         {
-          "title": "Plus",
-          "body": "For a teacher who wants last week's flagged sentences still there next week."
+          "title": "Pro — $1 for your first month, then $9.95/mo",
+          "body": "No cap on scans each month, 100 saved documents, 50 PDF report downloads a month, up to 5 files in one batch scan. New customers only; cancel anytime."
         },
         {
-          "title": "Yearly Plus and Pro",
-          "body": "The same saved checks, batch size and history as the monthly plans, billed once a year."
+          "title": "Pro yearly — $8.25/mo",
+          "body": "Save 17% against monthly; billed $99 once a year. The same Pro entitlements: no scan cap, 100 saved documents, 50 PDF downloads a month, 5 files per batch."
         },
         {
-          "title": "Pro",
-          "body": "For a department that keeps a year's worth of checks and larger batches."
+          "title": "Studio — $19.95/mo",
+          "body": "For heavy readers who stay flexible: no cap on scans, 1,000 saved documents, no cap on PDF report downloads, up to 25 files per batch scan."
+        },
+        {
+          "title": "Studio yearly — $16.58/mo",
+          "body": "Save 17% against monthly; billed $199 once a year. The same Studio entitlements, at the lowest rate the site offers — the best value if you will keep the plan a year."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What changes between plans",
-      "body": "The four differences are how many results are kept, how many files one batch holds, how long history lasts, and the price. A charge that looks wrong goes through the [contact form](/contact/), and the refund terms are on [Refunds and Cancellation](/refund/).",
+      "title": "What separates the plans",
+      "body": "Yearly billing lowers the price, never the limits. The rows below are the only differences between the plans.",
       "table": {
-        "caption": "Allowances by plan",
+        "caption": "Plan comparison",
         "columns": [
           "Free",
-          "Plus",
           "Pro",
-          "Semester"
+          "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Saved checks a month",
-              "None",
-              "60",
-              "300"
-            ],
-            "status": "working",
-            "recordKey": "saved-checks",
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "Files per batch",
-              "One file you open",
-              "5",
-              "30"
-            ],
-            "status": "working",
-            "recordKey": "batch-size",
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "History",
-              "Not saved",
-              "120 days",
-              "365 days"
-            ],
-            "status": "working",
-            "recordKey": "history-days",
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "Price",
+              "Monthly price",
               "$0",
-              "$9 a month, or $90 a year",
-              "$19 a month, or $190 a year"
+              "$9.95/mo ($1 first month for new customers)",
+              "$19.95/mo"
             ],
             "status": "working",
-            "recordKey": "billing",
-            "observedAt": "2026-12-11",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "price-monthly",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Yearly price",
+              "$0",
+              "$99/yr ($8.25/mo)",
+              "$199/yr ($16.58/mo)"
+            ],
+            "status": "working",
+            "recordKey": "price-yearly",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Scans per month",
+              "No cap in your browser",
+              "No cap",
+              "No cap"
+            ],
+            "status": "working",
+            "recordKey": "scans",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Saved documents",
+              "None (nothing leaves your device)",
+              "100",
+              "1,000"
+            ],
+            "status": "working",
+            "recordKey": "saved-documents",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "PDF report downloads per month",
+              "None",
+              "50",
+              "No cap"
+            ],
+            "status": "working",
+            "recordKey": "pdf-exports",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Files per batch scan",
+              "1",
+              "5",
+              "25"
+            ],
+            "status": "working",
+            "recordKey": "batch-files",
+            "observedAt": "2026-12-10"
           }
         ],
-        "lastCheckedAt": "2026-12-11"
+        "lastCheckedAt": "2026-12-10"
       }
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Plans will check out through Stripe once sales open. Cancel anytime."
     }
   ],
   "faq": [
     {
-      "question": "Can I cancel a monthly or yearly plan?",
-      "answer": "Yes. Cancel from your account and the plan stops at the end of the period you already paid. Saved checks from that period stay until the history length for your plan runs out."
+      "question": "What does the $1 first month actually cost?",
+      "answer": "It is the first month of Pro monthly for new customers. Unless you cancel, it renews at the regular $9.95 a month from the second month. Yearly billing is a separate $99 payment that skips the intro offer."
     },
     {
-      "question": "Does Semester renew?",
-      "answer": "No. Semester is a single payment of $19. It does not renew. When the term's saved checks are used up, you can buy it again or move to Plus or Pro."
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel in your account's billing settings at any time. You keep your plan's features until the end of the period you have paid for, and nothing renews after that."
     },
     {
-      "question": "What is the refund if a plan is wrong for me?",
-      "answer": "Refund terms are on [Refunds and Cancellation](/refund/). This page does not restate them. Write through the [contact form](/contact/) if a charge looks wrong and include the date and the plan name."
+      "question": "Do yearly plans renew automatically?",
+      "answer": "Yes, once a year at the rate shown on the card when you bought it. If the rate ever changes, you are told before the renewal charge."
     },
     {
-      "question": "Do yearly plans change the monthly allowance?",
-      "answer": "No. Plus yearly keeps the Plus allowance, and Pro yearly keeps the Pro allowance. The difference is that the year is billed at once."
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the terms on the [refunds and cancellation](/refund/) page: what qualifies, and how to request one. Cancel-anytime means no future charge, and a qualifying purchase is refunded."
+    },
+    {
+      "question": "A charge on my card looks wrong — who do I write?",
+      "answer": "Use the [contact form](/contact/) with the plan name, the date and the amount, and the owner will look into it. Billing runs through Stripe, which also handles the secure checkout."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "name": "AI Detection pricing",
-        "url": "https://site.example/pricing/",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "AI Detection",
-          "url": "https://site.example/"
+        "@type": "Product",
+        "name": "AI Detection plans",
+        "description": "Plans for the AI Detection checker: a free in-browser scan, Pro with saved documents, PDF exports and batch scans, and Studio at higher limits.",
+        "brand": {
+          "@type": "Brand",
+          "name": "AI Detection"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "0",
+          "highPrice": "199",
+          "priceCurrency": "USD",
+          "offerCount": "4"
         }
       },
       {
@@ -149,34 +166,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I cancel a monthly or yearly plan?",
+            "name": "What does the $1 first month actually cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Cancel from your account and the plan stops at the end of the period you already paid. Saved checks from that period stay until the history length for your plan runs out."
+              "text": "It is the first month of Pro monthly for new customers. Unless you cancel, it renews at the regular $9.95 a month from the second month. Yearly billing is a separate $99 payment that skips the intro offer."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Semester renew?",
+            "name": "How do I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Semester is a single payment of $19. It does not renew. When the term's saved checks are used up, you can buy it again or move to Plus or Pro."
+              "text": "Cancel in your account's billing settings at any time. You keep your plan's features until the end of the period you have paid for, and nothing renews after that."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the refund if a plan is wrong for me?",
+            "name": "Do yearly plans renew automatically?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refund terms are on the refunds page. This page does not restate them. Write through the contact form if a charge looks wrong and include the date and the plan name."
+              "text": "Yes, once a year at the rate shown on the card when you bought it. If the rate ever changes, you are told before the renewal charge."
             }
           },
           {
             "@type": "Question",
-            "name": "Do yearly plans change the monthly allowance?",
+            "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Plus yearly keeps the Plus allowance, and Pro yearly keeps the Pro allowance. The difference is that the year is billed at once."
+              "text": "Refunds follow the terms on the refunds and cancellation page: what qualifies, and how to request one. Cancel-anytime means no future charge, and a qualifying purchase is refunded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A charge on my card looks wrong — who do I write?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form with the plan name, the date and the amount, and the owner will look into it. Billing runs through Stripe, which also handles the secure checkout."
             }
           }
         ]

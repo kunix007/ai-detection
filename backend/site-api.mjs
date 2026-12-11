@@ -33,6 +33,42 @@ async function handleContact(request, env) {
   if (!isEmail(email)) return json({ ok: false, error: "email_invalid" }, 400);
   if (message.length < 2) return json({ ok: false, error: "message_empty" }, 400);
   if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  // Rate limit per visitor: a sliding-hour count in D1, keyed on the QA visit
+  // header when a probe sends one, else the visitor's address — never the
+  // address alone when the header is present, so a probe behind a shared
+  // address is counted as its own visitor.
+  const RATE_LIMIT = 8;
+  const visitorKey =
+    request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "";
+  if (visitorKey) {
+    try {
+      await ensureSchema(env.DB);
+      const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+      const row = await env.DB.prepare(
+        "SELECT count, window_start FROM shipsite_contact_rate WHERE visitor_key = ? AND window_start >= ?"
+      )
+        .bind(visitorKey, since)
+        .first();
+      const seen = Number(row && row.count) || 0;
+      if (seen >= RATE_LIMIT) return json({ ok: false, error: "rate_limited" }, 429);
+      const bucketStart = new Date(
+        Math.floor(Date.now() / (60 * 60 * 1000)) * 60 * 60 * 1000
+      ).toISOString();
+      if (row) {
+        await env.DB.prepare("UPDATE shipsite_contact_rate SET count = count + 1 WHERE visitor_key = ? AND window_start >= ?")
+          .bind(visitorKey, since)
+          .run();
+      } else {
+        await env.DB.prepare(
+          "INSERT INTO shipsite_contact_rate (visitor_key, window_start, count) VALUES (?, ?, 1)"
+        )
+          .bind(visitorKey, bucketStart)
+          .run();
+      }
+    } catch {
+      // A rate-limit failure never blocks the message; the insert below still tries.
+    }
+  }
   const bytes = new Uint8Array(8);
   crypto.getRandomValues(bytes);
   const id = "msg_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");

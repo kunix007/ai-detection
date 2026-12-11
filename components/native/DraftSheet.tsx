@@ -5,8 +5,7 @@ import { checkDraft, splitSentences, type DraftResult, type ProgressEvent } from
 import { extractText } from "../../lib/extract-text";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { track } from "../../lib/shipsite-events";
-import { siteConfig } from "../../lib/site-config";
-import { OfferCard, PaywallMoments, WaitCompare, type PaywallOffer } from "../Paywall";
+import { OfferCard, PaywallMoments, type PaywallOffer } from "../Paywall";
 
 const SAMPLE =
   "The committee reviewed the draft on Tuesday and asked for a clearer methods section. Students should revise the paragraph that claims the model is always right. A detector can mark fluent non-native English as machine-like, so a mark is a cue to reread, not a finding.";
@@ -17,12 +16,17 @@ export function DraftSheet({
   t,
   mode,
   toolId,
+  also,
   sample = SAMPLE,
+  salesOpen = false,
 }: {
   t: UiStrings;
   mode: Mode;
   toolId: string;
+  /** A second capability this sheet genuinely serves (paste text or check a file); tool surfaces are keyed by it. */
+  also?: string;
   sample?: string;
+  salesOpen?: boolean;
 }) {
   const [text, setText] = useState("");
   const [threshold, setThreshold] = useState(70);
@@ -40,15 +44,15 @@ export function DraftSheet({
   const readingRef = useRef(false);
   const runAfterFileRef = useRef(false);
   const ready = text.trim().length > 0;
+  const shortPassage = ready && text.trim().split(/\s+/).length < 40;
   const working = busy || reading;
   // The entry offer of the pricing contract; while the site launches free (no checkout) the cards render nothing.
-  const salesOpen = siteConfig.publicSalesAllowed === true;
   const offer: PaywallOffer = {
-    id: "plus-monthly",
-    tierId: "plus",
+    id: "pro-monthly",
+    tierId: "pro",
     button: t.offerButton,
-    terms: null,
-    href: salesOpen ? "/api/pay/checkout?plan=plus" : "",
+    terms: t.offerTerms,
+    href: salesOpen ? "/api/pay/checkout?plan=pro" : "",
   };
 
   const downloadUrl = useMemo(() => {
@@ -166,7 +170,7 @@ export function DraftSheet({
     ? `${result.overall}% ${result.sentences.map((sentence) => `${sentence.score}% ${sentence.text}`).join(" ")}`
     : "";
 
-  const state = working ? "working" : error ? "error" : result ? "success" : ready ? "ready" : "empty";
+  const state = working ? "working" : error ? "error" : result ? "success" : "idle";
 
   const body = (
     <>
@@ -176,7 +180,7 @@ export function DraftSheet({
       </label>
       <textarea
         id={`${toolId}-text`}
-        data-tool-input="draft"
+        data-tool-input="text"
         value={text}
         placeholder={t.draftPlaceholder}
         onChange={(event) => {
@@ -191,6 +195,10 @@ export function DraftSheet({
       </p>
       {mode === "both" ? (
         <div className="file-row">
+          <svg className="file-icon" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M6 3h6l4 4v10H6z" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            <path d="M12 3v4h4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
           <label className="file-button">
             {t.fileLabel}
             <input
@@ -214,9 +222,7 @@ export function DraftSheet({
             >
               {t.fileClear}
             </button>
-          ) : (
-            <span className="file-hint">{t.fileHint}</span>
-          )}
+          ) : null}
           {reading ? <span className="file-name">{t.fileReading}</span> : null}
           {fileName && !reading ? <span className="file-name">{formatMessage(t.fileChosen, { name: fileName })}</span> : null}
         </div>
@@ -249,7 +255,7 @@ export function DraftSheet({
         </button>
         <button
           type="button"
-          className="text-action"
+          className="btn-outline"
           data-action="clear"
           onClick={() => {
             setText("");
@@ -265,12 +271,16 @@ export function DraftSheet({
       <p className="sheet-credit" data-shipsite-example-credit>
         {t.sampleCredit}
       </p>
+      {!working && shortPassage ? (
+        <p className="sheet-warning" role="note">
+          {t.shortWarning}
+        </p>
+      ) : null}
       <button
         type="button"
-        className="primary"
+        className={ready || working ? "primary" : "primary is-muted"}
         data-action="check"
         data-jtbd-action={toolId}
-        aria-disabled={!ready && !working}
         aria-busy={working}
         onClick={start}
       >
@@ -282,16 +292,6 @@ export function DraftSheet({
           <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={t.progressLabel}>
             <span style={{ width: `${Math.round(progress * 100)}%` }} />
           </div>
-          <WaitCompare
-            offer={offer}
-            title={t.waitTitle}
-            freeSeconds={null}
-            paidSeconds={null}
-            freeLabel={t.waitFreeLabel}
-            paidLabel={t.waitPaidLabel}
-            lang="en"
-            dismissLabel={t.waitDismiss}
-          />
         </div>
       ) : null}
       {error ? (
@@ -337,8 +337,8 @@ export function DraftSheet({
             moment="result"
             offer={offer}
             title={t.offerTitle}
-            bullets={[`${t.offerBullet1} ${t.offerBullet2}`, t.offerBullet3, t.offerFreeLimits]}
-            workaround={t.offerRefundLine}
+            bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+            workaround={t.offerFreeLimits}
           />
         </div>
       ) : null}
@@ -350,7 +350,7 @@ export function DraftSheet({
       className="sheet"
       data-tool={toolId}
       data-capability={toolId}
-      data-operation={toolId}
+      data-operation="tool-spec"
       data-instrument="draft-sheet"
       data-state={state}
     >
@@ -358,10 +358,9 @@ export function DraftSheet({
         {mode === "both" ? (
         <div
           className="sheet-files"
-          data-tool="file-check"
-          data-capability="file-check"
-          data-operation="file-check"
-          data-state={state}
+          {...(also
+            ? { "data-tool": also, "data-capability": also, "data-operation": "tool-spec", "data-state": state }
+            : {})}
         >
           {body}
         </div>

@@ -1,11 +1,11 @@
 {
   "name": "AI Detection",
   "short_name": "AI Detection",
-  "description": "Check text for AI-like sentences in your browser. No sign-up, no upload, and a score with sentence-level reasons.",
+  "description": "Check text for AI writing free in your browser. Paste or upload a PDF or DOCX for an overall percentage and sentence-level highlights. Nothing leaves your device.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#16315c",
-  "theme_color": "#16315c",
+  "background_color": "#0b2b26",
+  "theme_color": "#0b2b26",
   "icons": [
     {
       "src": "/favicon.svg",

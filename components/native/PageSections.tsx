@@ -1,8 +1,11 @@
 import type { PageContent, PageSection } from "../../lib/content";
 import { RichText } from "./RichText";
 
+/** A photograph the plan places inside one section, with its truthful caption. */
+export type SectionFigure = { src: string; alt: string; caption: string };
+
 /** A section's own content: body prose, steps, items and the comparison table. */
-export function SectionContent({ section }: { section: PageSection }) {
+export function SectionContent({ section, figure }: { section: PageSection; figure?: SectionFigure }) {
   return (
     <div className="section-body">
       {section.body ? <RichText text={section.body} /> : null}
@@ -53,16 +56,22 @@ export function SectionContent({ section }: { section: PageSection }) {
           </table>
         </div>
       ) : null}
+      {figure ? (
+        <figure className="section-figure">
+          <img src={figure.src} alt={figure.alt} loading="lazy" />
+          <figcaption>{figure.caption}</figcaption>
+        </figure>
+      ) : null}
     </div>
   );
 }
 
 /** One frozen section, anchored as #<section id>. */
-export function CopySection({ section }: { section: PageSection }) {
+export function CopySection({ section, figure }: { section: PageSection; figure?: SectionFigure }) {
   return (
     <section className="copy-section" id={section.id}>
       <h2>{section.title}</h2>
-      <SectionContent section={section} />
+      <SectionContent section={section} figure={figure} />
     </section>
   );
 }
@@ -90,17 +99,19 @@ export function PageSections({
   content,
   toolHref,
   toolLabel,
+  figures,
 }: {
   content: PageContent;
   toolHref?: string;
   toolLabel?: string;
+  figures?: Record<string, SectionFigure>;
 }) {
   return (
     <section className="copy-band" aria-label={content.h1}>
       <div className="page-inner">
         <div className="copy-stack">
           {content.sections.map((section) => (
-            <CopySection key={section.id} section={section} />
+            <CopySection key={section.id} section={section} figure={figures?.[section.id]} />
           ))}
           <PageFaq content={content} />
           {toolHref && toolLabel ? (
