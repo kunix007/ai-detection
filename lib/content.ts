@@ -74,6 +74,9 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** Pricing page: the offer's own cancel/refund line and the labels the
+   *  measured seven-day check count is read with, set beside the plans. */
+  offerNotes?: { cancel: string; results: { one: string; many: string; none?: string } };
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

@@ -55,6 +55,29 @@
       ]
     },
     {
+      "id": "pre-submit-self-check",
+      "title": "Self-check before you submit",
+      "body": "Before you hand a draft in, you can use this page as a self-check. It is the same check a teacher might run, so reading it first means no surprises: you see the percentage and each flagged sentence before anyone else does.",
+      "items": [
+        {
+          "title": "Read the flagged lines yourself",
+          "body": "The result lists every sentence the classifier marked. Read each one: if it sounds like standard textbook phrasing — a definition, a transition, a formulaic conclusion — that is usually why it scored high, not because anything was copied."
+        },
+        {
+          "title": "Keep your drafts as evidence",
+          "body": "Keep your outline, rough drafts and document version history. If a draft you wrote yourself is ever questioned, an earlier version plus your notes is the clearest evidence that the writing developed in your own hands."
+        },
+        {
+          "title": "Treat the score as a style estimate",
+          "body": "A percentage is a style estimate, not a verdict. Human writing can score high and edited model text can score low. The flagged sentences are the part you can actually act on."
+        },
+        {
+          "title": "Revise where the flags cluster",
+          "body": "If most flags sit in one paragraph, rewriting that paragraph in your own voice — shorter sentences, your own examples — usually moves the percentage more than rewording the whole essay."
+        }
+      ]
+    },
+    {
       "id": "free-caps-comparison",
       "title": "How other checkers meter free use",
       "body": "Other AI checkers publish a free allowance and then sell credits or a monthly word cap. This page's free check is not metered that way.",
@@ -145,6 +168,14 @@
     {
       "question": "Will a short paragraph get a useful score?",
       "answer": "A very short passage gives the classifier little to judge, so the percentage is less informative. A full draft, with several sentences, is the check this page is built for."
+    },
+    {
+      "question": "As a student, how do I self-check a draft before handing it in?",
+      "answer": "Yes. Every sentence the checker marks is listed under the percentage, so you can point to the exact lines before you submit — and if you kept earlier versions of your draft, those show how the writing developed."
+    },
+    {
+      "question": "What if my own writing gets a high AI percentage?",
+      "answer": "Keep your drafts, notes and version history, and read the flagged sentences yourself before submitting. If a human-written line is flagged, being able to show your earlier versions is the strongest evidence that the writing is yours."
     }
   ],
   "schema": {
@@ -205,6 +236,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "A very short passage gives the classifier little to judge, so the percentage is less informative. A full draft, with several sentences, is the check this page is built for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "As a student, how do I self-check a draft before handing it in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every sentence the checker marks is listed under the percentage, so you can point to the exact lines before you submit — and if you kept earlier versions of your draft, those show how the writing developed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my own writing gets a high AI percentage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep your drafts, notes and version history, and read the flagged sentences yourself before submitting. If a human-written line is flagged, being able to show your earlier versions is the strongest evidence that the writing is yours."
             }
           }
         ]

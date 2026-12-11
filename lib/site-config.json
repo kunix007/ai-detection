@@ -70,7 +70,7 @@
       "copyContractRef": "copy:2aaf503daaac2f99326899af2591ba28e47f79b91d23a75e2a6f6e2a49dd1421",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/pricing/",
@@ -99,7 +99,7 @@
       "copyContractRef": "copy:cbfb674eb386391d908e033ba83b888eb30b530898de202b68b1265710d154c4",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/contact/",

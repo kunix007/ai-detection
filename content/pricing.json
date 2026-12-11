@@ -3,6 +3,14 @@
   "description": "AI Detection pricing for teachers who want saved checks. Plus is $9 a month, Pro is $19 a month, and Semester is $19 once. Cancel anytime.",
   "h1": "AI Detection pricing",
   "heroText": "Plans are for a teacher who checks drafts through a term and wants the results kept. The check on the [free AI detector](/free-ai-detector/) page stays available without a plan.",
+  "offerNotes": {
+    "results": {
+      "one": "draft checked on this site in the last 7 days.",
+      "many": "drafts checked on this site in the last 7 days.",
+      "none": "No completed draft checks are recorded on this site in the last 7 days yet — this line counts real checks here, never an estimate."
+    },
+    "cancel": "Cancel Plus or Pro whenever you want: the next charge stops and the period you already paid stays open. A refund covers a billing error or a paid plan that was not delivered — the terms are on [Refunds and Cancellation](/refund/)."
+  },
   "ctas": [
     {
       "label": "Start Plus",

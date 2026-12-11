@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PageSections } from "./PageSections";
+import { ResultsCount } from "./ResultsCount";
 import { RichText } from "./RichText";
 
 const PLANS = [
@@ -19,20 +20,30 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           <h1>{content.h1}</h1>
           {content.heroText ? <RichText className="lede" text={content.heroText} /> : null}
         </header>
-        <section className="plan-grid" aria-label={content.h1}>
+        <section className="plans" aria-label={content.h1}>
           {PLANS.map((plan) => (
-            <article key={plan.id} className={plan.recommended ? "plan recommended" : "plan"}>
-              <h2>{plan.name}</h2>
+            <article key={plan.id} className={plan.recommended ? "plan plan--featured" : "plan"}>
+              <h2 className="plan-name">{plan.name}</h2>
               <p className="plan-price">{plan.price}</p>
-              <p>{plan.detail}</p>
+              <p className="plan-says">{plan.detail}</p>
               {plan.id === "free" ? (
-                <a className="text-action" href="/free-ai-detector/">Check a draft free</a>
+                <a className="plan-link" href="/free-ai-detector/">
+                  Check a draft free
+                </a>
               ) : (
-                <p className="coming-soon">Coming soon</p>
+                <p className="plan-state">Coming soon</p>
               )}
             </article>
           ))}
         </section>
+        {content.offerNotes?.results ? (
+          <ResultsCount
+            one={content.offerNotes.results.one}
+            many={content.offerNotes.results.many}
+            none={content.offerNotes.results.none}
+          />
+        ) : null}
+        {content.offerNotes?.cancel ? <RichText className="plan-note" text={content.offerNotes.cancel} /> : null}
         <PageSections content={content} />
       </main>
       <SiteFooter config={config} />

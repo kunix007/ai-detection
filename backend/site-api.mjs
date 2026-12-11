@@ -50,6 +50,31 @@ async function handleContact(request, env) {
   return json({ ok: true, id });
 }
 
+// The offer's own proof: how many checks this site completed in the last
+// seven days, counted from the rows its pages already write (backend/events.mjs,
+// name "result"). Read-only, no visitor identity, no invented figure.
+async function handleResultsCount(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return json({ ok: false, error: "method_not_allowed" }, 405);
+  }
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  const requested = Number(new URL(request.url).searchParams.get("days"));
+  const days = Number.isFinite(requested) ? Math.min(Math.max(Math.trunc(requested), 1), 90) : 7;
+  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+  try {
+    await ensureSchema(env.DB);
+    const row = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'result' AND occurred_at >= ? AND COALESCE(json_extract(props, '$.probe'), 0) != 1"
+    )
+      .bind(since)
+      .first();
+    const count = Number((row && row.n) || 0);
+    return json({ ok: true, days, since, count });
+  } catch {
+    return json({ ok: false, error: "storage_failed" }, 500);
+  }
+}
+
 function handlePlans() {
   return json({
     project: TIERS.project,
@@ -78,5 +103,6 @@ export async function handleApi(request, env, url) {
   if (path === "/api/pay/plans" || path === "/api/pay/plan") return handlePlans();
   if (path === "/api/pay/status") return handleStatus(env);
   if (path === "/api/_site/events") return handleEvents(request, env);
+  if (path === "/api/_site/results") return handleResultsCount(request, env);
   return null;
 }
