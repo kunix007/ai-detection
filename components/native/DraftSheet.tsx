@@ -1,0 +1,339 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { checkDraft, splitSentences, type DraftResult, type ProgressEvent } from "../../lib/detector";
+import { extractText } from "../../lib/extract-text";
+import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+
+const SAMPLE =
+  "The committee reviewed the draft on Tuesday and asked for a clearer methods section. Students should revise the paragraph that claims the model is always right. A detector can mark fluent non-native English as machine-like, so a mark is a cue to reread, not a finding.";
+
+type Mode = "text" | "both";
+
+export function DraftSheet({
+  t,
+  mode,
+  toolId,
+  sample = SAMPLE,
+}: {
+  t: UiStrings;
+  mode: Mode;
+  toolId: string;
+  sample?: string;
+}) {
+  const [text, setText] = useState("");
+  const [threshold, setThreshold] = useState(70);
+  const [fileName, setFileName] = useState("");
+  const [reading, setReading] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [stage, setStage] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<DraftResult | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const readingRef = useRef(false);
+  const runAfterFileRef = useRef(false);
+  const ready = text.trim().length > 0;
+  const working = busy || reading;
+
+  const downloadUrl = useMemo(() => {
+    if (!result) return "";
+    const body = result.sentences.map((sentence) => `${sentence.score}%\t${sentence.verdict}\t${sentence.text}`).join("\n");
+    return URL.createObjectURL(new Blob([body], { type: "text/plain" }));
+  }, [result]);
+
+  useEffect(() => {
+    return () => {
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    };
+  }, [downloadUrl]);
+
+  useEffect(() => {
+    if (!result || !resultRef.current) return;
+    const still = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultRef.current.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+  }, [result]);
+
+  function onProgress(event: ProgressEvent) {
+    setStage(event.stage === "load" ? t.stageLoad : event.stage === "split" ? t.stageSplit : event.stage === "score" ? t.stageScore : t.stageOverall);
+    setProgress(event.fraction);
+  }
+
+  async function run(source: string) {
+    const trimmed = source.trim();
+    if (!trimmed) {
+      setError(t.emptyError);
+      setResult(null);
+      return;
+    }
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setBusy(true);
+    setError("");
+    setResult(null);
+    setOpenIndex(null);
+    setProgress(0.05);
+    setStage(t.stageSplit);
+    try {
+      const next = await checkDraft(trimmed, threshold, onProgress, controller.signal);
+      if (!controller.signal.aborted) setResult(next);
+    } catch (caught) {
+      if (!controller.signal.aborted) {
+        setError(caught instanceof Error && caught.message === "extract" ? t.extractError : t.modelError);
+      }
+    } finally {
+      if (abortRef.current === controller) {
+        setBusy(false);
+        abortRef.current = null;
+      }
+    }
+  }
+
+  async function onFile(file: File | undefined) {
+    if (!file) return;
+    setFileName(file.name);
+    setError("");
+    setResult(null);
+    setOpenIndex(null);
+    readingRef.current = true;
+    setReading(true);
+    let extracted: Awaited<ReturnType<typeof extractText>>;
+    try {
+      extracted = await extractText(file);
+    } catch {
+      extracted = { ok: false, reason: "failed" };
+    }
+    readingRef.current = false;
+    setReading(false);
+    if (!extracted.ok) {
+      runAfterFileRef.current = false;
+      setError(extracted.reason === "unsupported" ? t.unsupportedError : t.extractError);
+      return;
+    }
+    setText(extracted.text);
+    if (runAfterFileRef.current) {
+      runAfterFileRef.current = false;
+      void run(extracted.text);
+    }
+  }
+
+  function start() {
+    if (busy) {
+      abortRef.current?.abort();
+      setBusy(false);
+      return;
+    }
+    if (readingRef.current) {
+      // The file is still being read: check it the moment its text is out.
+      runAfterFileRef.current = true;
+      return;
+    }
+    if (!ready) {
+      document.getElementById(`${toolId}-text`)?.focus();
+      setError(t.emptyError);
+      return;
+    }
+    void run(text);
+  }
+
+  function reason(verdict: DraftResult["sentences"][number]["verdict"]) {
+    if (verdict === "machine") return t.reasonMachine;
+    if (verdict === "human") return t.reasonHuman;
+    return t.reasonUncertain;
+  }
+
+  const output = result
+    ? `${result.overall}% ${result.sentences.map((sentence) => `${sentence.score}% ${sentence.text}`).join(" ")}`
+    : "";
+
+  const state = working ? "working" : error ? "error" : result ? "success" : ready ? "ready" : "empty";
+
+  const body = (
+    <>
+      <p className="sheet-kicker">{t.privacyLine}</p>
+      <label className="draft-label" htmlFor={`${toolId}-text`}>
+        {t.draftLabel}
+      </label>
+      <textarea
+        id={`${toolId}-text`}
+        data-tool-input="draft"
+        value={text}
+        placeholder={t.draftPlaceholder}
+        onChange={(event) => {
+          setText(event.target.value);
+          setResult(null);
+          setError("");
+        }}
+      />
+      <p className="draft-hint">{t.draftHint}</p>
+      <p className="draft-count" aria-live="polite">
+        {formatMessage(t.characterCount, { count: text.length })} · {formatMessage(t.sentenceCount, { count: splitSentences(text).length })}
+      </p>
+      {mode === "both" ? (
+        <div className="file-row">
+          <label className="file-button">
+            {t.fileLabel}
+            <input
+              ref={fileRef}
+              data-tool-input="file"
+              type="file"
+              accept=".txt,.md,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              onChange={(event) => void onFile(event.target.files?.[0])}
+            />
+          </label>
+          {fileName ? (
+            <button
+              type="button"
+              className="text-action"
+              data-action="file-clear"
+              onClick={() => {
+                setFileName("");
+                runAfterFileRef.current = false;
+                if (fileRef.current) fileRef.current.value = "";
+              }}
+            >
+              {t.fileClear}
+            </button>
+          ) : (
+            <span className="file-hint">{t.fileHint}</span>
+          )}
+          {reading ? <span className="file-name">{t.fileReading}</span> : null}
+          {fileName && !reading ? <span className="file-name">{formatMessage(t.fileChosen, { name: fileName })}</span> : null}
+        </div>
+      ) : null}
+      <div className="control-row">
+        <label className="threshold" htmlFor={`${toolId}-threshold`}>
+          {t.thresholdLabel}
+          <input
+            id={`${toolId}-threshold`}
+            type="range"
+            min={50}
+            max={90}
+            value={threshold}
+            onChange={(event) => setThreshold(Number(event.target.value))}
+          />
+          <output htmlFor={`${toolId}-threshold`}>{formatMessage(t.thresholdValue, { value: threshold })}</output>
+        </label>
+        <button
+          type="button"
+          className="text-action"
+          data-action="sample"
+          data-shipsite-example="sample-text"
+          onClick={() => {
+            setText(sample);
+            setError("");
+            setResult(null);
+          }}
+        >
+          {t.sampleAction}
+        </button>
+        <button
+          type="button"
+          className="text-action"
+          data-action="clear"
+          onClick={() => {
+            setText("");
+            setResult(null);
+            setError("");
+            setFileName("");
+            runAfterFileRef.current = false;
+          }}
+        >
+          {t.clearAction}
+        </button>
+      </div>
+      <p className="sheet-credit" data-shipsite-example-credit>
+        {t.sampleCredit}
+      </p>
+      <button
+        type="button"
+        className="primary"
+        data-action="check"
+        data-jtbd-action={toolId}
+        aria-disabled={!ready && !working}
+        aria-busy={working}
+        onClick={start}
+      >
+        {reading ? t.fileReading : busy ? t.stopCheck : ready ? t.checkReady : t.checkNeedText}
+      </button>
+      {working ? (
+        <div className="progress-block">
+          <p>{stage}</p>
+          <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={t.progressLabel}>
+            <span style={{ width: `${Math.round(progress * 100)}%` }} />
+          </div>
+        </div>
+      ) : null}
+      {error ? (
+        <p className="sheet-error" role="alert" data-tool-error>
+          {error}
+        </p>
+      ) : null}
+      {result ? (
+        <div className="result" ref={resultRef} data-tool-output={output} data-state="success">
+          <p className="overall">
+            <span>{t.overallLabel}</span> {result.overall}%
+          </p>
+          <ul className="legend">
+            <li className="mark-machine">{t.legendMachine}</li>
+            <li className="mark-human">{t.legendHuman}</li>
+            <li className="mark-uncertain">{t.legendUncertain}</li>
+          </ul>
+          <div className="sentences">
+            {result.sentences.map((sentence, index) => (
+              <p key={`${index}-${sentence.text.slice(0, 24)}`} className={`sentence mark-${sentence.verdict}`}>
+                <button type="button" className="sentence-text" aria-expanded={openIndex === index} onClick={() => setOpenIndex(openIndex === index ? null : index)}>
+                  {sentence.text}
+                </button>
+                <span className="margin-score">
+                  <span aria-hidden="true">{sentence.score}%</span>
+                  <span className="visually-hidden">{formatMessage(t.marginScore, { value: sentence.score })}</span>
+                </span>
+                {openIndex === index ? <span className="reason">{t.sentenceReason}: {reason(sentence.verdict)}</span> : null}
+              </p>
+            ))}
+          </div>
+          <p className="uncertain-line">{t.uncertainLine}</p>
+          <p className="false-positive">{t.falsePositiveLine}</p>
+          <p>
+            <a href="#how-a-sentence-is-scored">{t.methodLink}</a>
+          </p>
+          {downloadUrl ? (
+            <a className="text-action" href={downloadUrl} download="draft-marks.txt" data-action="download">
+              {t.downloadMarks}
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+    </>
+  );
+
+  return (
+    <div
+      className="sheet"
+      data-tool={toolId}
+      data-capability={toolId}
+      data-operation={toolId}
+      data-instrument="draft-sheet"
+      data-state={state}
+    >
+      {mode === "both" ? (
+        <div
+          className="sheet-files"
+          data-tool="file-check"
+          data-capability="file-check"
+          data-operation="file-check"
+          data-state={state}
+        >
+          {body}
+        </div>
+      ) : (
+        body
+      )}
+    </div>
+  );
+}

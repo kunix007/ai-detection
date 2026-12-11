@@ -7,10 +7,7 @@
     {
       "label": "Start Plus",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Check a draft free",

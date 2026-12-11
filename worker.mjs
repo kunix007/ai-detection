@@ -112,6 +112,53 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The classifier graph is one file over the asset size cap, so the build splits
+// it into 20 MB parts. A request for the whole file is answered by joining those
+// parts here, including a Range request the runtime uses while loading.
+const ONNX_PARTS = 7;
+const MODEL_ROOT = "/models/roberta/Hello-SimpleAI/chatgpt-detector-roberta";
+
+export async function assembledOnnx(request, env) {
+  const origin = new URL(request.url).origin;
+  const parts = await Promise.all(
+    Array.from({ length: ONNX_PARTS }, (_, index) => {
+      const name = `model_quantized.onnx.part${String(index + 1).padStart(2, "0")}`;
+      return env.ASSETS.fetch(new Request(`${origin}${MODEL_ROOT}/onnx/${name}`));
+    }),
+  );
+  if (parts.some((part) => !part.ok)) {
+    return new Response("Model parts are not available", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  const buffers = await Promise.all(parts.map((part) => part.arrayBuffer()));
+  const total = buffers.reduce((sum, buffer) => sum + buffer.byteLength, 0);
+  const joined = new Uint8Array(total);
+  let offset = 0;
+  for (const buffer of buffers) {
+    joined.set(new Uint8Array(buffer), offset);
+    offset += buffer.byteLength;
+  }
+  const range = request.headers.get("Range");
+  const headers = {
+    "Content-Type": "application/octet-stream",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "public, max-age=31536000, immutable",
+    "Access-Control-Allow-Origin": origin,
+  };
+  if (range) {
+    const match = /bytes=(\d+)-(\d*)/.exec(range);
+    if (match) {
+      const start = Number(match[1]);
+      const end = match[2] ? Number(match[2]) : total - 1;
+      const slice = joined.subarray(start, end + 1);
+      headers["Content-Range"] = `bytes ${start}-${end}/${total}`;
+      headers["Content-Length"] = String(slice.byteLength);
+      return new Response(slice, { status: 206, headers });
+    }
+  }
+  headers["Content-Length"] = String(total);
+  return new Response(joined, { status: 200, headers });
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -120,6 +167,8 @@ export default {
     let response;
     if (url.pathname.startsWith("/api/")) {
       response = (await handleApi(request, env, url)) ?? new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    } else if (url.pathname === `${MODEL_ROOT}/onnx/model_quantized.onnx`) {
+      response = await assembledOnnx(request, env);
     } else {
       response = await env.ASSETS.fetch(request);
     }

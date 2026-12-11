@@ -1,194 +1,246 @@
-/**
- * On-device draft scoring. The classifier is a RoBERTa sequence model
- * (Hello-SimpleAI/chatgpt-detector-roberta, ONNX community build) loaded
- * through Transformers.js in the visitor's browser. Sentence scores come from
- * that model; the overall percentage is the length-weighted mean of them.
- * Nothing here is uploaded.
- */
+// On-device draft check. The classifier is Hello-SimpleAI/chatgpt-detector-roberta
+// (quantized ONNX, public), pinned under /models/roberta/ by scripts/pin-detector-model.mjs.
+// The graph is split into 20 MB parts; this module joins them, checks the hash,
+// and answers transformers.js from those bytes. Nothing is uploaded.
 
 export type Verdict = "machine" | "human" | "uncertain";
 
-export type SentenceScore = {
+export type ScoredSentence = {
   text: string;
-  /** 0–100, share of the model's "machine" label. */
   score: number;
   verdict: Verdict;
-  /** Short reason drawn from the score and the sentence's own shape. */
-  reason: string;
 };
 
-export type DetectionResult = {
+export type DraftResult = {
   overall: number;
-  sentences: SentenceScore[];
-  uncertain: true;
-  model: string;
+  sentences: ScoredSentence[];
+  threshold: number;
 };
 
-export const MODEL_ID = "onnx-community/chatgpt-detector-roberta-ONNX";
-export const MODEL_LABEL = "Hello-SimpleAI/chatgpt-detector-roberta";
+export type ProgressEvent = {
+  stage: "load" | "split" | "score" | "overall";
+  fraction: number;
+  detail: string;
+};
 
-export const DEFAULT_THRESHOLD = 70;
-export const MIN_THRESHOLD = 50;
-export const MAX_THRESHOLD = 95;
+const MODEL_ID = "Hello-SimpleAI/chatgpt-detector-roberta";
+const MODEL_ROOT = "/models/roberta";
+const GRAPH_SHA256 = "219d37a3d815a969e92664a9f2b2101cb754a1e1e0ce2ace81a0c3cdb149ff7c";
+const PART_COUNT = 7;
+const PART_BYTES = 20 * 1024 * 1024;
+const BAND = 8;
 
-const MACHINE_LABELS = new Set(["ChatGPT", "chatgpt", "LABEL_1", "fake", "ai", "machine"]);
+const ABBREVIATIONS = new Set([
+  "mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "ave", "etc", "vs", "fig", "no",
+  "e.g", "i.e", "u.s", "u.k", "a.m", "p.m",
+]);
 
 export function splitSentences(text: string): string[] {
-  const clean = text.replace(/\r\n/g, "\n").replace(/\u00a0/g, " ").trim();
-  if (!clean) return [];
-  const parts = clean.split(/(?<=[.!?])\s+(?=[A-Z“"'])|(?<=\n)\s*(?=\S)/);
-  const out: string[] = [];
+  const cleaned = text.replace(/\s+/g, " ").trim();
+  if (!cleaned) return [];
+  const parts = cleaned.split(/(?<=[.!?])\s+(?=[A-Z“"'])/);
+  const sentences: string[] = [];
   for (const part of parts) {
-    const piece = part.replace(/\s+/g, " ").trim();
-    if (!piece) continue;
-    if (piece.length > 480) {
-      const clauses = piece.split(/(?<=[,;:])\s+/);
-      let buf = "";
-      for (const clause of clauses) {
-        if ((buf + " " + clause).trim().length > 420 && buf) {
-          out.push(buf.trim());
-          buf = clause;
-        } else {
-          buf = (buf + " " + clause).trim();
-        }
-      }
-      if (buf) out.push(buf.trim());
+    const word = part.replace(/[.!?]+$/, "").split(" ").pop()?.toLowerCase() ?? "";
+    const previous = sentences[sentences.length - 1];
+    if (previous && ABBREVIATIONS.has(word.replace(/\.$/, "")) && part.length < 40) {
+      sentences[sentences.length - 1] = `${previous} ${part}`;
     } else {
-      out.push(piece);
+      sentences.push(part);
     }
   }
-  return out.length ? out : [clean];
+  return sentences.filter((sentence) => sentence.trim().length > 0);
 }
 
 export function verdictFor(score: number, threshold: number): Verdict {
-  if (score >= threshold) return "machine";
-  if (score <= 100 - threshold) return "human";
+  if (score >= threshold + BAND) return "machine";
+  if (score <= threshold - BAND) return "human";
   return "uncertain";
 }
 
-/** A plain-language reason. Never claims a measured accuracy. */
-export function reasonFor(sentence: string, score: number, verdict: Verdict): string {
-  const words = sentence.trim().split(/\s+/).filter(Boolean);
-  const avg = words.length ? sentence.replace(/\s+/g, "").length / words.length : 0;
-  const even = avg >= 4.2 && avg <= 6.4 && words.length >= 12;
-  if (verdict === "machine") {
-    return even
-      ? "The model reads this as machine-like: even word length and a steady cadence, which is also how some non-native English reads."
-      : "The model reads this sentence as closer to machine-written text than to the human writing it was trained against.";
-  }
-  if (verdict === "human") {
-    return words.length < 8
-      ? "Short and uneven, which the model reads as closer to human writing. One short line is a weak signal."
-      : "The model reads this sentence as closer to human writing than to the machine text it was trained on.";
-  }
-  return "The two labels are close. Treat this line as uncertain, not as a finding.";
+type FetchFn = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
+
+// Captured before patchFetch replaces globalThis.fetch, so our own model reads
+// never re-enter the interceptor.
+const nativeFetch: FetchFn = globalThis.fetch.bind(globalThis) as FetchFn;
+
+function asBuffer(bytes: Uint8Array): ArrayBuffer {
+  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
 }
 
-export function overallOf(sentences: SentenceScore[]): number {
-  const weight = sentences.reduce((sum, s) => sum + Math.max(1, s.text.length), 0);
-  const scored = sentences.reduce((sum, s) => sum + s.score * Math.max(1, s.text.length), 0);
-  return Math.round(scored / Math.max(1, weight));
+async function sha256Hex(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", asBuffer(bytes));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-type RawLabel = { label: string; score: number };
+let graphBytes: Uint8Array | null = null;
+let jsonCache: Map<string, string> | null = null;
 
-function machineShare(row: RawLabel[] | RawLabel): number {
-  const labels = Array.isArray(row) ? row : [row];
-  let machine = 0;
-  let human = 0;
-  for (const item of labels) {
-    const value = typeof item.score === "number" ? item.score : 0;
-    if (MACHINE_LABELS.has(item.label)) machine = Math.max(machine, value);
-    else human = Math.max(human, value);
-  }
-  if (machine === 0 && human === 0 && labels[0]) {
-    machine = MACHINE_LABELS.has(labels[0].label) ? labels[0].score : 1 - labels[0].score;
-  }
-  const total = machine + human;
-  const share = total > 0 ? machine / total : machine;
-  return Math.max(0, Math.min(100, Math.round(share * 100)));
+async function loadJson(name: string, signal?: AbortSignal): Promise<string> {
+  if (!jsonCache) jsonCache = new Map();
+  const cached = jsonCache.get(name);
+  if (cached) return cached;
+  const response = await nativeFetch(`${MODEL_ROOT}/${MODEL_ID}/${name}`, { signal });
+  if (!response.ok) throw new Error("model");
+  const text = await response.text();
+  jsonCache.set(name, text);
+  return text;
 }
 
-type ProgressFn = (stage: string, value: number, note: string) => void;
+async function loadGraph(signal?: AbortSignal, onFraction?: (fraction: number) => void): Promise<Uint8Array> {
+  if (graphBytes) return graphBytes;
+  const parts: Uint8Array[] = [];
+  let total = 0;
+  for (let index = 0; index < PART_COUNT; index += 1) {
+    const name = `model_quantized.onnx.part${String(index + 1).padStart(2, "0")}`;
+    const response = await nativeFetch(`${MODEL_ROOT}/${MODEL_ID}/onnx/${name}`, { signal });
+    if (!response.ok) throw new Error("model");
+    const buffer = new Uint8Array(await response.arrayBuffer());
+    parts.push(buffer);
+    total += buffer.byteLength;
+    onFraction?.(index / PART_COUNT);
+  }
+  const joined = new Uint8Array(total);
+  let offset = 0;
+  for (const part of parts) {
+    joined.set(part, offset);
+    offset += part.byteLength;
+  }
+  const digest = await sha256Hex(joined);
+  if (digest !== GRAPH_SHA256) throw new Error("model");
+  graphBytes = joined;
+  return joined;
+}
 
-type Pipeline = (
-  text: string,
-  options: { top_k: number },
-) => Promise<RawLabel[] | RawLabel[][]>;
+function localResponse(url: string, graph: Uint8Array, original: typeof fetch, init?: RequestInit): Promise<Response> | Response {
+  const path = (url.split("?")[0] ?? url);
+  if (path.endsWith("/onnx/model_quantized.onnx") || path.endsWith("/onnx/model.onnx")) {
+    return new Response(asBuffer(graph), {
+      status: 200,
+      headers: { "content-type": "application/octet-stream", "content-length": String(graph.byteLength) },
+    });
+  }
+  const marker = `/${MODEL_ID}/`;
+  const at = path.indexOf(marker);
+  if (at >= 0 && !path.includes("/onnx/")) {
+    const name = path.slice(at + marker.length).replace(/^resolve\/[^/]+\//, "");
+    return loadJson(name).then(
+      (text) => new Response(text, { status: 200, headers: { "content-type": "application/json" } }),
+      () => new Response("missing", { status: 404 }),
+    );
+  }
+  if (path.includes("huggingface.co") || path.includes("hf.co")) {
+    return new Response("remote models are off", { status: 404 });
+  }
+  return original(url, init);
+}
 
-let pipelinePromise: Promise<Pipeline> | null = null;
+function patchFetch(graph: Uint8Array, envFetch: FetchFn): FetchFn {
+  const original: FetchFn = nativeFetch;
+  const wrapped: FetchFn = (input, init) => {
+    const url =
+      typeof input === "string"
+        ? input
+        : input instanceof URL
+          ? input.href
+          : input.url;
+    return Promise.resolve(localResponse(url, graph, original, init));
+  };
+  if (!(globalThis as { __draftFetchPatched?: boolean }).__draftFetchPatched) {
+    (globalThis as { __draftFetchPatched?: boolean }).__draftFetchPatched = true;
+    globalThis.fetch = wrapped as typeof globalThis.fetch;
+  }
+  return wrapped;
+}
 
-async function loadPipeline(onProgress?: ProgressFn): Promise<Pipeline> {
-  if (!pipelinePromise) {
-    onProgress?.("model", 4, "Downloading the scoring model (about 120 MB, once per device).");
-    pipelinePromise = (async () => {
-      const { pipeline, env } = await import("@huggingface/transformers");
+type Classifier = (text: string, options?: { top_k?: number }) => Promise<Array<{ label: string; score: number }>>;
+
+let classifierPromise: Promise<Classifier> | null = null;
+
+async function classifier(signal?: AbortSignal, onFraction?: (fraction: number) => void): Promise<Classifier> {
+  if (!classifierPromise) {
+    classifierPromise = (async () => {
+      const graph = await loadGraph(signal, onFraction);
+      const { env, pipeline } = await import("@huggingface/transformers");
+      // Every model read goes through this origin. The remote path is pointed at
+      // our own /models tree and the fetch patch answers it from local bytes, so
+      // nothing is ever fetched from Hugging Face.
       env.allowLocalModels = false;
-      env.useBrowserCache = true;
-      const pipe = await pipeline("text-classification", MODEL_ID, {
+      env.allowRemoteModels = true;
+      env.remoteHost = `${globalThis.location?.origin ?? ""}${MODEL_ROOT}`;
+      env.remotePathTemplate = "{model}/";
+      env.localModelPath = `${MODEL_ROOT}/`;
+      env.fetch = patchFetch(
+    graph,
+    (env.fetch as FetchFn | undefined) ?? globalThis.fetch.bind(globalThis),
+  ) as typeof env.fetch;
+      const wasm = env.backends.onnx.wasm;
+      if (wasm) {
+        const origin = globalThis.location?.origin ?? "";
+        wasm.wasmPaths = {
+          mjs: `${origin}/models/ort/ort-wasm-simd-threaded.mjs`,
+          wasm: `${origin}/models/ort/ort-wasm-simd-threaded.wasm`,
+        };
+        wasm.proxy = false;
+        wasm.numThreads = 1;
+      }
+      const loaded = await pipeline("text-classification", MODEL_ID, {
         dtype: "q8",
-        progress_callback: (event: { status?: string; progress?: number; file?: string }) => {
-          if (typeof event.progress === "number") {
-            onProgress?.("model", Math.min(70, Math.round(event.progress * 0.7)), event.file ? `Loading ${event.file}` : "Loading the scoring model.");
-          } else if (event.status) {
-            onProgress?.("model", 8, event.status);
-          }
-        },
+        model_file_name: "model",
       });
-      return pipe as unknown as Pipeline;
+      return loaded as unknown as Classifier;
     })().catch((error) => {
-      pipelinePromise = null;
+      classifierPromise = null;
       throw error;
     });
   }
-  return pipelinePromise;
+  return classifierPromise;
 }
 
-export async function scoreDraft(
+function machinePercent(rows: Array<{ label: string; score: number }>): number {
+  const machine = rows.find((row) => /fake|chatgpt|ai|machine|label_1|^1$/i.test(row.label));
+  const human = rows.find((row) => /real|human|label_0|^0$/i.test(row.label));
+  if (machine && human) {
+    const machineScore = machine.label.toLowerCase().includes("real") ? 1 - machine.score : machine.score;
+    return Math.round(machineScore * 100);
+  }
+  const top = rows[0];
+  if (!top) return 50;
+  const looksHuman = /real|human|label_0|^0$/i.test(top.label);
+  return Math.round((looksHuman ? 1 - top.score : top.score) * 100);
+}
+
+export async function checkDraft(
   text: string,
   threshold: number,
-  onProgress?: ProgressFn,
-): Promise<DetectionResult> {
-  const pieces = splitSentences(text);
-  if (!pieces.length) {
-    throw new Error("empty");
-  }
-  const pipe = await loadPipeline(onProgress);
-  onProgress?.("split", 74, `Split into ${pieces.length} ${pieces.length === 1 ? "sentence" : "sentences"}.`);
-  const sentences: SentenceScore[] = [];
-  const chunk = 8;
-  for (let i = 0; i < pieces.length; i += chunk) {
-    const slice = pieces.slice(i, i + chunk);
-    onProgress?.(
-      "score",
-      74 + Math.round(((i + slice.length) / pieces.length) * 24),
-      `Scoring sentence ${Math.min(pieces.length, i + slice.length)} of ${pieces.length}.`,
-    );
-    const raw = await pipe(slice.length === 1 ? slice[0] : slice, { top_k: 2 });
-    const rows: Array<RawLabel[] | RawLabel> = slice.length === 1 ? [raw as RawLabel[] | RawLabel] : (raw as RawLabel[][]);
-    slice.forEach((sentence, index) => {
-      const score = machineShare(rows[index] ?? []);
-      const verdict = verdictFor(score, threshold);
-      sentences.push({ text: sentence, score, verdict, reason: reasonFor(sentence, score, verdict) });
-      if (sentences.length === 1) {
-        onProgress?.("first", 78, "First sentence scored. The rest are still being read.");
-      }
+  onProgress?: (event: ProgressEvent) => void,
+  signal?: AbortSignal,
+): Promise<DraftResult> {
+  const trimmed = text.trim();
+  if (!trimmed) throw new Error("empty");
+  onProgress?.({ stage: "load", fraction: 0.02, detail: "load" });
+  const scoreText = await classifier(signal, (fraction) => {
+    onProgress?.({ stage: "load", fraction: 0.05 + fraction * 0.55, detail: "load" });
+  });
+  if (signal?.aborted) throw new Error("aborted");
+  onProgress?.({ stage: "split", fraction: 0.64, detail: "split" });
+  const sentences = splitSentences(trimmed);
+  const units = sentences.length > 0 ? sentences : [trimmed];
+  const scored: ScoredSentence[] = [];
+  for (let index = 0; index < units.length; index += 1) {
+    if (signal?.aborted) throw new Error("aborted");
+    const rows = await scoreText(units[index].slice(0, 1200), { top_k: 2 });
+    const score = machinePercent(Array.isArray(rows) ? rows : [rows]);
+    scored.push({ text: units[index], score, verdict: verdictFor(score, threshold) });
+    onProgress?.({
+      stage: "score",
+      fraction: 0.66 + ((index + 1) / units.length) * 0.28,
+      detail: "score",
     });
   }
-  onProgress?.("done", 100, "Scoring finished.");
-  return {
-    overall: overallOf(sentences),
-    sentences,
-    uncertain: true,
-    model: MODEL_LABEL,
-  };
+  const overall = Math.round(scored.reduce((sum, sentence) => sum + sentence.score, 0) / scored.length);
+  onProgress?.({ stage: "overall", fraction: 1, detail: "overall" });
+  return { overall, sentences: scored, threshold };
 }
 
-/** Re-label an existing result when the visitor moves the threshold. No model call. */
-export function relabel(result: DetectionResult, threshold: number): DetectionResult {
-  const sentences = result.sentences.map((sentence) => {
-    const verdict = verdictFor(sentence.score, threshold);
-    return { ...sentence, verdict, reason: reasonFor(sentence.text, sentence.score, verdict) };
-  });
-  return { ...result, sentences };
-}
+export const detectorConstants = { MODEL_ROOT, GRAPH_SHA256, PART_COUNT, PART_BYTES };

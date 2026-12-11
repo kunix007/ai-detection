@@ -1,1 +1,8 @@
-{}
+{
+  "/images/marked-draft.png": {
+    "src": "/images/derived/share/marked-draft.feb9404c.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "feb9404cb3841a6735f54dd1d31c0351b9beefab9a6e5720a9db396837ebd3dd"
+  }
+}

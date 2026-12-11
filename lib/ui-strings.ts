@@ -10,26 +10,79 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToTool: "Skip to the draft check",
+  skip: "Skip to the draft check",
+  navLabel: "Pages",
+  menuOpen: "Menu",
+  menuClose: "Close menu",
+  openMenu: "Menu",
+  closeMenu: "Close menu",
+  credit: "Made with ShipSite",
+  draftLabel: "Text to check",
+  draftHint: "Paste a paragraph or a whole essay. The counter is only a guide.",
+  draftPlaceholder: "Paste the draft you want marked.",
+  fileLabel: "Choose file",
+  fileHint: "TXT, DOCX or PDF. The words stay in this tab.",
+  fileChosen: "File chosen: {name}",
+  fileClear: "Remove file",
+  thresholdLabel: "Mark as machine-like above",
+  thresholdValue: "{value}%",
+  sampleAction: "Use sample text",
+  sampleCredit: "Sample draft written for this page; paste your own to check it.",
+  fileReading: "Reading the file",
+  clearAction: "Clear",
+  checkReady: "Check this draft",
+  checkNeedText: "Paste a draft first",
+  checkWorking: "Checking this draft",
+  stopCheck: "Stop",
+  stageLoad: "Downloading the model",
+  stageSplit: "Splitting sentences",
+  stageScore: "Scoring each sentence",
+  stageOverall: "Writing the overall percentage",
+  progressLabel: "Draft check progress",
+  legendMachine: "Machine-like",
+  legendHuman: "Human-like",
+  legendUncertain: "Uncertain",
+  overallLabel: "Overall",
+  marginLabel: "Margin score",
+  marginScore: "Margin score {value}%",
+  sentenceReason: "Why this sentence is marked",
+  reasonMachine: "This sentence scores above the threshold, so it is marked machine-like. A mark is a cue to reread, not proof.",
+  reasonHuman: "This sentence scores below the human side of the threshold, so it is marked human-like. A mark is a cue to reread, not proof.",
+  reasonUncertain: "This sentence sits near the threshold, so it is marked uncertain. A mark is a cue to reread, not proof.",
+  emptyError: "Paste a draft first, then check it.",
+  extractError: "This file has no readable text. Try a TXT, DOCX or PDF that contains words.",
+  unsupportedError: "This file type cannot be read here. Choose a TXT, DOCX or PDF.",
+  tooLargeError: "This file is over {limit}. Pick a smaller one.",
+  modelError: "The checker could not finish in this browser. Reload the page and try again.",
+  privacyLine: "Scored in this tab. Nothing is uploaded.",
+  uncertainLine: "A percentage is a cue, not a verdict. No detector is evidence for a grade, a scholarship or a visa.",
+  methodLink: "How a sentence is scored",
+  falsePositiveLine: "A detector can mark fluent non-native English as machine-like. Read the mark, then decide.",
+  downloadMarks: "Download marks",
+  checkAgain: "Check another draft",
+  characterCount: "{count} characters",
+  sentenceCount: "{count} sentences",
+  comingSoon: "Coming soon",
+  contactEmail: "Email",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending",
+  contactSent: "Message stored. We will reply to the address you gave.",
+  contactFailed: "The message was not stored. Try again in a moment.",
+  footerBlurb: "AI Detection marks your own draft sentence by sentence, in the browser, before anything is submitted.",
+  builtWith: "Built with ShipSite",
+  footerNote: "A mark is a cue to reread, not a charge.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+/** Each secondary language, keyed by its locale code ("es", "pt"). */
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -38,7 +91,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.tooLargeError, { limit: "12 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }

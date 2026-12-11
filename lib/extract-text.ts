@@ -1,21 +1,31 @@
 /** Pull plain text out of a TXT, DOCX or PDF the visitor picked. The file never leaves the tab. */
 
-const PDF_JS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
-const PDF_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+export type ExtractedText =
+  | { ok: true; text: string }
+  | { ok: false; reason: "unsupported" | "empty" | "failed" };
 
-export async function extractText(file: File): Promise<string> {
+export async function extractText(file: File): Promise<ExtractedText> {
   const name = file.name.toLowerCase();
   const type = file.type;
-  if (type === "text/plain" || name.endsWith(".txt") || name.endsWith(".md") || type.startsWith("text/")) {
-    return (await file.text()).replace(/\u0000/g, "").trim();
+  try {
+    let text = "";
+    if (type === "text/plain" || name.endsWith(".txt") || name.endsWith(".md") || type.startsWith("text/")) {
+      text = (await file.text()).replace(/\u0000/g, "").trim();
+    } else if (name.endsWith(".docx") || type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+      text = await extractDocx(await file.arrayBuffer());
+    } else if (name.endsWith(".pdf") || type === "application/pdf") {
+      text = await extractPdf(await file.arrayBuffer());
+    } else {
+      return { ok: false, reason: "unsupported" };
+    }
+    if (!text.trim()) return { ok: false, reason: "empty" };
+    return { ok: true, text };
+  } catch (caught) {
+    const message = caught instanceof Error ? caught.message : "";
+    if (message === "unsupported") return { ok: false, reason: "unsupported" };
+    if (message === "empty-file") return { ok: false, reason: "empty" };
+    return { ok: false, reason: "failed" };
   }
-  if (name.endsWith(".docx") || type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
-    return extractDocx(await file.arrayBuffer());
-  }
-  if (name.endsWith(".pdf") || type === "application/pdf") {
-    return extractPdf(await file.arrayBuffer());
-  }
-  throw new Error("unsupported");
 }
 
 function decodeXml(value: string): string {
@@ -43,13 +53,19 @@ async function extractDocx(buffer: ArrayBuffer): Promise<string> {
   return paragraphs.map((p) => p.trim()).filter(Boolean).join("\n").trim();
 }
 
+/** The reader is bundled with the site, so no other host is asked for it at run time. */
 async function extractPdf(buffer: ArrayBuffer): Promise<string> {
-  const pdfjs = await import(/* webpackIgnore: true */ PDF_JS);
-  if (pdfjs.GlobalWorkerOptions) pdfjs.GlobalWorkerOptions.workerSrc = PDF_WORKER;
-  const doc = await pdfjs.getDocument({ data: new Uint8Array(buffer) }).promise;
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({
+    data: new Uint8Array(buffer),
+    cMapUrl: "/pdfjs/cmaps/",
+    cMapPacked: true,
+    standardFontDataUrl: "/pdfjs/standard_fonts/",
+    wasmUrl: "/pdfjs/wasm/",
+  }).promise;
   const pages: string[] = [];
-  const limit = Math.min(doc.numPages, 40);
-  for (let i = 1; i <= limit; i++) {
+  for (let i = 1; i <= doc.numPages; i++) {
     const page = await doc.getPage(i);
     const content = await page.getTextContent();
     let line = "";

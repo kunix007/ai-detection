@@ -376,9 +376,15 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (
-    <html lang={pageLanguage}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
+    <>
+      {/* The document element belongs to app/layout.tsx (the App Router root
+          layout): a <html> emitted from a page nests inside the layout's
+          <body> and React refuses to hydrate that tree ("In HTML, <html>
+          cannot be a child of <body>"), which turned every page's first paint
+          into a hydration error. React 19 hoists the title/meta/link/style
+          children rendered below into the real <head> of the static export. */}
+      <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
+      
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
@@ -419,13 +425,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
-      </head>
-      <body data-composition="native-authored">
-        {/* Nothing is stamped around the page: the skip link, the preview
-            notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
-        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
-      </body>
-    </html>
+      {/* Nothing is stamped around the page: the skip link, the preview
+          notice, sign-in, checkout, analytics and ads are the site's own
+          code (owner 2026-11-20); QA measures each outcome. */}
+      {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+    </>
   );
 }
