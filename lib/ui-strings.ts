@@ -31,7 +31,7 @@ const primary = {
   thresholdLabel: "Flag from",
   thresholdValue: "{value}%",
   sampleAction: "Use sample text",
-  sampleCredit: "Sample draft written for this page; paste your own to check it.",
+  sampleCredit: "Sample draft written for this page and released under CC0 1.0, a public-domain dedication; paste your own to check it.",
   fileReading: "Reading the file",
   clearAction: "Clear",
   checkReady: "Check this draft",

@@ -855,6 +855,7 @@
   "toolSpecs": [
   {
     "id": "paste-score",
+    "routes": ["/"],
     "title": "Check pasted text for AI writing",
     "jtbd": "Score pasted text on the visitor's device with an on-device classifier and show one overall AI-probability percentage plus each flagged sentence, without sending the text to any server.",
     "inputs": [
@@ -931,6 +932,7 @@
   },
   {
     "id": "file-score",
+    "routes": ["/free-ai-detector/"],
     "title": "Check a document for AI writing",
     "jtbd": "Extract the text of a visitor's PDF, DOCX or TXT file in the browser, score it with the same on-device classifier, and show one overall percentage plus each flagged sentence, with the file never leaving the device.",
     "inputs": [

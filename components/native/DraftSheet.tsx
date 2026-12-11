@@ -16,12 +16,15 @@ export function DraftSheet({
   t,
   mode,
   toolId,
+  also,
   sample = SAMPLE,
   salesOpen = false,
 }: {
   t: UiStrings;
   mode: Mode;
   toolId: string;
+  /** A second capability this sheet genuinely serves (paste text or check a file); tool surfaces are keyed by it. */
+  also?: string;
   sample?: string;
   salesOpen?: boolean;
 }) {
@@ -355,6 +358,9 @@ export function DraftSheet({
         {mode === "both" ? (
         <div
           className="sheet-files"
+          {...(also
+            ? { "data-tool": also, "data-capability": also, "data-operation": "tool-spec", "data-state": state }
+            : {})}
         >
           {body}
         </div>

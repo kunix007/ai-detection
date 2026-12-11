@@ -3,24 +3,7 @@
   "description": "AI Detection plans compared: a free in-browser checker, Pro with an intro first month, and Studio for high-volume saved documents, PDF exports and batch scans. Cancel anytime.",
   "h1": "AI Detection pricing",
   "heroText": "Students and teachers check one document at a time and need nothing more than the free checker. Writers, editors and reviewers who work through documents every week save time on saved records, downloadable reports and batch scans. Pick the shape that matches your week.",
-  "ctas": [
-    {
-      "label": "Start Pro — $1 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
