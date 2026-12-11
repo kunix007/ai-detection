@@ -1,50 +1,71 @@
 {
-  "title": "Terms of Service | AI Detection",
-  "description": "The terms for using AI Detection: fair use of the checker, what a score may be relied on for, and how paid plans are billed and cancelled.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover the free checker and the paid plans. In short: use the tool on text you have the right to check, and never treat a score as proof of authorship.",
-  "ctas": [],
+  "title": "AI Detection: terms",
+  "description": "Terms for using AI Detection. The score is an estimate, not a finding of authorship. The site is independent and not affiliated with any model maker.",
+  "h1": "Terms",
+  "heroText": "By checking a draft on the [free AI detector](/free-ai-detector/) or buying a plan you accept these terms. The percentage is an estimate of style, not a decision about who wrote the work.",
+  "ctas": [
+    {
+      "label": "Read the refunds page",
+      "href": "/refund/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "using-the-service",
-      "title": "Using the service",
-      "body": "The checker is provided for inspecting text you have the right to process. Do not use it to process material you are not permitted to handle, and do not attempt to disrupt or automate abuse of the site.",
+      "id": "what-the-score-is",
+      "title": "What the score is",
+      "body": "The tool returns one AI percentage and a list of flagged sentences. That output is an estimate you use as a starting point for your own reading.",
       "items": [
         {
-          "title": "No account for free use",
-          "body": "The free checker needs no account. Paid plans need one, so their entitlements can be enforced."
+          "title": "Not a finding",
+          "body": "A high percentage is not proof that a model wrote the draft, and a low one is not proof that a person did."
+        },
+        {
+          "title": "Your decision",
+          "body": "Any grade, referral or publication decision is yours. The site does not make it and does not defend it."
         }
       ]
     },
     {
-      "id": "results-and-no-warranty",
-      "title": "What a result may be relied on for",
-      "body": "Scores are informational. No detector is perfectly accurate, and a result from this site must never be the sole basis for an academic, employment or publishing decision about a person.",
+      "id": "plans-and-payment",
+      "title": "Plans and payment",
+      "body": "Paid plans are billed through the checkout on [AI Detection pricing](/pricing/). Prices, allowances and billing periods are stated there and are not repeated here.",
       "items": [
         {
-          "title": "Service provided as is",
-          "body": "The tool is offered without a warranty of accuracy or uninterrupted availability, to the extent the law allows."
+          "title": "Cancellation",
+          "body": "A monthly or yearly plan can be cancelled and then ends at the close of the period already paid."
+        },
+        {
+          "title": "Refunds",
+          "body": "Refund terms live on [Refunds and Cancellation](/refund/). A dispute about a charge starts with the [contact form](/contact/), with the date and the plan name."
         }
       ]
     },
     {
-      "id": "subscriptions",
-      "title": "Paid plans, cancellation and refunds",
-      "body": "Paid plans are billed as described on the pricing page. You can cancel at any time; cancellations and refunds follow the [refund & cancellation policy](/refund/)."
-    },
-    {
-      "id": "changes",
-      "title": "Changes and questions",
-      "body": "These terms may change; the current version always lives on this page. Questions go through the [contact form](/contact/)."
+      "id": "independent-site",
+      "title": "An independent site",
+      "body": "AI Detection is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by any model maker or any other detector.",
+      "items": [
+        {
+          "title": "Names used here",
+          "body": "Product names appear only to say what this site is not. They are the property of their owners."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Do not use the tool to harass a student, to fabricate a report, or to submit someone else's private draft without a reason tied to your role."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Detection"
+    "name": "Terms",
+    "url": "https://site.example/terms/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Detection",
+      "url": "https://site.example/"
     }
   }
 }

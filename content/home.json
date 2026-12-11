@@ -1,16 +1,16 @@
 {
-  "title": "AI Detection — Free AI Detector, No Sign-Up",
-  "description": "Check any text with a free AI detector that runs in your browser: one overall percentage plus each sentence flagged. No sign-up, no character limit, nothing uploaded.",
-  "h1": "AI Detection for any text — paste it, get the answer",
-  "heroText": "Paste a paragraph or upload a PDF, DOCX or TXT file and get one overall AI percentage plus every sentence flagged. The check runs in your browser, so your text never leaves your device, and you need no sign up. Most AI checkers cap free use at a few thousand characters [GPTZero](https://gptzero.me/), [ZeroGPT](https://zerogpt.com/) — this one doesn't, because the work happens on your machine.",
+  "title": "AI Detection: free draft check, no sign-up",
+  "description": "AI Detection gives a free check of a pasted draft: one percentage and each flagged sentence. No sign-up, and the words stay on your device.",
+  "h1": "AI detection for your draft",
+  "heroText": "AI detection here is a free check of the draft in front of you: one overall percentage, plus each sentence that looks machine-written. There is no sign up and no character cap. The words stay on your device. An [open-source guide to running models in the browser](https://huggingface.co/docs/transformers.js/en/index) describes this class of check as needing no server.",
   "ctas": [
     {
-      "label": "Check my text",
+      "label": "Check this draft",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See what the paid plans add",
+      "label": "See what a plan keeps",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,125 +18,229 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How AI detection works here",
-      "body": "Three steps, one screen, no account. The whole analysis happens on your device, which is why the check stays free with no cap on how much you run.",
+      "title": "How AI detection runs",
+      "body": "You give it a finished draft. A PDF, DOCX, or TXT is accepted, and the words inside that file are what get scored.",
       "steps": [
         {
-          "title": "Give it your text",
-          "body": "Paste a paragraph into the box, or upload a PDF, DOCX or TXT file. The page reads the file in your browser and pulls out the words, so a scanned-in essay, a Word draft and a plain export all work the same way."
+          "title": "Add one draft",
+          "body": "Paste the words, or add one file. The free check takes that single draft in a sitting, which is enough for the paper you are about to send."
         },
         {
-          "title": "The classifier reads your text on your device",
-          "body": "An open-source language classifier scores how predictable the word choices are, the signal researchers use to tell machine text from human-written prose. It loads once into your browser and runs there, with no server involved [the open-source browser ML project this build uses](https://github.com/huggingface/transformers.js), [a public ChatGPT detection model](https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta)."
+          "title": "Wait for the first load",
+          "body": "AI detection starts once the classifier has loaded in a recent desktop browser such as Chrome or Edge. The first check waits during that load. A later check on the same browser reuses the load, so the wait belongs to the first visit."
         },
         {
-          "title": "Read the result",
-          "body": "You get one overall percentage, then the breakdown: each sentence is flagged where it leans machine-written. Short texts return in seconds; a full document takes a little longer while your device does the work."
+          "title": "Edit from the marks",
+          "body": "Change a flagged sentence in your own editor, then run the new wording when you want a fresh read. Each pass sees only the text you give it that time."
         },
         {
-          "title": "Decide what to change",
-          "body": "A score is a prompt to revise, not a verdict. Rewrite the flagged sentences in your own voice, run the text again, and watch the percentage fall before you submit anything."
+          "title": "Keep your own file",
+          "body": "The check does not replace your word processor or your citation manager. Copy revised sentences back into the file you will submit, and leave your bibliography where you already keep it."
         }
-      ],
-      "image": {
-        "src": "/images/closed-laptop.png",
-        "alt": "A person reviewing text on a laptop",
-        "credit": "cottonbro studio via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-5474290/"
-      }
+      ]
     },
     {
       "id": "what-the-score-means",
       "title": "What the score means",
-      "body": "The result is a probability score, not a grade. Here is how to read each part of it.",
+      "body": "The percentage is one estimate that the draft, taken as a whole, reads as machine-written. It is not the number of flagged sentences divided by the number of sentences.",
       "items": [
         {
-          "title": "The overall percentage",
-          "body": "An estimate of how much of the text reads as machine-generated. A low number means the writing patterns look human-written; a high number means large parts read like typical model output."
+          "title": "One estimate",
+          "body": "Read the percentage as a single estimate for the whole draft. A higher number and a lower number are stronger and weaker versions of that same estimate."
         },
         {
-          "title": "Sentence-level flags",
-          "body": "Each sentence gets its own mark, so you can see exactly where the machine-like patterns sit instead of guessing. Drafts written by a person with an AI assist usually flag only some sentences."
+          "title": "Flagged sentences",
+          "body": "A flagged sentence is one that pulled the estimate up, so start the edit there. Keep a line you can defend with a date, a count, or a source."
         },
         {
-          "title": "What to do with it",
-          "body": "Before you submit work for academic integrity review, use the flags as an editing list. Sentences that flag are often formulaic: stock transitions, uniform rhythm, predictable word choices. Rewriting them in your own voice moves the score."
+          "title": "A low number",
+          "body": "A low percentage is not proof a person wrote every line. Heavily edited machine text can still land low. Treat a low number as a weak signal, not a clearance."
         },
         {
-          "title": "What it is not",
-          "body": "It is not a certificate of authorship. No detector, here or anywhere, can prove who wrote a sentence — the tools measure style patterns, not facts about the writing process."
+          "title": "A mixed draft",
+          "body": "A middle percentage with a handful of marks usually means notes and generated lines share the file. Read the marks. The number alone hides which lines to fix."
+        },
+        {
+          "title": "The text, not the account",
+          "body": "The percentage describes the words in the box. It does not record who pasted them, which class they are in, or whether a teacher required the check."
+        },
+        {
+          "title": "No published cutoff",
+          "body": "This page publishes no cutoff that would turn the estimate into a pass or a fail. You decide from the number and the marks together."
         }
-      ],
-      "table": {
-        "caption": "How to read the overall percentage",
-        "columns": [
-          "Reading of the score",
-          "What it usually means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Low percentage",
-              "The style patterns match human-written prose"
-            ],
-            "status": "working",
-            "recordKey": "score-band-low",
-            "evidenceRefs": [
-              "ev_068"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection"
-          },
-          {
-            "cells": [
-              "Mixed flags across sentences",
-              "Common for human drafts with AI-assisted passages"
-            ],
-            "status": "working",
-            "recordKey": "score-band-mixed",
-            "evidenceRefs": [
-              "ev_068"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection"
-          },
-          {
-            "cells": [
-              "High percentage with most sentences flagged",
-              "The text reads as machine-generated throughout"
-            ],
-            "status": "working",
-            "recordKey": "score-band-high",
-            "evidenceRefs": [
-              "ev_068"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection"
-          }
-        ],
-        "lastCheckedAt": "2026-12-09"
-      }
+      ]
     },
     {
-      "id": "free-vs-competitors",
-      "title": "Free, and unlike the tools that cap you",
-      "body": "Every AI checker on the first page of results gives you a taste and then asks for an account. This one has no character limit and no sign-up, because the analysis never touches a server. Here is what the best-known tools leave free, as their own pages state them. The paid plans add what a browser cannot hold — saved history, downloadable flagged-sentence reports, batch uploads — see the [pricing page](/pricing/); the free check itself never gets a cap.",
+      "id": "style-habits",
+      "title": "Style habits to edit",
+      "body": "AI detection reads style habits in the draft. The habits below are common in generated prose and are worth a manual edit before you submit.",
+      "items": [
+        {
+          "title": "Stock transitions",
+          "body": "Lines that open with 'in conclusion', 'it is important to note', or 'this raises the question' often carry no new fact. Replace the opener with the finding."
+        },
+        {
+          "title": "Even rhythm",
+          "body": "A run of sentences with the same length, each holding a neat three-part list, often reads as generated. Break one sentence and cut one list."
+        },
+        {
+          "title": "Vague actors",
+          "body": "Subjects such as 'society', 'individuals', or 'this experience', with no named person or place, are weak. Name the plot, the paper, or the person."
+        },
+        {
+          "title": "Perfect symmetry",
+          "body": "A paragraph that states a claim, gives three equal examples, and ends on a moral is a common generated shape. Keep the claim if it is yours and cut the moral."
+        },
+        {
+          "title": "Stacked hedges",
+          "body": "Several hedges in one sentence, such as 'may potentially' beside 'could possibly', add no evidence. Use one hedge, or add the source that earns it."
+        },
+        {
+          "title": "Citation-shaped blanks",
+          "body": "A line that says a study showed something, with no author and no year, is a habit to delete or to source. Do not invent an author to fill the gap."
+        }
+      ]
+    },
+    {
+      "id": "mixed-paragraph",
+      "title": "A mixed paragraph",
+      "body": "The lines below show a reading habit. They are not a score this site measured on a real submission.",
+      "steps": [
+        {
+          "title": "A line you can defend",
+          "body": "On 12 March the west plot had 40 seedlings and the east plot had 11, after the same watering. A date and two counts give you something to point to if a mark appears on that sentence."
+        },
+        {
+          "title": "A closer to rewrite",
+          "body": "In the end, this journey taught me what it truly means to grow. There is no date, no count, and no method. That is the line to replace with what changed in the plot."
+        },
+        {
+          "title": "A methods line",
+          "body": "We sterilized 20 plates, incubated them at 37 C for 18 hours, and counted colonies by hand. Method, number, and unit are the details a stock closer never has, and they belong in the file you submit."
+        },
+        {
+          "title": "Not a live result",
+          "body": "AI detection on your file is a separate run from this illustration. Do not search your result for these sentences and expect the same marks."
+        }
+      ]
+    },
+    {
+      "id": "before-you-submit",
+      "title": "Before you submit",
+      "body": "AI detection belongs on a finished draft, not on an outline you still mean to rewrite.",
+      "steps": [
+        {
+          "title": "Finish the argument",
+          "body": "Put citations, data, and your own sentences in the file before you look at a percentage. A heading and a thesis line, with the body still to come, will only describe that thin text."
+        },
+        {
+          "title": "Open the source",
+          "body": "A flagged quote may be marked for its rhythm. Keep it when the citation is real, and do not smooth a real quote into a fake personal line just to change the number."
+        },
+        {
+          "title": "Replace a stock closer",
+          "body": "Swap a generic lesson for the specific result in your notes: a count, a date, a method, or the limit of what the data can support."
+        },
+        {
+          "title": "Write a one-line note",
+          "body": "Record what you changed and why. If the course asks how you used tools, that note answers the question better than a screenshot of a percentage."
+        },
+        {
+          "title": "Submit the checked file",
+          "body": "Use the file from the editor you just checked, and avoid a last-minute tweak in a second app after you are done. A tweak in another window is a different text."
+        }
+      ]
+    },
+    {
+      "id": "outside-the-estimate",
+      "title": "Outside the estimate",
+      "body": "Several things a teacher cares about never enter the estimate. The classifier sees words, not the world around the file.",
+      "items": [
+        {
+          "title": "Invented citations",
+          "body": "An author and a year can be fabricated and still read like ordinary academic prose. The check will not search a library catalog, so a fluent fake citation can pass unnoticed."
+        },
+        {
+          "title": "Made-up results",
+          "body": "Figures in a results paragraph can be invented. The check does not rerun the experiment or open the spreadsheet, so fluency is not a test of the data."
+        },
+        {
+          "title": "No clock",
+          "body": "The check does not know whether the draft took an hour or a minute. A fast human draft and a slow one are not separated by any clock the classifier can see."
+        },
+        {
+          "title": "Understanding",
+          "body": "A student can submit a paragraph they cannot explain. Nothing in the file records that gap, so the percentage will not show whether they can defend the line in person."
+        },
+        {
+          "title": "The syllabus",
+          "body": "Rules about tools live in the syllabus, not in the draft. The check cannot tell you whether the course permits the help a student used."
+        },
+        {
+          "title": "Margin notes",
+          "body": "Comments, tracked changes, and speaker notes may never become part of the text that is scored. Read those layers yourself if the argument is hiding in a comment."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits of the check",
+      "body": "A 2023 study of 14 detectors, including Turnitin and GPTZero, found every tool under 80 percent accuracy and only five above 70 percent. [Artificial intelligence content detection](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection) also notes that this kind of software is often unreliable.",
+      "items": [
+        {
+          "title": "Not plagiarism",
+          "body": "The check does not compare your draft with books, journals, or web pages. A low percentage says nothing about whether a sentence was copied from a source."
+        },
+        {
+          "title": "Academic integrity",
+          "body": "A percentage cannot open or close an academic integrity case. Course rules, earlier drafts, and the student's own account do that work."
+        },
+        {
+          "title": "False positive",
+          "body": "A false positive is human-written work marked as machine-written. The [GPTZero](https://en.wikipedia.org/wiki/GPTZero) entry records criticism of that error, because a wrong mark can harm a student in class."
+        },
+        {
+          "title": "After a paraphrase",
+          "body": "That 2023 study also found accuracy fell once texts were paraphrased. A smoother second draft can look safer than it is. Do not treat the new number as permission to submit unchanged."
+        },
+        {
+          "title": "English prose",
+          "body": "AI detection here is built for English prose. A draft in another language can return a percentage that does not carry the same meaning."
+        },
+        {
+          "title": "No rewrite",
+          "body": "This site will not rewrite a draft so it looks less machine-made. If a sentence should change, you write the new sentence. We do not offer a rewrite product."
+        },
+        {
+          "title": "Text, not pictures",
+          "body": "Slides, photos, and video are outside the check. A scanned PDF that is only an image has no sentences to extract, so the check cannot score it."
+        },
+        {
+          "title": "A tilt in the study",
+          "body": "The same study found those tools tended to label text human more often than machine. A generated paragraph can still score low because of that tilt."
+        }
+      ]
+    },
+    {
+      "id": "published-ceilings",
+      "title": "Published free ceilings",
+      "body": "AI detection pages from other companies publish a free ceiling, copied below from each page on the date shown. The table is a record of those pages, not a ranking.",
       "table": {
-        "caption": "What free tiers allow elsewhere, as read on each tool's own site",
+        "caption": "Free ceilings on other detectors' own pages",
         "columns": [
-          "Tool",
-          "Free use as stated on its site",
-          "Source, date read"
+          "Detector",
+          "Ceiling shown",
+          "Page"
         ],
         "rows": [
           {
             "cells": [
               "GPTZero",
-              "10,000 characters per paste on the first screen",
-              "gptzero.me, read 2026-12-09"
+              "10,000 characters on the paste box, as of 2026-12-09",
+              "Homepage"
             ],
             "status": "working",
-            "recordKey": "comp-gptzero-free",
+            "recordKey": "gptzero-paste-ceiling",
             "evidenceRefs": [
               "ev_067"
             ],
@@ -146,11 +250,11 @@
           {
             "cells": [
               "ZeroGPT",
-              "15,000 characters per check",
-              "zerogpt.com, read 2026-12-09"
+              "15,000 characters on the detect box, as of 2026-12-09",
+              "Homepage"
             ],
             "status": "working",
-            "recordKey": "comp-zerogpt-free",
+            "recordKey": "zerogpt-paste-ceiling",
             "evidenceRefs": [
               "ev_053"
             ],
@@ -159,140 +263,167 @@
           },
           {
             "cells": [
-              "Originality.ai",
-              "10K words one time, then credits or a subscription",
-              "originality.ai/pricing, read 2026-12-09"
-            ],
-            "status": "working",
-            "recordKey": "comp-originality-free",
-            "evidenceRefs": [
-              "ev_062"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://originality.ai/pricing"
-          },
-          {
-            "cells": [
               "Detect.ai",
-              "10,000 words to start, one time",
-              "detect.ai, read 2026-12-09"
+              "5,000 words a month, and 500 words per request, on the free plan, as of 2026-12-09",
+              "Pricing page"
             ],
             "status": "working",
-            "recordKey": "comp-detectai-free",
+            "recordKey": "detect-ai-free-ceiling",
             "evidenceRefs": [
               "ev_060"
             ],
             "observedAt": "2026-12-09",
-            "sourceUrl": "https://detect.ai/"
-          },
-          {
-            "cells": [
-              "AI Detection (this site)",
-              "No stated cap on checks, no account, text stays on your device",
-              "this page"
-            ],
-            "status": "working",
-            "recordKey": "site-free",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://site.example/"
+            "sourceUrl": "https://detect.ai/pricing"
           }
         ],
         "lastCheckedAt": "2026-12-09"
       }
     },
     {
-      "id": "limits",
-      "title": "Where AI detection gets it wrong",
-      "body": "Honest limits, stated before you rely on a result. Every detector makes mistakes, and the mistakes have a pattern.",
+      "id": "who-this-is-for",
+      "title": "Who it is for",
+      "body": "The person this check is for is a student finishing an English paper before a deadline. A teacher can use the same marks to start a conversation.",
       "items": [
         {
-          "title": "False positives are real",
-          "body": "A false positive means human-written text gets flagged as machine-made. Independent reporting has documented detectors flagging text people certainly wrote themselves, including parts of a published book [Wikipedia's overview of AI content detection](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection). Treat a flag as a question to investigate, never as proof."
+          "title": "A student before submission",
+          "body": "You have a finished English paper and a deadline. You want the lines that sound generated so you can fix them before the portal closes."
         },
         {
-          "title": "Writers of English as a second language are hit hardest",
-          "body": "Research summarized on the same page shows many AI detection models misflag work by people whose first language is not English, and by neurodivergent writers. If that describes you or your students, weight a high score with extra care."
+          "title": "A teacher before a conversation",
+          "body": "You want a short list of sentences to ask about in office hours. The talk with the student is the point. The percentage is only how you picked the list."
         },
         {
-          "title": "Teachers have been flagged by their own tools",
-          "body": "Writing on a forum for professors, one instructor described detectors giving 100% AI scores to their own clearly human-written work, and concluded the scores alone are not good enough to accuse a student [the r/Professors discussion](https://www.reddit.com/r/Professors/comments/18nbwlg/ai_detection_for_essays/)."
+          "title": "Your own mixed file",
+          "body": "You drafted one paragraph with a chatbot and want those sentences marked before the piece goes out under your name. The rest of the file can stay."
         },
         {
-          "title": "Use it for integrity, not for punishment",
-          "body": "The right way to use any AI checker in an academic integrity process is as one signal next to drafts, version history and a conversation with the writer. A percentage is not evidence of cheating, and no honest tool will tell you it is."
+          "title": "Not a campus contract",
+          "body": "AI detection on this site is a personal last look. It is not a seat license a department can buy, and this version does not sell institutional contracts."
+        },
+        {
+          "title": "Not a way to hide a draft",
+          "body": "If the goal is to slip a machine draft past other tools, this page is the wrong place. We do not describe how to do that, and we will not add it."
+        },
+        {
+          "title": "A page for the free search",
+          "body": "The [free AI detector](/free-ai-detector/) page is the same check for a reader who searched for a free tool. This page is the general entrance."
         }
       ],
       "image": {
-        "src": "/images/marked-draft.png",
-        "alt": "A marked-up draft being reviewed with a highlighter",
-        "credit": "kaboompics via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/"
+        "src": "/images/two-readers.png",
+        "alt": "Two people reading side by side",
+        "caption": "Two readers with a draft between them.",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/7845230/pexels-photo-7845230.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
       }
     },
     {
-      "id": "privacy",
-      "title": "Your text stays yours",
-      "body": "The check runs entirely in your browser, so your text never leaves your device: nothing you paste or upload is sent to a server, stored, or used to train anything. That is the practical difference between this site and a server-side detector — there is no database of your essays to leak or sell — and if a result looks wrong, [write to us through the contact form](/contact/) with what you put in and what you expected.",
-      "image": {
-        "src": "/images/laptop-evening.png",
-        "alt": "A laptop on a wooden desk in the evening",
-        "credit": "ready made via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/modern-freelance-workplace-with-laptop-on-wooden-table-3847603/"
-      }
-    },
-    {
-      "id": "who-it-is-for",
-      "title": "Who runs a check here",
-      "body": "One job, three kinds of visitor. All of them get the same free check with no account.",
+      "id": "questions-to-ask",
+      "title": "Questions to ask",
+      "body": "A teacher using AI detection can turn one marked line into a question the student can answer.",
       "items": [
         {
-          "title": "Students before submission",
-          "body": "Run your draft through before you hand it in, so nothing in it reads as machine-written by accident — including text an AI assistant polished without your noticing."
+          "title": "What is this sentence based on?",
+          "body": "Ask which page, dataset, or observation supports the flagged sentence. A student who can open that source has a discussion. A student who cannot has a revision."
         },
         {
-          "title": "Teachers and graders",
-          "body": "Check a suspicious submission and see which sentences flag, then open a conversation with the student about those passages rather than leading with a number."
+          "title": "Say it with the draft closed",
+          "body": "Ask the student to say the flagged sentence with the draft closed. Detail that survives is probably theirs. Detail that vanishes needs a rewrite of that line."
         },
         {
-          "title": "Editors and freelancers",
-          "body": "Confirm that commissioned copy is human-written before you pay for it, and keep drafts of anything you outsource."
+          "title": "Lay the account beside the flags",
+          "body": "Ask which sentences they wrote with a tool, then lay that account beside the flags. Agreement is a revision list. Disagreement is a reason to keep talking."
+        },
+        {
+          "title": "A paragraph in the room",
+          "body": "When the account and the flags disagree, assign a short paragraph in the room on the same prompt. Compare that sample with the flagged lines before you decide on a next step."
         }
       ]
     },
     {
-      "id": "start",
-      "title": "Run your first check",
-      "body": "The tool is on this page, above. Paste your text or drop in a file and see the breakdown in seconds."
+      "id": "privacy",
+      "title": "Privacy of a check",
+      "body": "AI Detection is an independent site run by its owner. It is not affiliated with GPTZero, ZeroGPT, Detect.ai, or Turnitin.",
+      "items": [
+        {
+          "title": "An unsaved visit",
+          "body": "If you never save the check, closing the tab drops the draft and the result. That visit is not kept for a later login."
+        },
+        {
+          "title": "Saving is a paid feature",
+          "body": "Saving a check is a paid feature, meant for a record you want to reopen. The free visit is not a library of past checks."
+        },
+        {
+          "title": "Not used for training",
+          "body": "This site does not train a classifier on visitor drafts. A saved check, if you make one, is kept as your record only."
+        },
+        {
+          "title": "Cookies",
+          "body": "Sign-in and checkout set only the cookies those steps need. There are no advertising or tracking cookies. The [cookie note](/cookies/) is the list."
+        },
+        {
+          "title": "Write to us",
+          "body": "Use the [contact form](/contact/) for deletion or a result that looks wrong. Include the draft, the result you expected, and the account email if a check was saved."
+        },
+        {
+          "title": "Policies",
+          "body": "Acceptable use and the warranty limit are in the [terms](/terms/). Categories of data and how long each is kept are in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "Checkout",
+          "body": "Card numbers stay with the hosted checkout, not on this site. Any tax is stated there, not on this page."
+        }
+      ]
+    },
+    {
+      "id": "semester-record",
+      "title": "A record for the term",
+      "body": "Plans keep a record across the term. Prices and allowances are only on the [pricing](/pricing/) page.",
+      "items": [
+        {
+          "title": "Another device",
+          "body": "A saved check can be opened on another device, which matters when you draft on a laptop and review on a library computer."
+        },
+        {
+          "title": "A report for someone else",
+          "body": "A shareable report is how you send the marked sentences to a tutor. The result on this page is for you, during the visit."
+        },
+        {
+          "title": "Several files",
+          "body": "A plan can take several files in one sitting, which helps when a course has a paper plus an annotated bibliography."
+        }
+      ]
+    },
+    {
+      "id": "check-this-draft",
+      "title": "Check this draft",
+      "body": "The box is at the top of this page."
     }
   ],
   "faq": [
     {
-      "question": "Is my text uploaded anywhere?",
-      "answer": "No. The classifier loads into your browser and scores your text on your own device, so the words never leave it. Nothing is stored, logged or used for training. That is also why there is no account: with nothing to store, there is nothing to sign in for."
+      "question": "Does a paid plan change the percentage?",
+      "answer": "No. Paying does not swap in another classifier, and the percentage is the same kind of estimate either way. What a plan adds is listed on [pricing](/pricing/)."
     },
     {
-      "question": "Why is the check free with no character limit when competitors cap free use?",
-      "answer": "Tools like GPTZero and ZeroGPT run detection on their servers, so every free check costs them money and gets capped. This site's check runs on your device, so it costs nothing per use. The paid plans sell history, reports and batch uploads, not extra characters."
+      "question": "Will you email me the result?",
+      "answer": "No. The result stays on the page for the visit. We do not ask for an email address in order to show the percentage or the marks."
     },
     {
-      "question": "Can an AI detection score prove a student cheated?",
-      "answer": "No, and any tool that claims certainty is overstating what detection can do. Scores measure writing-style patterns, and false positives are documented. Use a score to start a conversation and compare it against drafts and version history, never as sole evidence in an academic integrity case."
+      "question": "Can I check only my section of a group paper?",
+      "answer": "Yes. Put only your section in the check if you want a reading of your part. A combined file produces a reading of the combined file."
     },
     {
-      "question": "What file types can I check?",
-      "answer": "You can paste text directly, or upload a PDF, DOCX or TXT file. The page extracts the words from the file in your browser and runs the same analysis as on pasted text."
+      "question": "Is there a separate app to install?",
+      "answer": "No. There is nothing to install, and there is no store listing. Bookmark this page if you want the check the next time a draft is due."
     },
     {
-      "question": "How accurate is the detector?",
-      "answer": "Honest answer: no AI checker is reliable enough to act on alone, and published reports document false positives, especially for writers whose first language is not English. This tool gives you the sentence-level detail so you can see what triggered a flag and judge it in context."
+      "question": "Where do I take a charge I do not recognize?",
+      "answer": "A charge you do not recognize, a cancellation, or a refund is handled from the [refunds](/refund/) page. Include the date and the amount so the payment record can be matched."
     },
     {
-      "question": "Does it work in every browser?",
-      "answer": "The classifier needs a recent desktop browser, such as a current version of Chrome, Edge or Firefox. On older browsers or small phones the page may ask you to try again on a desktop, because the on-device model needs that much memory."
-    },
-    {
-      "question": "I got a high score on text I know is human-written. What now?",
-      "answer": "Check the flagged sentences for formulaic patterns, then try a second opinion: run the same passage through another detector and compare. If the result looks plainly wrong, tell us through the contact form what you pasted and what you expected, so we can look at it."
+      "question": "Can I cite the percentage in a paper?",
+      "answer": "You can mention that you ran a check, in your own words. Do not present the percentage as a published measurement or as a source a reader can retrieve from a journal."
     }
   ],
   "schema": {
@@ -300,78 +431,87 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
         "name": "AI Detection",
-        "applicationCategory": "UtilityApplication",
-        "operatingSystem": "Web browser",
-        "description": "Free AI detector that runs in the visitor's browser: paste text or upload a PDF, DOCX or TXT file and get an overall AI percentage plus sentence-level flags. No sign-up and nothing uploaded.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
         "url": "https://site.example/",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
+        "isAccessibleForFree": true,
+        "browserRequirements": "Recent desktop browser such as Chrome or Edge",
+        "description": "Free check of a pasted draft or a PDF, DOCX, or TXT: one percentage and each flagged sentence, with no sign-up.",
+        "featureList": [
+          "One overall percentage",
+          "Flagged sentences",
+          "PDF, DOCX, and TXT",
+          "No sign-up"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Detection",
+          "url": "https://site.example/"
         }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is my text uploaded anywhere?",
+            "name": "Does a paid plan change the percentage?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The classifier loads into your browser and scores your text on your own device, so the words never leave it. Nothing is stored, logged or used for training."
+              "text": "No. Paying does not swap in another classifier, and the percentage is the same kind of estimate either way. What a plan adds is listed on the pricing page."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is the check free with no character limit when competitors cap free use?",
+            "name": "Will you email me the result?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Server-based detectors pay per check and cap free use. This site's check runs on your device, so it costs nothing per use. Paid plans sell history, reports and batch uploads."
+              "text": "No. The result stays on the page for the visit. We do not ask for an email address in order to show the percentage or the marks."
             }
           },
           {
             "@type": "Question",
-            "name": "Can an AI detection score prove a student cheated?",
+            "name": "Can I check only my section of a group paper?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Scores measure writing-style patterns and false positives are documented. Use a score to start a conversation and compare it against drafts and version history, never as sole evidence."
+              "text": "Yes. Put only your section in the check if you want a reading of your part. A combined file produces a reading of the combined file."
             }
           },
           {
             "@type": "Question",
-            "name": "What file types can I check?",
+            "name": "Is there a separate app to install?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can paste text directly, or upload a PDF, DOCX or TXT file. The file is read in your browser and analyzed the same way as pasted text."
+              "text": "No. There is nothing to install, and there is no store listing. Bookmark this page if you want the check the next time a draft is due."
             }
           },
           {
             "@type": "Question",
-            "name": "How accurate is the detector?",
+            "name": "Where do I take a charge I do not recognize?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No AI checker is reliable enough to act on alone; false positives are documented, especially for writers whose first language is not English. The tool shows sentence-level detail so you can judge each flag in context."
+              "text": "A charge you do not recognize, a cancellation, or a refund is handled from the refunds page. Include the date and the amount so the payment record can be matched."
             }
           },
           {
             "@type": "Question",
-            "name": "Does it work in every browser?",
+            "name": "Can I cite the percentage in a paper?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The classifier needs a recent desktop browser such as a current version of Chrome, Edge or Firefox, because the on-device model needs that much memory."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "I got a high score on text I know is human-written. What now?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Review the flagged sentences for formulaic patterns, run the passage through another detector for a second opinion, and if the result looks plainly wrong, report it through the contact form with your input and the result you expected."
+              "text": "You can mention that you ran a check, in your own words. Do not present the percentage as a published measurement or as a source a reader can retrieve from a journal."
             }
           }
         ]
       }
     ]
+  },
+  "hero": {
+    "src": "/images/marked-draft.png",
+    "alt": "A hand marking lines on a printed draft with a highlighter",
+    "caption": "Mark the lines you may want to rewrite.",
+    "credit": "kaboompics via Pexels",
+    "sourceUrl": "https://images.pexels.com/photos/6958526/pexels-photo-6958526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
   }
 }

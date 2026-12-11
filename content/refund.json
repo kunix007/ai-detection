@@ -1,67 +1,126 @@
 {
-  "title": "Refund & Cancellation Policy — AI Detection",
-  "description": "How to cancel a paid plan on AI Detection and when a refund applies. Cancel any time; requests go through the contact form.",
-  "h1": "Refund and cancellation policy",
-  "heroText": "Paid plans on AI Detection can be cancelled at any time, and you keep access to the end of the period you paid for. If something went wrong with a charge or a plan did not work for you, write to us through the form on the contact page and we will review a refund.",
+  "title": "AI Detection refunds: cancel and billing errors",
+  "description": "Cancel Plus or Pro on AI Detection whenever you want. The paid period stays open. Wrong charges go through the contact form.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Cancel Plus or Pro whenever you want. The next charge stops, and the period you already paid for stays open. What each plan costs is on [AI Detection pricing](/pricing/).",
   "ctas": [
     {
-      "label": "See plans and prices",
-      "href": "/pricing/",
+      "label": "Write about a charge",
+      "href": "/contact/",
       "primary": true
     },
     {
-      "label": "Request a refund",
-      "href": "/contact/",
+      "label": "See plan prices",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "You can cancel a subscription whenever you like. Cancellation stops the next charge; your plan stays active until the end of the period you already paid for, and no credits or scans are owed after that date.",
-      "items": [
-        {
-          "title": "Pro plan",
-          "body": "$9.99 a month or $99 a year. Cancelling keeps Pro working to the end of the paid month or year."
-        },
-        {
-          "title": "Teacher plan",
-          "body": "$19.99 a month or $199 a year. Cancelling keeps Teacher working to the end of the paid month or year."
-        },
-        {
-          "title": "First-month offer",
-          "body": "New customers can start Pro for $1 for the first month, then $9.99/month, one offer per customer. Cancelling during that first month ends the plan when it does."
-        }
-      ]
-    },
-    {
-      "id": "when-refunds-apply",
-      "title": "When a refund applies",
-      "body": "We review refund requests through the contact form. The clearest cases are a charge made in error, a duplicate charge, or a plan that failed to do what this site says it does. Tell us what happened and include a few details so we can act on the request the same day.",
+      "id": "how-to-cancel",
+      "title": "How to cancel",
+      "body": "Send the cancellation through the [contact form](/contact/). Name the plan, whether it is monthly or yearly, and the date of the last charge.",
       "steps": [
         {
-          "title": "Write through the contact form",
-          "body": "Say which plan you bought, the date of the charge, and what went wrong. If a scan gave you a result that looks wrong for human-written text, include the probability score you saw and the model version shown with your result, plus the input you checked."
+          "title": "Make the request clear",
+          "body": "Use the word cancel and the plan name in the same message. A receipt request alone is not a cancellation."
         },
         {
-          "title": "We review and reply",
-          "body": "We check the details against our records and reply with the decision. Approved refunds go back through the payment provider you paid with."
+          "title": "Yearly plans",
+          "body": "A yearly Plus or Pro plan is paid for the whole year. Cancelling does not split that year into monthly refunds."
         },
         {
-          "title": "A second opinion on a result",
-          "body": "A refund request is not the only path: if a score surprised you and you mainly want a second opinion on it, you can simply ask, without asking for money back, and we will explain what the result measured."
+          "title": "Semester",
+          "body": "Semester is bought once and does not renew, so it has no cancellation step."
         }
       ]
     },
     {
-      "id": "what-refunds-do-not-cover",
-      "title": "What refunds do not cover",
-      "body": "A plan that worked as described is not refunded for a result you disagree with: AI Detection gives a probability score, not a verdict, and the site says plainly what the score can and cannot do. Where a refund is not the right answer, we would rather explain the tool than argue."
+      "id": "when-a-charge-is-refunded",
+      "title": "When a charge is refunded",
+      "body": "A refund covers a billing error or a paid plan that was not delivered. A disagreement with a result is not a refund.",
+      "items": [
+        {
+          "title": "Plan not delivered",
+          "body": "If saved checks, a batch of files, or history for the plan you bought were unavailable after the charge, that charge is refunded. Include the plan name and the charge date."
+        },
+        {
+          "title": "Charged twice",
+          "body": "Give both dates and the amounts you were shown. A duplicate charge is corrected. Do not include a card number."
+        },
+        {
+          "title": "Not a billing issue",
+          "body": "A second opinion means another check of the draft, not a reversed charge. For a model version question on a saved check, send the check date."
+        }
+      ]
+    },
+    {
+      "id": "outside-a-billing-fix",
+      "title": "Outside a billing fix",
+      "body": "This page cannot change a grade, a school record, or a payment you made to a different company. Those requests have no path on this site.",
+      "items": [
+        {
+          "title": "School decisions",
+          "body": "A billing review does not edit a grade, a conduct file, or a school's copy of a paper."
+        },
+        {
+          "title": "The agreement",
+          "body": "Purchase rules sit on the [terms page](/terms/). That page is the agreement you accept when you pay."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who reads a billing message?",
+      "answer": "AI Detection is an independent site run by its owner. That owner reads billing messages sent through the contact form. This site does not publish a phone number."
+    },
+    {
+      "question": "What if a local law requires a refund?",
+      "answer": "Use the contact form, name the place you live, and name the law that you believe applies. The review follows that law."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/#webpage",
+        "url": "https://site.example/refund/",
+        "name": "AI Detection refunds: cancel and billing errors",
+        "description": "Cancel Plus or Pro on AI Detection whenever you want. The paid period stays open. Wrong charges go through the contact form.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "AI Detection",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Detection",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who reads a billing message?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI Detection is an independent site run by its owner. That owner reads billing messages sent through the contact form. This site does not publish a phone number."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a local law requires a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form, name the place you live, and name the law that you believe applies. The review follows that law."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

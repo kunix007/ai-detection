@@ -1,63 +1,112 @@
 {
-  "title": "Cookie Policy — AI Detection",
-  "description": "How AI Detection uses cookies: scans run in your browser, and only a few preference cookies are stored. Control or clear them any time.",
-  "h1": "Cookie policy",
-  "heroText": "This page explains what AI Detection stores on your device and why. The short version: scans run in your browser, so the text you check and its results never reach a server, and the only things stored are a few browser preferences you can clear at any time.",
+  "title": "AI Detection cookies: sign-in and checkout",
+  "description": "AI Detection sets cookies only for sign-in and Stripe checkout. A browser draft check does not store your text in a cookie.",
+  "h1": "Cookies this site sets",
+  "heroText": "A check on the [free AI detector](/free-ai-detector/) keeps the probability score and the sentence-level flags on your device. Those results are not written into a cookie. How the text itself is handled is on the [privacy page](/privacy/).",
   "ctas": [
     {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
+      "label": "Check a draft",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Ask us about cookies",
+      "label": "Ask a privacy question",
       "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "no-scan-storage",
-      "title": "Your scans stay local",
-      "body": "AI Detection does the analysis in your browser, on your device. Nothing you paste or upload is sent to a server, so there is no scan history on our side to manage or delete.",
+      "id": "necessary-cookies",
+      "title": "Necessary cookies",
+      "body": "Sign-in and checkout are the only jobs that need a cookie from this site. A cookie set by your browser or by an extension is not part of this list.",
       "items": [
         {
-          "title": "Text and results",
-          "body": "The text you check, the overall score, and the sentence-level highlights never leave your device. If you close the tab, they are gone."
+          "title": "Signed-in session",
+          "body": "If you sign in, a cookie keeps that sign-in on this browser so a later visit can open your account."
         },
         {
-          "title": "No account, no tracking of use",
-          "body": "You can run a scan with no sign up, so there is no profile of what you scanned tied to you."
+          "title": "Stripe checkout",
+          "body": "Checkout is handled by Stripe. This site does not put your card number in a cookie. Stripe may keep what it needs on its own payment page."
+        },
+        {
+          "title": "No advertising cookie",
+          "body": "This site does not sell advertising, so it does not set an advertising cookie or pass a draft to an ad network."
         }
       ]
     },
     {
-      "id": "what-we-do-store",
-      "title": "What is stored on your device",
-      "body": "A small number of browser entries keep the site working the way you left it. They contain no personal details beyond what you can see in them.",
-      "items": [
-        {
-          "title": "Preference entries",
-          "body": "Entries that remember simple choices, such as whether you have already read a notice. These last until you clear them."
-        },
-        {
-          "title": "Session entries",
-          "body": "Entries that exist only while your browser session is open, then expire on their own."
-        },
-        {
-          "title": "No advertising cookies",
-          "body": "This site runs no third-party advertising or cross-site tracking scripts, so no advertising cookie is set here."
-        }
-      ]
+      "id": "saved-checks",
+      "title": "Saved checks",
+      "body": "Saved checks on a paid plan are account data, not a cookie. Day counts for that history are on [AI Detection pricing](/pricing/)."
     },
     {
-      "id": "control",
-      "title": "Controlling cookies",
-      "body": "Every major browser lets you see and delete stored site data, or block it in its settings. Blocking site data may reset your preferences, but every scan still works the same way. To ask a question about what is stored, write to us through the form on the contact page."
+      "id": "browser-controls",
+      "title": "Browser controls",
+      "body": "Delete or block cookies in your browser settings. This site has no separate cookie settings page.",
+      "items": [
+        {
+          "title": "Checkout visits",
+          "body": "Blocking the checkout cookie can stop a payment from finishing. Allow it on the visit where you pay if the payment page will not load."
+        },
+        {
+          "title": "Ask about a cookie",
+          "body": "Use the [contact form](/contact/) and name your browser, the page you were on, and what you expected to happen. Leave the draft out of that message."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does blocking cookies stop a free check?",
+      "answer": "No. The free draft check does not require sign-in, and it still runs on your device if cookies are blocked."
+    },
+    {
+      "question": "Is this site operated by Stripe?",
+      "answer": "No. AI Detection is an independent site run by its owner. Stripe takes the card payment and does not operate this site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/cookies/#webpage",
+        "url": "https://site.example/cookies/",
+        "name": "AI Detection cookies: sign-in and checkout",
+        "description": "AI Detection sets cookies only for sign-in and Stripe checkout. A browser draft check does not store your text in a cookie.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "AI Detection",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Detection",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does blocking cookies stop a free check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free draft check does not require sign-in, and it still runs on your device if cookies are blocked."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this site operated by Stripe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. AI Detection is an independent site run by its owner. Stripe takes the card payment and does not operate this site."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

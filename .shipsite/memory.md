@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-- 2026-12-11 · 首页分数写在右侧 68px 页边，运行前页边空白、不出现任何分数或色条；主按钮占满纸宽，是纸上唯一的实心色块。 — why: 逐句页边分数是相对 GPTZero、Grammarly、ZeroGPT 仪表盘的唯一结构优势；上一轮渲染已按此画出，工程师不要改回大号判决或小按钮。 (from run_03bcf246-8ca-design)
+- 2026-12-11 · 首页分数写在右侧 68px 页边，运行前页边空白、不出现任何分数或色条；主按钮占满纸宽，是纸上唯一的实心色块。 — why: 逐句页边分数是相对 GPTZero、Grammarly、ZeroGPT 仪表盘的唯一结构优势；上一轮渲染已按此画出，工程师不要改回大号判决或小按钮。 [seen 2×] (from run_67d8fb1f-c61-design)
 - 2026-12-09 · 首页那张工具纸（.sheet）的运行前状态只有：一行衬线小字、Text to check 文本域与提示、控制行（阈值 + Use sample text + Clear）、以及独占一行占满纸内宽（约 571px）的 48px 玫瑰红主按钮；任何示例分数、占位条、假结果都不许在运行前出现。 — why: 首屏从未被浏览器渲染过，设计师只能按测量定死几何；把主按钮做成整宽提交条既满足"同组按钮同尺寸/不占满一列"的重复原则，也让"纸上唯一的实心色块"这一签名立住。谁要改回 200px 右对齐的小按钮，先量一遍 571px 控制行里它是否孤零零悬在第二行。 (from run_43920070-4cc-design)
 - 2026-12-09 · The site's design is "页边批注 / margin audit": a deep pine field (#0B2B26) with one warm-white sheet (#F8F7F1) as the tool, results typeset as the visitor's own sentences with their scores in a 68px right-hand margin (rose  — why: The only structural advantage over GPTZero/ZeroGPT is the per-sentence score, so the page's composition is that score column; a dashboard or a "98% AI" verdict page was rejected because it either matches the competitors or contradicts the copy that a score is  (from run_43920070-4cc-design)
 

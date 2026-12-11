@@ -1,16 +1,16 @@
 {
-  "title": "Free AI Detector — No Sign-Up, No Character Limit | AI Detection",
-  "description": "Use the free AI detector without creating an account. Paste text or upload a PDF, DOCX or TXT and get an overall score plus every flagged sentence, in your browser.",
-  "h1": "Free AI detector: check text without signing up",
-  "heroText": "Paste any text or upload a PDF, DOCX or TXT and check it with the free AI detector on this page. There is no sign up step and no character limit: the overall score and every flagged sentence appear right here, and your text never leaves your browser. Try a paragraph from a report, an essay draft or an email you are not sure about.",
+  "title": "AI Detection: free AI detector, no sign-up",
+  "description": "A free AI detector that scores a pasted draft or a document upload in your browser. One AI percentage, each flagged sentence, no sign-up and nothing uploaded.",
+  "h1": "Free AI detector for a draft",
+  "heroText": "Paste a student draft, or open a PDF, Word or text file, and this free AI detector scores it on your device. You get one overall AI percentage and every sentence it flags, with no sign-up and nothing uploaded. Keeping a result is a separate choice on [AI Detection pricing](/pricing/).",
   "ctas": [
     {
-      "label": "Check my text",
+      "label": "Check this draft",
       "href": "/free-ai-detector/",
       "primary": true
     },
     {
-      "label": "See the paid plans",
+      "label": "See saved-check plans",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,245 +18,197 @@
   "sections": [
     {
       "id": "what-free-means",
-      "title": "What free covers here",
-      "body": "Free here is the whole tool, not a trial: nothing is held back behind an account. You decide what to check and how much of it.",
+      "title": "What free covers",
+      "body": "The free check is the same score a paid plan uses. What changes with a plan is whether the result is saved, not whether the percentage appears.",
       "items": [
         {
-          "title": "Paste or upload",
-          "body": "Check pasted text of any length, or use document upload for a PDF, DOCX or TXT file. The text is extracted in your browser and scored on the spot."
+          "title": "One percentage",
+          "body": "The page shows a single AI percentage for the whole draft, not a separate grade for each paragraph."
         },
         {
-          "title": "One score, sentence by sentence",
-          "body": "You get a single overall AI percentage plus each sentence flagged, so a mixed draft shows which parts read as machine-written and which read as human-written."
+          "title": "Each flagged sentence",
+          "body": "Every sentence the classifier marks is listed under the percentage, so you can read the line that drove the score."
         },
         {
-          "title": "No account",
-          "body": "No sign up, no email address, no profile. The result is on your screen the moment the check finishes, and it is gone when you leave the page."
-        },
-        {
-          "title": "When free is enough",
-          "body": "Most one-off checks never need a paid plan — the free AI detector is the product, not a demo. Paid plans add saved scan history and batch uploads for people who check many documents a week."
+          "title": "No account for a one-off",
+          "body": "A single check does not ask you to sign in. Sign-in exists only when you want the result kept."
         }
       ]
     },
     {
       "id": "how-it-runs-locally",
-      "title": "How it runs in your browser",
-      "body": "The classifier is small enough to run on your device. Your text is never uploaded to a server for scoring.",
+      "title": "How the check runs",
+      "body": "The classifier runs in your browser on the text you pasted or on text taken from a file you opened. The draft never leaves the device for the free check.",
       "steps": [
         {
-          "title": "Your text stays with you",
-          "body": "Text you paste and text extracted from a file are scored by an on-device classifier in your browser. Nothing is sent to a server, so there is nothing to leak or store."
+          "title": "Paste or open a file",
+          "body": "Put the draft in the box, or open a PDF, DOCX or TXT. A document upload is read on the device; the file is not sent to a server."
         },
         {
-          "title": "Recent browser, nothing to install",
-          "body": "You need a current version of Chrome, Edge, Firefox or Safari. Nothing is installed, and the first check warms the checker up; after that each scan is ready on your machine."
+          "title": "Score on the device",
+          "body": "An on-device classifier returns one AI percentage for the draft and marks the sentences that raised it."
         },
         {
-          "title": "What this means in practice",
-          "body": "You can check confidential drafts — a contract, a student's essay, a source you promised not to share — because the text stays on your machine. The details are in the [privacy policy](/privacy/)."
+          "title": "Read the flagged lines",
+          "body": "The result lists each flagged sentence beside the percentage, so the number has a line you can point to."
         }
       ]
     },
     {
       "id": "free-caps-comparison",
-      "title": "How the free tier compares",
-      "body": "Other AI checkers put a cap or an account wall on their free scans. Here is what each tool offered when we read their sites in December 2026.",
-      "items": [
-        {
-          "title": "Why caps exist",
-          "body": "Server-run detectors pay for every scan, so their free tiers get capped or gated. A check that runs in your browser costs nothing per scan, so no cap is needed — and the checker on the [homepage](/) is the same tool, so an ai checker here has no meter to watch."
-        }
-      ],
+      "title": "How other checkers meter free use",
+      "body": "Other AI checkers publish a free allowance and then sell credits or a monthly word cap. This page's free check is not metered that way.",
       "table": {
-        "caption": "Free tier limits as published, December 2026",
+        "caption": "Published free allowances, as of 11 Dec 2026",
         "columns": [
-          "Detector",
-          "Free paste limit",
-          "Account needed",
-          "Where the scan runs"
+          "Checker",
+          "Published free allowance",
+          "Where it was read"
         ],
         "rows": [
           {
             "cells": [
+              "Originality.ai",
+              "No subscription. 10,000 words as 100 one-time credits, with 1 credit equal to 100 words.",
+              "[Originality.ai pricing](https://originality.ai/pricing), as of 11 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "originality-free",
+            "evidenceRefs": [
+              "ev_088"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://originality.ai/pricing"
+          },
+          {
+            "cells": [
+              "Detect.ai",
+              "Free plan at $0: 5,000 words a month and 500 words per request, with 7-day results history.",
+              "[Detect.ai pricing](https://detect.ai/pricing), as of 11 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "detect-free",
+            "evidenceRefs": [
+              "ev_090"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://detect.ai/pricing"
+          },
+          {
+            "cells": [
               "AI Detection",
-              "No character limit",
-              "No",
-              "In your browser"
+              "A check on this page needs no account and uploads nothing. Saved checks, batch size and history length are on [AI Detection pricing](/pricing/).",
+              "This site"
             ],
             "status": "working",
-            "recordKey": "aid-free-tier"
-          },
-          {
-            "cells": [
-              "GPTZero",
-              "10,000 characters per pasted scan",
-              "Free account to get started",
-              "On their servers"
-            ],
-            "status": "working",
-            "recordKey": "gptzero-free-tier",
-            "evidenceRefs": [
-              "ev_048"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://gptzero.me/"
-          },
-          {
-            "cells": [
-              "ZeroGPT",
-              "15,000 characters in the homepage paste box",
-              "Register and login offered on the site",
-              "On their servers"
-            ],
-            "status": "working",
-            "recordKey": "zerogpt-free-tier",
-            "evidenceRefs": [
-              "ev_053"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://zerogpt.com/"
-          },
-          {
-            "cells": [
-              "Grammarly",
-              "An AI detector inside Grammarly; its limits sit behind Grammarly's plans",
-              "Grammarly account",
-              "On their servers"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "grammarly-free-tier",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://grammarly.com/"
+            "recordKey": "ai-detection-free",
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://site.example/free-ai-detector/"
           }
         ],
-        "lastCheckedAt": "2026-12-09"
+        "lastCheckedAt": "2026-12-11"
       }
     },
     {
       "id": "limits",
-      "title": "What a score can and cannot tell you",
-      "body": "An AI percentage is a signal, not a verdict. Treat it as one input among several.",
+      "title": "What this page does not do",
+      "body": "A percentage is a style estimate, not a finding that a student used a model. Treat a high score as a reason to read the flagged sentences, not as proof.",
       "items": [
         {
-          "title": "False positives happen",
-          "body": "Human-written text can score high, especially short passages, formulaic writing or prose by non-native speakers. Never treat a single number as proof on its own."
+          "title": "No verdict on authorship",
+          "body": "The classifier cannot say who wrote a sentence. A human draft can score high, and an edited model draft can score low."
         },
         {
-          "title": "Mixed and edited text",
-          "body": "A draft written by a person and polished by an AI scores somewhere in between. The sentence-level flags show where the shift happens, which is more useful than the overall figure."
+          "title": "No plagiarism scan",
+          "body": "This page does not compare the draft with published sources. A low percentage says nothing about copying."
         },
         {
-          "title": "A second opinion, not a ruling",
-          "body": "Use the score as a second opinion alongside your own reading, version history or drafts. Scores cannot prove authorship, and no detector can; the [terms of service](/terms/) say the same."
-        },
-        {
-          "title": "Question a result",
-          "body": "If a score looks plainly wrong, tell us through the [contact form](/contact/) with the text you checked and the result you expected, and we will look."
+          "title": "Files stay on the device",
+          "body": "Opening a PDF, DOCX or TXT extracts the text locally. The free check does not store the file or the score."
         }
       ]
-    },
-    {
-      "id": "start",
-      "title": "Check your text now",
-      "body": "The checker sits at the top of this page — paste a paragraph or upload a file and the score appears in your browser."
     }
   ],
   "faq": [
     {
-      "question": "What about a scanned PDF?",
-      "answer": "A scan is an image, so there is no text layer to extract. Run text-based PDF, DOCX or TXT files through document upload, or copy the text out of the scan yourself and paste it into the box."
+      "question": "Is this AI checker free without an account?",
+      "answer": "Yes. Scoring a pasted draft or a file you open does not require an account, and the text is not uploaded. An account is only for keeping a result."
     },
     {
-      "question": "Do long documents take longer?",
-      "answer": "Yes, modestly. The work happens on your device, so a very long file takes as long as your hardware needs rather than sitting in a queue on someone else's server."
+      "question": "What file types can I open?",
+      "answer": "PDF, DOCX and TXT. The text is extracted on your device and then scored. Other formats are not read."
     },
     {
-      "question": "Is the result saved anywhere?",
-      "answer": "No. Scoring happens in your browser and nothing is stored, so there is no history to come back to. Paid plans keep a scan history on your account — the lengths are on the [pricing page](/pricing/)."
+      "question": "Does a high percentage mean the student used a model?",
+      "answer": "No. It means the draft's sentences resemble text the classifier was trained to mark. Read the flagged lines before you decide anything about the work."
     },
     {
-      "question": "Can students check their own drafts?",
-      "answer": "Yes, and it is a good habit before submitting: the sentence flags show which passages read as machine-written so you can rewrite them in your own voice. For academic integrity questions, your school's policy — not any detector score — is what counts."
-    },
-    {
-      "question": "Can I use it on a phone?",
-      "answer": "Yes. The check runs in your browser, so a current mobile browser handles pasted text fine. Large document uploads are more comfortable on a laptop."
+      "question": "Will a short paragraph get a useful score?",
+      "answer": "A very short passage gives the classifier little to judge, so the percentage is less informative. A full draft, with several sentences, is the check this page is built for."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "name": "Free AI detector",
+        "url": "https://site.example/free-ai-detector/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "AI Detection",
+          "url": "https://site.example/"
+        }
+      },
+      {
         "@type": "SoftwareApplication",
         "name": "AI Detection",
-        "applicationCategory": "WebApplication",
-        "operatingSystem": "Any",
-        "description": "Free AI detector that scores pasted text or uploaded PDF, DOCX and TXT files in your browser, with an overall percentage and sentence-level flags.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
-        "publisher": {
-          "@type": "Organization",
-          "name": "AI Detection"
-        }
+        "description": "Scores a pasted draft or a PDF, DOCX or TXT opened on the device, and shows one AI percentage plus each flagged sentence."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What about a scanned PDF?",
+            "name": "Is this AI checker free without an account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A scan is an image, so there is no text layer to extract. Run text-based PDF, DOCX or TXT files through document upload, or copy the text out of the scan yourself and paste it into the box."
+              "text": "Yes. Scoring a pasted draft or a file you open does not require an account, and the text is not uploaded. An account is only for keeping a result."
             }
           },
           {
             "@type": "Question",
-            "name": "Do long documents take longer?",
+            "name": "What file types can I open?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, modestly. The work happens on your device, so a very long file takes as long as your hardware needs rather than sitting in a queue on someone else's server."
+              "text": "PDF, DOCX and TXT. The text is extracted on your device and then scored. Other formats are not read."
             }
           },
           {
             "@type": "Question",
-            "name": "Is the result saved anywhere?",
+            "name": "Does a high percentage mean the student used a model?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Scoring happens in your browser and nothing is stored, so there is no history to come back to. Paid plans keep a scan history on your account."
+              "text": "No. It means the draft's sentences resemble text the classifier was trained to mark. Read the flagged lines before you decide anything about the work."
             }
           },
           {
             "@type": "Question",
-            "name": "Can students check their own drafts?",
+            "name": "Will a short paragraph get a useful score?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, and it is a good habit before submitting: the sentence flags show which passages read as machine-written so you can rewrite them in your own voice. For academic integrity questions, your school's policy is what counts."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use it on a phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The check runs in your browser, so a current mobile browser handles pasted text fine. Large document uploads are more comfortable on a laptop."
+              "text": "A very short passage gives the classifier little to judge, so the percentage is less informative. A full draft, with several sentences, is the check this page is built for."
             }
           }
         ]
       }
     ]
-  },
-  "hero": {
-    "src": "/images/marked-draft.png",
-    "alt": "A printed draft page marked with a highlighter",
-    "credit": "kaboompics via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/"
   }
 }

@@ -1,32 +1,20 @@
 {
-  "title": "AI Detector Pricing — Free Plan & Paid Plans | AI Detection",
-  "description": "See what the free plan gives and what Pro and Teacher add: monthly document limits, batch uploads and scan history, from $9.99 a month (or $1 for your first month).",
-  "h1": "AI detector pricing: the free plan, Pro and Teacher",
-  "heroText": "These plans are for people who check text often — teachers marking essays, editors screening submissions, writers checking their own drafts. They all run the same detector; what differs is volume, batch size and how long results are kept.",
+  "title": "AI Detection pricing: Plus, Pro and Semester",
+  "description": "AI Detection pricing for teachers who want saved checks. Plus is $9 a month, Pro is $19 a month, and Semester is $19 once. Cancel anytime.",
+  "h1": "AI Detection pricing",
+  "heroText": "Plans are for a teacher who checks drafts through a term and wants the results kept. The check on the [free AI detector](/free-ai-detector/) page stays available without a plan.",
   "ctas": [
     {
-      "label": "Use the free detector",
+      "label": "Start Plus",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
+    },
+    {
+      "label": "Check a draft free",
       "href": "/free-ai-detector/",
-      "primary": false
-    },
-    {
-      "label": "Coming soon",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Coming soon",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Coming soon",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Coming soon",
-      "href": "/pricing/",
       "primary": false
     }
   ],
@@ -34,218 +22,164 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "",
+      "body": "Pick the plan that matches how many drafts you keep. A yearly plan shows its monthly equivalent here; Semester is a one-term pass that does not renew.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Paste or upload in your browser with no account, no character limit and nothing stored. [Use the free detector](/free-ai-detector/)."
+          "body": "No account. The estimate and each flagged sentence stay on this visit only."
         },
         {
-          "title": "Pro — for regular checkers",
-          "body": "**$1 for your first month**, then $9.99/month. New customers only, one per customer. 200 documents a month, batch 1 file per upload, 90 days of scan history. Cancel anytime."
+          "title": "Plus",
+          "body": "For a teacher who wants last week's flagged sentences still there next week."
         },
         {
-          "title": "Pro yearly",
-          "body": "Everything in Pro, billed once a year: $8.25 a month, $99 billed yearly — save 17% against the monthly price."
+          "title": "Plus",
+          "body": "The same saved checks, batch size and history as monthly Plus, billed once a year."
         },
         {
-          "title": "Teacher — for a term of marking",
-          "body": "$19.99/month. 1,000 documents a month, batch 50 files per upload, 365 days of scan history. Built for whole class loads, not a week of them."
+          "title": "Pro",
+          "body": "For a department that keeps a year's worth of checks and larger batches."
         },
         {
-          "title": "Teacher yearly — best value per document",
-          "body": "$16.58 a month, billed $199 yearly — save 17%. Everything in Teacher, one payment for the school year."
+          "title": "Pro",
+          "body": "The same saved checks, batch size and history as monthly Pro, billed once a year."
+        },
+        {
+          "title": "Semester",
+          "body": "One term of Plus-level saving, paid once, for a course that ends."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One row per difference, so you can decide at a glance.",
+      "title": "What changes between plans",
+      "body": "The four differences are how many results are kept, how many files one batch holds, how long history lasts, and the price. A charge that looks wrong goes through the [contact form](/contact/), and the refund terms are on [Refunds and Cancellation](/refund/).",
       "table": {
-        "caption": "Free, Pro and Teacher side by side",
+        "caption": "Allowances by plan",
         "columns": [
           "Free",
+          "Plus",
           "Pro",
-          "Teacher"
+          "Semester"
         ],
         "rows": [
           {
             "cells": [
+              "Saved checks a month",
+              "None",
+              "60",
+              "300"
+            ],
+            "status": "working",
+            "recordKey": "saved-checks",
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Files per batch",
+              "One file you open",
+              "5",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "batch-size",
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "History",
+              "Not saved",
+              "120 days",
+              "365 days"
+            ],
+            "status": "working",
+            "recordKey": "history-days",
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
               "Price",
               "$0",
-              "$9.99/month or $99/year"
+              "$9 a month, or $90 a year",
+              "$19 a month, or $190 a year"
             ],
             "status": "working",
-            "recordKey": "plan-price-row"
-          },
-          {
-            "cells": [
-              "Documents per month",
-              "No set limit — the result is shown on screen",
-              "200"
-            ],
-            "status": "working",
-            "recordKey": "plan-docs-row"
-          },
-          {
-            "cells": [
-              "Max characters per scan",
-              "No character limit",
-              "50,000"
-            ],
-            "status": "working",
-            "recordKey": "plan-chars-row"
-          },
-          {
-            "cells": [
-              "Batch files per upload",
-              "1",
-              "1"
-            ],
-            "status": "working",
-            "recordKey": "plan-batch-row"
-          },
-          {
-            "cells": [
-              "Scan history",
-              "Not stored",
-              "90 days"
-            ],
-            "status": "working",
-            "recordKey": "plan-history-row"
-          },
-          {
-            "cells": [
-              "Account",
-              "None needed",
-              "Required"
-            ],
-            "status": "working",
-            "recordKey": "plan-account-row"
+            "recordKey": "billing",
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://site.example/pricing/"
           }
         ],
-        "lastCheckedAt": "2026-12-10"
+        "lastCheckedAt": "2026-12-11"
       }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Cancelling, refunds and the first-month price, in plain words."
-    },
-    {
-      "id": "trust",
-      "title": "Trust",
-      "body": "Checkout is handled by Stripe. Cancel anytime."
     }
   ],
   "faq": [
     {
-      "question": "How does the $1 first month work?",
-      "answer": "New Pro customers pay $1 for the first month instead of $9.99. The offer is one per customer; from month two the plan renews at $9.99 a month unless you cancel before then."
+      "question": "Can I cancel a monthly or yearly plan?",
+      "answer": "Yes. Cancel from your account and the plan stops at the end of the period you already paid. Saved checks from that period stay until the history length for your plan runs out."
     },
     {
-      "question": "Can I cancel?",
-      "answer": "Yes, anytime. Cancelling stops future charges and your plan stays active until the end of the period you have paid for. The full terms are on the [refund & cancellation policy](/refund/) page."
+      "question": "Does Semester renew?",
+      "answer": "No. Semester is a single payment of $19. It does not renew. When the term's saved checks are used up, you can buy it again or move to Plus or Pro."
     },
     {
-      "question": "Do I get a refund?",
-      "answer": "Cancellation takes effect at the end of the paid period, so most cancellations need no refund. Cases that do are handled under the refund and cancellation policy — read it before you subscribe."
+      "question": "What is the refund if a plan is wrong for me?",
+      "answer": "Refund terms are on [Refunds and Cancellation](/refund/). This page does not restate them. Write through the [contact form](/contact/) if a charge looks wrong and include the date and the plan name."
     },
     {
-      "question": "Does yearly billing differ from monthly besides price?",
-      "answer": "No. A yearly plan has the same entitlements as its monthly twin at a lower rate per month. Nothing extra is unlocked and nothing is removed based on the billing period you choose."
-    },
-    {
-      "question": "Anything unclear before you subscribe?",
-      "answer": "Write through the [contact form](/contact/) with the plan you are considering; questions are answered before payment, not after."
+      "question": "Do yearly plans change the monthly allowance?",
+      "answer": "No. Plus yearly keeps the Plus allowance, and Pro yearly keeps the Pro allowance. The difference is that the year is billed at once."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "AI Detection plans",
-        "brand": {
-          "@type": "Organization",
-          "name": "AI Detection"
-        },
-        "description": "AI detection plans: a free browser-based checker plus Pro and Teacher subscriptions.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9.99",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "9.99",
-              "priceCurrency": "USD",
-              "unitCode": "MON",
-              "billingDuration": 1,
-              "billingIncrement": 1
-            }
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "99.00",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Teacher",
-            "price": "19.99",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Teacher yearly",
-            "price": "199.00",
-            "priceCurrency": "USD"
-          }
-        ]
+        "@type": "WebPage",
+        "name": "AI Detection pricing",
+        "url": "https://site.example/pricing/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "AI Detection",
+          "url": "https://site.example/"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the $1 first month work?",
+            "name": "Can I cancel a monthly or yearly plan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "New Pro customers pay $1 for the first month instead of $9.99. The offer is one per customer; from month two the plan renews at $9.99 a month unless you cancel before then."
+              "text": "Yes. Cancel from your account and the plan stops at the end of the period you already paid. Saved checks from that period stay until the history length for your plan runs out."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I cancel?",
+            "name": "Does Semester renew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, anytime. Cancelling stops future charges and your plan stays active until the end of the period you have paid for."
+              "text": "No. Semester is a single payment of $19. It does not renew. When the term's saved checks are used up, you can buy it again or move to Plus or Pro."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I get a refund?",
+            "name": "What is the refund if a plan is wrong for me?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancellation takes effect at the end of the paid period, so most cancellations need no refund. Cases that do are handled under the refund and cancellation policy."
+              "text": "Refund terms are on the refunds page. This page does not restate them. Write through the contact form if a charge looks wrong and include the date and the plan name."
             }
           },
           {
             "@type": "Question",
-            "name": "Does yearly billing differ from monthly besides price?",
+            "name": "Do yearly plans change the monthly allowance?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A yearly plan has the same entitlements as its monthly twin at a lower rate per month."
+              "text": "No. Plus yearly keeps the Plus allowance, and Pro yearly keeps the Pro allowance. The difference is that the year is billed at once."
             }
           }
         ]

@@ -1,11 +1,11 @@
 {
   "name": "AI Detection",
   "short_name": "AI Detection",
-  "description": "Paste text and check it for AI writing in seconds. Free AI detector with an overall score and sentence highlights — no account, no character limit, nothing uploaded.",
+  "description": "Check text for AI-like sentences in your browser. No sign-up, no upload, and a score with sentence-level reasons.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#1e2a78",
-  "theme_color": "#1e2a78",
+  "background_color": "#16315c",
+  "theme_color": "#16315c",
   "icons": [
     {
       "src": "/favicon.svg",

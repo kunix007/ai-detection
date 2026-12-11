@@ -1,66 +1,68 @@
 {
-  "title": "Contact AI Detection — Report a Score or Ask Anything",
-  "description": "Write to the person who runs AI Detection: a score that looks wrong, a missing feature, a billing question or a deletion request. The form goes straight to the owner.",
+  "title": "AI Detection: contact",
+  "description": "Write to AI Detection about a score that looks wrong, a missing feature, a plan or a billing charge, or a privacy request. Use the form on this page.",
   "h1": "Contact AI Detection",
-  "heroText": "AI Detection is an independent site run by its owner. The form below goes to the person who builds and maintains the tool, and every message is read by them. Include enough detail to act on — the page tells you what each kind of message needs.",
+  "heroText": "Use the form on this page. A message about a score from the [free AI detector](/free-ai-detector/) should include the text you checked and the percentage you expected, so it can be looked at.",
   "ctas": [
     {
-      "label": "Back to the detector",
-      "href": "/free-ai-detector/",
-      "primary": false
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What you can write about",
-      "body": "A form on this page goes straight to the site's owner — no ticket system, no queue number.",
+      "title": "What to write about",
+      "body": "The form is read by the owner. These are the messages that can be acted on.",
       "items": [
         {
           "title": "A score that looks wrong",
-          "body": "Include the text you checked (or its format and length) and the result you expected, so the case can be re-run against the checker."
+          "body": "Include the draft text you checked and the percentage you expected, plus the sentences you think were flagged in error."
         },
         {
           "title": "A missing feature",
-          "body": "Name the format, language or workflow you need. Requests decide what gets built next."
+          "body": "Say what you tried to do and what the page did instead. A file type the page does not open is a feature request, not a bug."
         },
         {
-          "title": "Billing or a plan question",
-          "body": "Say which plan and, for a payment issue, the date and the amount, so the transaction can be found."
+          "title": "A plan or a charge",
+          "body": "Name the plan from [AI Detection pricing](/pricing/) and the date of the charge. Refund questions are answered on [Refunds and Cancellation](/refund/)."
         },
         {
           "title": "Privacy or deletion",
-          "body": "Ask what is held about you or that it be deleted. Checks run in your browser, so there is usually nothing stored to delete."
+          "body": "Say which saved result you want removed and the account email it sits under. A free check keeps nothing to delete. How checks are stored is on [Privacy](/privacy/)."
         }
       ]
     },
     {
-      "id": "what-we-cant-do",
-      "title": "What this site cannot help with",
-      "body": "Said once, so you know before you write.",
+      "id": "what-we-cannot-help",
+      "title": "What this page cannot help with",
+      "body": "Some requests have no answer this site can give.",
       "items": [
         {
-          "title": "Writing or rewriting documents",
-          "body": "This site checks text; it does not produce it."
+          "title": "A grade decision",
+          "body": "The score is an estimate. This site cannot say whether a student should pass, fail or be referred."
         },
         {
-          "title": "Overruling a school or a publisher",
-          "body": "A detector score is one signal. Academic integrity and publication decisions belong to the institution that makes them."
+          "title": "Another product's account",
+          "body": "A login, a credit balance or a charge on another detector is theirs to resolve."
         },
         {
-          "title": "Recovering past scans",
-          "body": "Results are shown on your screen and not stored, so one you closed is gone."
+          "title": "Legal advice",
+          "body": "Nothing sent through this form is legal advice about academic misconduct."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "ContactPage",
     "name": "Contact AI Detection",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Detection"
+    "url": "https://site.example/contact/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Detection",
+      "url": "https://site.example/"
     }
   }
 }

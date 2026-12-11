@@ -1,50 +1,80 @@
 {
-  "title": "Privacy Policy | AI Detection",
-  "description": "What AI Detection collects: scans run in your browser and are never uploaded; paid accounts hold only the basics the plan needs.",
-  "h1": "Privacy Policy",
-  "heroText": "This site is built so the private case never arises: the text you check is scored on your device and never reaches a server. What little else the site holds is described below.",
-  "ctas": [],
+  "title": "AI Detection: privacy",
+  "description": "How AI Detection handles a draft you check, a file you open, an account, and a message you send. The free check runs on your device.",
+  "h1": "Privacy",
+  "heroText": "A free check on the [free AI detector](/free-ai-detector/) runs on your device. The draft you paste and the file you open are not uploaded, and that check is not stored.",
+  "ctas": [
+    {
+      "label": "Ask about your data",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
-    {
-      "id": "scans",
-      "title": "What happens to the text you check",
-      "body": "Nothing is uploaded. Pasted text and text extracted from a file are scored by a classifier that runs in your browser, so the site never receives or stores a copy of what you checked.",
-      "items": [
-        {
-          "title": "No result history for free use",
-          "body": "A result exists only on your screen; when you leave the page it is gone, and there is nothing to request or delete."
-        }
-      ]
-    },
-    {
-      "id": "accounts-and-payments",
-      "title": "Paid accounts",
-      "body": "If you subscribe, the payment processor (Stripe) handles your payment details. The site holds only the basics your plan needs, such as an email address and the plan's status, to recognise your account and enforce its limits.",
-      "items": [
-        {
-          "title": "Scan history on paid plans",
-          "body": "Paid plans keep a scan history for the period the plan states, so you can review past results while subscribed."
-        }
-      ]
-    },
-    {
-      "id": "cookies-and-changes",
-      "title": "Cookies and changes to this policy",
-      "body": "Cookie use is described on the [cookie policy](/cookies/) page. If this policy changes, the change appears on this page; questions go through the [contact form](/contact/)."
-    },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, and how long it took) so the owner can see whether the check is working. The draft you pasted and the text extracted from a file are not in that summary, and they are not stored unless you save a result under an account."
+    },
+    {
+      "id": "what-stays-on-device",
+      "title": "What stays on your device",
+      "body": "The classifier scores text in the browser. For a check you do not save, the draft, the extracted file text and the percentage remain on that device.",
+      "items": [
+        {
+          "title": "Pasted text",
+          "body": "Text you paste is scored locally. It is not sent to a server unless you choose to save the result under an account."
+        },
+        {
+          "title": "Opened files",
+          "body": "A PDF, DOCX or TXT is read in the browser to extract text. The file itself is not uploaded for a free check."
+        }
+      ]
+    },
+    {
+      "id": "what-an-account-keeps",
+      "title": "What an account keeps",
+      "body": "Saving a result is optional and requires an account. What is kept, and for how long, follows the plan you bought.",
+      "items": [
+        {
+          "title": "Saved results",
+          "body": "A saved check stores the text you submitted and the percentage returned, so you can open it again during the history window."
+        },
+        {
+          "title": "How long",
+          "body": "History length is a plan fact, stated on [AI Detection pricing](/pricing/). This page does not restate the day counts."
+        },
+        {
+          "title": "Deletion",
+          "body": "Write through the [contact form](/contact/), name the saved result, and include the account email. A check you never saved has nothing held to delete."
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "title": "Messages you send",
+      "body": "The contact form is stored by this site's own backend for the owner to read and reply to. It is not sold and not used to train a model.",
+      "items": [
+        {
+          "title": "What a message contains",
+          "body": "Whatever you type, including a draft you paste in to explain a wrong score. Send only what the question needs."
+        },
+        {
+          "title": "Who reads it",
+          "body": "The owner of this independent site. No other person is on staff to read it."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Detection"
+    "name": "Privacy",
+    "url": "https://site.example/privacy/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "AI Detection",
+      "url": "https://site.example/"
     }
   }
 }

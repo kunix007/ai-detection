@@ -22,23 +22,6 @@ export const STATIC_DIR = join("public", "__shipsite", "static");
 export const STATIC_URL = "/__shipsite/static";
 export const MANIFEST_PATH = join("lib", "static-assets.json");
 
-/**
- * The measurement kit imports lib/shipsite-funnel.js, which the platform build
- * is supposed to write and which is absent from this tree (and not writable by
- * hand). Emit a no-op install so the homepage compiles. The free-first launch
- * has no paywall marks, so a no-op matches what the page can do.
- */
-async function emitFunnelModule() {
-  const target = join("lib", "shipsite-funnel.js");
-  const source = `// Emitted by scripts/emit-static-assets.mjs. The kit imports this module;
-// the platform build normally writes it and this tree does not have it.
-export function installShipsiteFunnel() {
-  return null;
-}
-`;
-  await writeFile(target, source);
-}
-
 /** Two FNV-1a passes over the UTF-16 code units; must equal staticAssetHash in lib/static-assets.ts. */
 export function shipsiteAssetHash(text) {
   let a = 0x811c9dc5;
@@ -154,7 +137,6 @@ export async function emitStaticAssets(root = ".") {
     await mkdir(join(root, "lib"), { recursive: true });
     await writeFile(join(root, MANIFEST_PATH), body);
   }
-  await emitFunnelModule();
   return manifest;
 }
 
