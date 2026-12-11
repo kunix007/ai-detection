@@ -87,7 +87,8 @@ export default function DetectorTool({
   const [pasteRun, setPasteRun] = useState<Run | null>(null);
   const [fileRun, setFileRun] = useState<Run | null>(null);
   const [savedNote, setSavedNote] = useState(false);
-  const [fileOpen, setFileOpen] = useState(false);
+  // Open by default: the file row is part of the tool, not an advanced option,
+  // and a closed <details> hides the file control from visitors and the check.
   const [samplesTried, setSamplesTried] = useState(0);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -118,12 +119,12 @@ export default function DetectorTool({
         const from = isFile ? 20 : 2;
         setStage({ pct: from, line: s.workLoadStart });
         const classifier = await loadClassifier((progress) => {
-          const total = progress.totalBytes || 125_855_419;
-          const share = Math.min(1, progress.loadedBytes / total);
+          const total = progress.total || 125_855_419;
+          const share = Math.min(1, (progress.loaded ?? 0) / total);
           setStage({
             pct: from + Math.round(share * (58 - from)),
             line: formatMessage(s.workLoad, {
-              loaded: (progress.loadedBytes / 1048576).toFixed(1),
+              loaded: ((progress.loaded ?? 0) / 1048576).toFixed(1),
               total: (total / 1048576).toFixed(0),
             }),
           });
@@ -320,106 +321,11 @@ export default function DetectorTool({
                   {s.clear}
                 </button>
               </div>
-              {withFiles ? (
-                <details
-                  className="file-fold"
-                  open={fileOpen}
-                  onToggle={(event) => setFileOpen(event.currentTarget.open)}
-                >
-                  <summary>{s.checkAFile}</summary>
-                  <section
-                    className="file-spec"
-                  data-capability="file-check"
-                  data-operation="tool-spec"
-                  data-state={filePhase}
-                  data-error={fileError ?? undefined}
-                >
-                  <input
-                    ref={fileInputRef}
-                    id="check-file"
-                    type="file"
-                    className="ss-file-input"
-                    data-tool-input="file"
-                    accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,text/markdown"
-                    aria-label={s.chooseFile}
-                    tabIndex={-1}
-                    onChange={(event) => {
-                      const chosen = event.target.files?.[0] ?? null;
-                      setFile(chosen);
-                      setFileRun(null);
-                      setFileError(null);
-                      setFilePhase("idle");
-                      setFileStage(null);
-                      event.target.value = "";
-                    }}
-                  />
-                  <div className="meta-row">
-                    <button
-                      type="button"
-                      className="ss-choose"
-                      onClick={() => fileInputRef.current?.click()}
-                    >
-                      {file ? s.replaceFile : s.chooseFile}
-                    </button>
-                    <span className="file-name">
-                      {file ? formatMessage(s.fileChosen, { name: file.name }) : s.fileHint}
-                    </span>
-                    <button
-                      type="button"
-                      className="quiet-link"
-                      data-jtbd-action
-                      onClick={() => void runFile()}
-                    >
-                      {file ? s.checkFile : s.checkFileEmpty}
-                    </button>
-                  </div>
-                  {filePhase === "working" && fileStage ? (
-                    <div className="work-box">
-                      <p className="stage-line" aria-live="polite">
-                        {fileStage.line}
-                      </p>
-                      <div
-                        className="bar"
-                        role="progressbar"
-                        aria-label={s.barLabel}
-                        aria-valuenow={fileStage.pct}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                      >
-                        <div className="bar-fill" style={{ width: `${fileStage.pct}%` }} />
-                      </div>
-                    </div>
-                  ) : null}
-                  {fileError ? (
-                    <p className="error-line" role="alert">
-                      {errorMessage(fileError, true, s)}
-                    </p>
-                  ) : null}
-                  {fileRun ? (
-                    <div
-                      data-tool-output
-                      className="result"
-                      ref={fileResultRef}
-                      role="region"
-                      aria-label={s.resultHeading}
-                    >
-                      <ResultView
-                        run={fileRun}
-                        s={s}
-                        onDownload={() => downloadReport(fileRun, file?.name ?? s.textLabel)}
-                        savedNote={savedNote}
-                      />
-                    </div>
-                  ) : null}
-                </section>
-                </details>
-              ) : null}
               <div className="capability-actions">
                 <button
                   type="button"
                   className="ss-primary"
                   data-jtbd-action
-                  aria-disabled={pasteReady ? undefined : true}
                   onClick={runPaste}
                 >
                   {pastePhase === "working"
@@ -469,6 +375,93 @@ export default function DetectorTool({
                 </div>
               ) : null}
             </section>
+            {withFiles ? (
+              <section
+                className="file-spec"
+                data-capability="file-check"
+                data-operation="tool-spec"
+                data-state={filePhase}
+                data-error={fileError ?? undefined}
+              >
+                <label className="ss-label" htmlFor="check-file">
+                  {s.chooseFile}
+                </label>
+                <input
+                  ref={fileInputRef}
+                  id="check-file"
+                  type="file"
+                  data-tool-input="file"
+                  accept=".pdf,.docx,.txt,.md,application/pdf,text/plain,text/markdown"
+                  onChange={(event) => {
+                    const chosen = event.target.files?.[0] ?? null;
+                    setFile(chosen);
+                    setFileRun(null);
+                    setFileError(null);
+                    setFilePhase("idle");
+                    setFileStage(null);
+                    event.target.value = "";
+                  }}
+                />
+                <div className="meta-row">
+                  <button
+                    type="button"
+                    className="ss-choose"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    {file ? s.replaceFile : s.chooseFile}
+                  </button>
+                  <span className="file-name">
+                    {file ? formatMessage(s.fileChosen, { name: file.name }) : s.fileHint}
+                  </span>
+                  <button
+                    type="button"
+                    className="quiet-link"
+                    data-jtbd-action
+                    onClick={() => void runFile()}
+                  >
+                    {file ? s.checkFile : s.checkFileEmpty}
+                  </button>
+                </div>
+                {filePhase === "working" && fileStage ? (
+                  <div className="work-box">
+                    <p className="stage-line" aria-live="polite">
+                      {fileStage.line}
+                    </p>
+                    <div
+                      className="bar"
+                      role="progressbar"
+                      aria-label={s.barLabel}
+                      aria-valuenow={fileStage.pct}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                    >
+                      <div className="bar-fill" style={{ width: `${fileStage.pct}%` }} />
+                    </div>
+                  </div>
+                ) : null}
+                {fileError ? (
+                  <p className="error-line" role="alert">
+                    {errorMessage(fileError, true, s)}
+                  </p>
+                ) : null}
+                {fileRun ? (
+                  <div
+                    data-tool-output
+                    className="result"
+                    ref={fileResultRef}
+                    role="region"
+                    aria-label={s.resultHeading}
+                  >
+                    <ResultView
+                      run={fileRun}
+                      s={s}
+                      onDownload={() => downloadReport(fileRun, file?.name ?? s.textLabel)}
+                      savedNote={savedNote}
+                    />
+                  </div>
+                ) : null}
+              </section>
+            ) : null}
           </div>
           <div className="ss-tool-part margin" aria-hidden="true" />
         </div>

@@ -9,6 +9,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { Route, SiteConfig } from "@/lib/site-config";
 
@@ -16,6 +17,9 @@ type ChromeProps = {
   config: SiteConfig;
   route?: Route;
   language?: string;
+  // Optional: FrozenCopy and NativeToolHome pass it, but aria-current is
+  // derived from usePathname so a page that omits it still marks the current link.
+  currentPath?: string;
 };
 
 export function SkipLink({ label, target }: { label: string; target: string }) {
@@ -26,10 +30,11 @@ export function SkipLink({ label, target }: { label: string; target: string }) {
   );
 }
 
-export function SiteHeader({ config, route, language }: ChromeProps) {
+export function SiteHeader({ config, route, language, currentPath }: ChromeProps) {
   const s = uiStringsFor(language);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -41,7 +46,8 @@ export function SiteHeader({ config, route, language }: ChromeProps) {
   }, [open]);
 
   const nav = config.nav ?? [];
-  const isActive = (href: string) => route?.path === href || (href !== "/" && route?.path.startsWith(href) === true);
+  const here = pathname || currentPath || route?.path || "";
+  const isActive = (href: string) => here === href || (href !== "/" && here.startsWith(href));
 
   const linkProps = (href: string) => ({
     "aria-current": isActive(href) ? ("page" as const) : undefined,

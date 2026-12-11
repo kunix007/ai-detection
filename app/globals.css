@@ -867,11 +867,11 @@ main {
 }
 
 .ss-file-input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  overflow: hidden;
+  display: block;
+  max-width: 100%;
+  margin: 4px 0 8px;
+  font: 15px var(--type-body);
+  color: var(--ink);
 }
 
 .file-spec {
