@@ -4,6 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { checkDraft, splitSentences, type DraftResult, type ProgressEvent } from "../../lib/detector";
 import { extractText } from "../../lib/extract-text";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { track } from "../../lib/shipsite-events";
+import { siteConfig } from "../../lib/site-config";
+import { OfferCard, PaywallMoments, WaitCompare, type PaywallOffer } from "../Paywall";
 
 const SAMPLE =
   "The committee reviewed the draft on Tuesday and asked for a clearer methods section. Students should revise the paragraph that claims the model is always right. A detector can mark fluent non-native English as machine-like, so a mark is a cue to reread, not a finding.";
@@ -38,6 +41,15 @@ export function DraftSheet({
   const runAfterFileRef = useRef(false);
   const ready = text.trim().length > 0;
   const working = busy || reading;
+  // The entry offer of the pricing contract; while the site launches free (no checkout) the cards render nothing.
+  const salesOpen = siteConfig.publicSalesAllowed === true;
+  const offer: PaywallOffer = {
+    id: "plus-monthly",
+    tierId: "plus",
+    button: t.offerButton,
+    terms: null,
+    href: salesOpen ? "/api/pay/checkout?plan=plus" : "",
+  };
 
   const downloadUrl = useMemo(() => {
     if (!result) return "";
@@ -78,9 +90,13 @@ export function DraftSheet({
     setOpenIndex(null);
     setProgress(0.05);
     setStage(t.stageSplit);
+    track("tool_start", { tool: toolId, from: fileName ? "file" : "paste" });
     try {
       const next = await checkDraft(trimmed, threshold, onProgress, controller.signal);
-      if (!controller.signal.aborted) setResult(next);
+      if (!controller.signal.aborted) {
+        setResult(next);
+        track("result", { tool: toolId, overall: next.overall, sentences: next.sentences.length });
+      }
     } catch (caught) {
       if (!controller.signal.aborted) {
         setError(caught instanceof Error && caught.message === "extract" ? t.extractError : t.modelError);
@@ -266,6 +282,16 @@ export function DraftSheet({
           <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)} aria-label={t.progressLabel}>
             <span style={{ width: `${Math.round(progress * 100)}%` }} />
           </div>
+          <WaitCompare
+            offer={offer}
+            title={t.waitTitle}
+            freeSeconds={null}
+            paidSeconds={null}
+            freeLabel={t.waitFreeLabel}
+            paidLabel={t.waitPaidLabel}
+            lang="en"
+            dismissLabel={t.waitDismiss}
+          />
         </div>
       ) : null}
       {error ? (
@@ -307,6 +333,13 @@ export function DraftSheet({
               {t.downloadMarks}
             </a>
           ) : null}
+          <OfferCard
+            moment="result"
+            offer={offer}
+            title={t.offerTitle}
+            bullets={[`${t.offerBullet1} ${t.offerBullet2}`, t.offerBullet3, t.offerFreeLimits]}
+            workaround={t.offerRefundLine}
+          />
         </div>
       ) : null}
     </>
@@ -321,7 +354,8 @@ export function DraftSheet({
       data-instrument="draft-sheet"
       data-state={state}
     >
-      {mode === "both" ? (
+      <PaywallMoments>
+        {mode === "both" ? (
         <div
           className="sheet-files"
           data-tool="file-check"
@@ -334,6 +368,7 @@ export function DraftSheet({
       ) : (
         body
       )}
+      </PaywallMoments>
     </div>
   );
 }
