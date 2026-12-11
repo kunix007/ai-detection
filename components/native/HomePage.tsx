@@ -7,6 +7,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import DetectorTool from "@/components/native/DetectorTool";
+import AccuracySections from "@/components/native/AccuracySections";
+import ToolPressBeacon from "@/components/native/ToolPressBeacon";
 import { FaqBlock, SectionBlock, InlineText, type ImageRef, type PageSection } from "@/components/native/blocks";
 import { DEFAULT_PRESET_TEXT } from "@/lib/sample-texts";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -45,9 +47,11 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
             </p>
           </div>
           <div className="ss-hero-tool">
+            <ToolPressBeacon />
             <DetectorTool s={s} withFiles presetText={DEFAULT_PRESET_TEXT} />
           </div>
         </section>
+        <AccuracySections />
         {c.sections.map((section, index) => (
           <SectionBlock
             key={section.id}

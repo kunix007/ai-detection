@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SiteEvents } from "@/components/SiteEvents";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { Route, SiteConfig } from "@/lib/site-config";
 
@@ -56,6 +57,7 @@ export function SiteHeader({ config, route, language, currentPath }: ChromeProps
 
   return (
     <header className="ss-header ss-lines" ref={headerRef}>
+      <SiteEvents />
       <SkipLink label={s.skipToContent} target="#main" />
       <div className="ss-header-row">
         <Link className="ss-brand" href="/" aria-label={s.brandName}>
@@ -103,6 +105,7 @@ export function SiteFooter({ config, language }: ChromeProps) {
 
   return (
     <footer className="ss-footer ss-lines">
+      <SiteEvents />
       <div className="ss-footer-grid">
         <div>
           <div className="ss-footer-brand">
