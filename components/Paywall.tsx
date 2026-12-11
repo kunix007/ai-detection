@@ -26,7 +26,8 @@
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
 // pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
-// gives them). The button links /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
+// gives them). The button links /api/pay/checkout only, rel="nofollow" (a crawler that follows it opens a real
+// checkout). There is no slot for counts, reviews or deadlines.
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
@@ -34,8 +35,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode, RefObject } from "react";
-import { recordEvent } from "@/lib/events";
+import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -200,19 +200,10 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function reportCheckout(offer: PaywallOffer): void {
-  recordEvent("checkout", { plan: offer.tierId, offer: offer.id });
-}
-
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   return (
     <>
-      <a
-        href={offer.href}
-        {...ctaMarks(moment, offer, marks)}
-        style={look.button}
-        onClick={() => reportCheckout(offer)}
-      >{offer.button}</a>
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -301,7 +292,7 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
     );

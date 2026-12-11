@@ -1,6 +1,6 @@
 // The site's own visual recipe, written by the design stage and owned by the
-// site's engineer from then on. PageRenderer links it in every page's <head>;
-// the platform ships no stylesheet of its own, so the site's look is this
-// recipe and the styles its engineer writes. Rules that fetch, execute or
-// cover the page are not allowed in it.
-export const recipeStyles: string = ":root{--background:#14342C;--surface:#14342C;--text:#F4F1E6;--ink:#1C1915;--muted:#C9D4CC;--accent:#C6F24E;--accent-ink:#F4F1E6;--secondary:#E7F7A8;--heading-font:'Source Serif 4',Georgia,serif;--font:'Atkinson Hyperlegible',Georgia,sans-serif;}html,body{background:var(--background);color:var(--text);font-family:var(--font);font-size:18px;line-height:1.6;}h1,h2,h3{font-family:var(--heading-font);font-weight:600;text-wrap:balance;}p,li{text-wrap:pretty;}header.site-header{background:#F4F1E6 !important;color:#1C1915 !important;}header.site-header a,header.site-header span,header.site-header summary{color:#1C1915 !important;}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;}}";
+// site's engineer from then on. PageRenderer links it in every page's <head>.
+// The page's geometry is the platform's layout kit (app/frame.css); the site's
+// look is this recipe and the styles its engineer writes. Rules that fetch,
+// execute or cover the page are not allowed in it.
+export const recipeStyles: string = ":root{--background:#1E2A78;--surface:#F7F4EC;--text:#1A1814;--accent:#1E2A78;--secondary:#F2E38B;--on-accent:#F7F4EC;--line:#1A1814;--radius:8px;}html,body{background:var(--background);color:var(--surface);}body{font-family:\"Figtree\",sans-serif;font-size:17px;line-height:1.6;}h1,h2,h3{font-family:\"Fraunces\",serif;font-weight:600;letter-spacing:0;}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--secondary);outline-offset:2px;}";

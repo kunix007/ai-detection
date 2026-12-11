@@ -1,211 +1,227 @@
 {
-  "title": "AI detector pricing | AI Detection",
-  "description": "AI detector pricing for writers and reviewers who check drafts often. Compare Free, Pro and Team on AI Detection, with secure checkout and cancel anytime.",
-  "h1": "AI detector pricing",
-  "heroText": "These plans are for writers, editors and review teams who paste or upload drafts often and want the check to finish on their own device. The [free ai detector](/) stays open with no account. Paid plans add batch files and saved reports.",
+  "title": "AI Detector Pricing — Free Plan & Paid Plans | AI Detection",
+  "description": "See what the free plan gives and what Pro and Teacher add: monthly document limits, batch uploads and scan history, from $9.99 a month (or $1 for your first month).",
+  "h1": "AI detector pricing: the free plan, Pro and Teacher",
+  "heroText": "These plans are for people who check text often — teachers marking essays, editors screening submissions, writers checking their own drafts. They all run the same detector; what differs is volume, batch size and how long results are kept.",
   "ctas": [
     {
-      "label": "Start free, no account",
-      "href": "/",
+      "label": "Use the free detector",
+      "href": "/free-ai-detector/",
       "primary": false
     },
     {
-      "label": "Start Pro",
+      "label": "Start Pro — $1 first month",
       "href": "/pricing/",
       "primary": true,
-      "action": "soon"
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     },
     {
-      "label": "Start Pro yearly",
+      "label": "Get Pro yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "soon"
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
     },
     {
-      "label": "Start Team",
+      "label": "Get Teacher",
       "href": "/pricing/",
       "primary": false,
-      "action": "soon"
+      "action": "checkout",
+      "product": "teacher",
+      "provider": "stripe"
     },
     {
-      "label": "Start Team yearly",
+      "label": "Get Teacher yearly",
       "href": "/pricing/",
       "primary": false,
-      "action": "soon"
+      "action": "checkout",
+      "product": "teacher-yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "The toggle opens on monthly.",
+      "body": "",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Paste or upload a draft and get a probability score plus flagged sentences, with no account. Move to Pro when a batch or a saved report is the next step."
+          "body": "$0. Paste or upload in your browser with no account, no character limit and nothing stored. [Use the free detector](/free-ai-detector/)."
         },
         {
-          "title": "Pro",
-          "body": "First month $4.99 for new customers, then $9.99/month — offer ends January 15, 2027. A cleaner result, plus batch files and saved reports."
+          "title": "Pro — for regular checkers",
+          "body": "**$1 for your first month**, then $9.99/month. New customers only, one per customer. 200 documents a month, batch 1 file per upload, 90 days of scan history. Cancel anytime."
         },
         {
           "title": "Pro yearly",
-          "body": "$8.25 a month, save 17%, billed $99 yearly. Same Pro allowances, paid once a year. Best value against twelve months of the monthly plan."
+          "body": "Everything in Pro, billed once a year: $8.25 a month, $99 billed yearly — save 17% against the monthly price."
         },
         {
-          "title": "Team",
-          "body": "$19.99 a month. For a review desk that checks many files in one sitting, with a larger batch and a larger report shelf."
+          "title": "Teacher — for a term of marking",
+          "body": "$19.99/month. 1,000 documents a month, batch 50 files per upload, 365 days of scan history. Built for whole class loads, not a week of them."
         },
         {
-          "title": "Team yearly",
-          "body": "$16.58 a month, save 17%, billed $199 yearly. Same Team allowances, paid once a year."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Monthly",
-          "body": "One bill a month. This is the view the page opens on."
-        },
-        {
-          "title": "Yearly",
-          "body": "One bill a year."
+          "title": "Teacher yearly — best value per document",
+          "body": "$16.58 a month, billed $199 yearly — save 17%. Everything in Teacher, one payment for the school year."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "What changes between plans",
-      "body": "Paid allowances are listed here. Yearly plans match the monthly plan beside them.",
+      "title": "What separates the plans",
+      "body": "One row per difference, so you can decide at a glance.",
       "table": {
-        "caption": "Free, Pro and Team allowances",
+        "caption": "Free, Pro and Teacher side by side",
         "columns": [
-          "Allowance",
           "Free",
           "Pro",
-          "Team"
+          "Teacher"
         ],
         "rows": [
           {
             "cells": [
-              "Checks a month",
-              "On the free check",
-              "5000",
-              "20000"
-            ]
+              "Price",
+              "$0",
+              "$9.99/month or $99/year"
+            ],
+            "status": "working",
+            "recordKey": "plan-price-row"
           },
           {
             "cells": [
-              "Documents a month",
-              "On the free check",
-              "100",
-              "400"
-            ]
+              "Documents per month",
+              "No set limit — the result is shown on screen",
+              "200"
+            ],
+            "status": "working",
+            "recordKey": "plan-docs-row"
           },
           {
             "cells": [
-              "Batch files in one run",
-              "Not included",
-              "10",
-              "50"
-            ]
+              "Max characters per scan",
+              "No character limit",
+              "50,000"
+            ],
+            "status": "working",
+            "recordKey": "plan-chars-row"
           },
           {
             "cells": [
-              "Stored reports",
-              "Not included",
-              "100",
-              "500"
-            ]
+              "Batch files per upload",
+              "1",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "plan-batch-row"
+          },
+          {
+            "cells": [
+              "Scan history",
+              "Not stored",
+              "90 days"
+            ],
+            "status": "working",
+            "recordKey": "plan-history-row"
+          },
+          {
+            "cells": [
+              "Account",
+              "None needed",
+              "Required"
+            ],
+            "status": "working",
+            "recordKey": "plan-account-row"
           }
         ],
-        "lastCheckedAt": ""
+        "lastCheckedAt": "2026-12-10"
       }
-    },
-    {
-      "id": "trust",
-      "title": "Checkout",
-      "body": "Secure checkout. Cancel anytime."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Answers that the cards and the table do not cover."
+      "body": "Cancelling, refunds and the first-month price, in plain words."
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Checkout is handled by Stripe. Cancel anytime."
     }
   ],
   "faq": [
     {
-      "question": "When does the first-month price end?",
-      "answer": "The end date is printed on the Pro card, inside the intro label. After that date, a new Pro checkout uses the regular monthly price on that card. Yearly plans have no intro price."
+      "question": "How does the $1 first month work?",
+      "answer": "New Pro customers pay $1 for the first month instead of $9.99. The offer is one per customer; from month two the plan renews at $9.99 a month unless you cancel before then."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "Cancel from the billing page linked in your receipt. Cancellation stops the next renewal. Checks and stored reports you already paid for stay available until the end of that paid period."
+      "question": "Can I cancel?",
+      "answer": "Yes, anytime. Cancelling stops future charges and your plan stays active until the end of the period you have paid for. The full terms are on the [refund & cancellation policy](/refund/) page."
     },
     {
-      "question": "What is the refund rule?",
-      "answer": "A charge you did not mean to make, or a plan that never delivered a check you paid for, is refunded. Write through the form on the [contact page](/contact/) with the receipt date and the plan name. The cases are on the [refunds page](/refund/)."
+      "question": "Do I get a refund?",
+      "answer": "Cancellation takes effect at the end of the paid period, so most cancellations need no refund. Cases that do are handled under the refund and cancellation policy — read it before you subscribe."
     },
     {
-      "question": "Does a yearly plan renew by itself?",
-      "answer": "Yes. A yearly plan renews once a year at the yearly price you chose, until you cancel. The monthly equivalent on the card is only a way to compare it with paying month by month."
+      "question": "Does yearly billing differ from monthly besides price?",
+      "answer": "No. A yearly plan has the same entitlements as its monthly twin at a lower rate per month. Nothing extra is unlocked and nothing is removed based on the billing period you choose."
     },
     {
-      "question": "Where do saved reports live?",
-      "answer": "A report you choose to save is kept with the plan. How that is handled, and how to ask for deletion, is on the [privacy page](/privacy/)."
+      "question": "Anything unclear before you subscribe?",
+      "answer": "Write through the [contact form](/contact/) with the plan you are considering; questions are answered before payment, not after."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "@id": "https://site.example/pricing/#webpage",
-        "url": "https://site.example/pricing/",
-        "name": "AI detector pricing",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "AI Detection",
-          "url": "https://site.example/"
-        }
-      },
-      {
         "@type": "Product",
-        "name": "AI Detection Pro",
+        "name": "AI Detection plans",
         "brand": {
           "@type": "Organization",
           "name": "AI Detection"
         },
-        "description": "Monthly and yearly checks for writers and review teams.",
+        "description": "AI detection plans: a free browser-based checker plus Pro and Teacher subscriptions.",
         "offers": [
           {
             "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
             "name": "Pro",
-            "price": "4.99",
+            "price": "9.99",
             "priceCurrency": "USD",
-            "priceValidUntil": "2027-01-15",
-            "url": "https://site.example/pricing/",
-            "description": "First month $4.99 for new customers, then $9.99/month — offer ends January 15, 2027"
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.99",
+              "priceCurrency": "USD",
+              "unitCode": "MON",
+              "billingDuration": 1,
+              "billingIncrement": 1
+            }
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
-            "price": "99",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
+            "price": "99.00",
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Team",
+            "name": "Teacher",
             "price": "19.99",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "name": "Team yearly",
-            "price": "199",
-            "priceCurrency": "USD",
-            "url": "https://site.example/pricing/"
+            "name": "Teacher yearly",
+            "price": "199.00",
+            "priceCurrency": "USD"
           }
         ]
       },
@@ -214,42 +230,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When does the first-month price end?",
+            "name": "How does the $1 first month work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The end date is printed on the Pro card, inside the intro label. After that date, a new Pro checkout uses the regular monthly price on that card. Yearly plans have no intro price."
+              "text": "New Pro customers pay $1 for the first month instead of $9.99. The offer is one per customer; from month two the plan renews at $9.99 a month unless you cancel before then."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I cancel?",
+            "name": "Can I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from the billing page linked in your receipt. Cancellation stops the next renewal. Checks and stored reports you already paid for stay available until the end of that paid period."
+              "text": "Yes, anytime. Cancelling stops future charges and your plan stays active until the end of the period you have paid for."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the refund rule?",
+            "name": "Do I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A charge you did not mean to make, or a plan that never delivered a check you paid for, is refunded. Write through the form on the contact page with the receipt date and the plan name. The cases are on the refunds page."
+              "text": "Cancellation takes effect at the end of the paid period, so most cancellations need no refund. Cases that do are handled under the refund and cancellation policy."
             }
           },
           {
             "@type": "Question",
-            "name": "Does a yearly plan renew by itself?",
+            "name": "Does yearly billing differ from monthly besides price?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. A yearly plan renews once a year at the yearly price you chose, until you cancel. The monthly equivalent on the card is only a way to compare it with paying month by month."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where do saved reports live?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A report you choose to save is kept with the plan. How that is handled, and how to ask for deletion, is on the privacy page."
+              "text": "No. A yearly plan has the same entitlements as its monthly twin at a lower rate per month."
             }
           }
         ]

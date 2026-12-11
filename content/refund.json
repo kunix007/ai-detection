@@ -1,54 +1,67 @@
 {
-  "title": "AI Detection refunds",
-  "description": "When AI Detection refunds a plan charge, how to ask, and what a cancellation does to the rest of the period.",
-  "h1": "Refunds",
-  "heroText": "A charge you did not mean to make, or a paid period in which the checker never returned a score you had paid for, is refunded.",
+  "title": "Refund & Cancellation Policy — AI Detection",
+  "description": "How to cancel a paid plan on AI Detection and when a refund applies. Cancel any time; requests go through the contact form.",
+  "h1": "Refund and cancellation policy",
+  "heroText": "Paid plans on AI Detection can be cancelled at any time, and you keep access to the end of the period you paid for. If something went wrong with a charge or a plan did not work for you, write to us through the form on the contact page and we will review a refund.",
   "ctas": [
     {
-      "label": "Request a refund",
-      "href": "/contact/",
+      "label": "See plans and prices",
+      "href": "/pricing/",
       "primary": true
     },
     {
-      "label": "See how billing works",
-      "href": "/pricing/",
+      "label": "Request a refund",
+      "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "when",
-      "title": "When a refund is due",
-      "body": "Name the plan and the receipt date so the payment can be matched.",
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "You can cancel a subscription whenever you like. Cancellation stops the next charge; your plan stays active until the end of the period you already paid for, and no credits or scans are owed after that date.",
       "items": [
         {
-          "title": "Unintended charge",
-          "body": "A renewal you had already cancelled, or a second charge for the same period, is refunded in full."
+          "title": "Pro plan",
+          "body": "$9.99 a month or $99 a year. Cancelling keeps Pro working to the end of the paid month or year."
         },
         {
-          "title": "Nothing delivered",
-          "body": "If the paid period started and the checker never returned a score, the charge for that period is refunded."
+          "title": "Teacher plan",
+          "body": "$19.99 a month or $199 a year. Cancelling keeps Teacher working to the end of the paid month or year."
         },
         {
-          "title": "After you have used it",
-          "body": "Checks already returned are the delivery. Cancelling stops the next renewal and keeps the rest of the paid period; it does not refund days already passed."
+          "title": "First-month offer",
+          "body": "New customers can start Pro for $1 for the first month, then $9.99/month, one offer per customer. Cancelling during that first month ends the plan when it does."
         }
       ]
     },
     {
-      "id": "how",
-      "title": "How to ask",
-      "body": "Use the form on the [contact page](/contact/). Say it is a billing question, and include the plan name, the receipt date and what you expected to happen. Plan names are listed on the [pricing page](/pricing/).",
-      "items": [
+      "id": "when-refunds-apply",
+      "title": "When a refund applies",
+      "body": "We review refund requests through the contact form. The clearest cases are a charge made in error, a duplicate charge, or a plan that failed to do what this site says it does. Tell us what happened and include a few details so we can act on the request the same day.",
+      "steps": [
         {
-          "title": "Where the money returns",
-          "body": "The refund goes back to the payment method that was charged, through the payment provider. The site does not hold card numbers, so it cannot send the money another way."
+          "title": "Write through the contact form",
+          "body": "Say which plan you bought, the date of the charge, and what went wrong. If a scan gave you a result that looks wrong for human-written text, include the probability score you saw and the model version shown with your result, plus the input you checked."
         },
         {
-          "title": "Intro month",
-          "body": "The first-month Pro price is a real charge. If that month qualifies under the rules above, the amount refunded is the amount charged, not the later monthly price."
+          "title": "We review and reply",
+          "body": "We check the details against our records and reply with the decision. Approved refunds go back through the payment provider you paid with."
+        },
+        {
+          "title": "A second opinion on a result",
+          "body": "A refund request is not the only path: if a score surprised you and you mainly want a second opinion on it, you can simply ask, without asking for money back, and we will explain what the result measured."
         }
       ]
+    },
+    {
+      "id": "what-refunds-do-not-cover",
+      "title": "What refunds do not cover",
+      "body": "A plan that worked as described is not refunded for a result you disagree with: AI Detection gives a probability score, not a verdict, and the site says plainly what the score can and cannot do. Where a refund is not the right answer, we would rather explain the tool than argue."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }

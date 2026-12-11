@@ -1,82 +1,45 @@
 {
-  "title": "AI Detection privacy",
-  "description": "How AI Detection handles pasted text, uploaded files and a message you send. The free check runs in your browser.",
-  "h1": "Privacy",
-  "heroText": "AI Detection reads the text you paste or the text it extracts from a PDF, DOCX or TXT file so it can return a probability score. This page says what stays on your device, what a saved report keeps, and how to ask for a deletion.",
-  "ctas": [
-    {
-      "label": "Ask about your data",
-      "href": "/contact/",
-      "primary": true
-    },
-    {
-      "label": "Read the terms",
-      "href": "/terms/",
-      "primary": false
-    }
-  ],
+  "title": "Privacy Policy | AI Detection",
+  "description": "What AI Detection collects: scans run in your browser and are never uploaded; paid accounts hold only the basics the plan needs.",
+  "h1": "Privacy Policy",
+  "heroText": "This site is built so the private case never arises: the text you check is scored on your device and never reaches a server. What little else the site holds is described below.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-read",
-      "title": "What the check reads",
-      "body": "The free check extracts text in your browser and scores it on your device. Nothing in that path is uploaded.",
+      "id": "scans",
+      "title": "What happens to the text you check",
+      "body": "Nothing is uploaded. Pasted text and text extracted from a file are scored by a classifier that runs in your browser, so the site never receives or stores a copy of what you checked.",
       "items": [
         {
-          "title": "Pasted text",
-          "body": "The words you paste are scored on the device. They are not stored as an account record, because the free check needs no account."
-        },
-        {
-          "title": "PDF, DOCX and TXT",
-          "body": "Text is pulled from the file in the browser. The file bytes stay on the device. Only the extracted text is used for the score."
-        },
-        {
-          "title": "A saved report",
-          "body": "If you save a report on a paid plan, the score and the flagged sentences are kept with that plan. The original file is not stored as a document library."
+          "title": "No result history for free use",
+          "body": "A result exists only on your screen; when you leave the page it is gone, and there is nothing to request or delete."
         }
       ]
     },
     {
-      "id": "messages",
-      "title": "Messages and payments",
-      "body": "A note you send, and a plan you buy, are kept only as far as answering you or completing the charge requires.",
+      "id": "accounts-and-payments",
+      "title": "Paid accounts",
+      "body": "If you subscribe, the payment processor (Stripe) handles your payment details. The site holds only the basics your plan needs, such as an email address and the plan's status, to recognise your account and enforce its limits.",
       "items": [
         {
-          "title": "The contact form",
-          "body": "The site's own backend keeps the message for the owner. Include only what the reply needs. Do not paste a full manuscript if a short excerpt will do."
-        },
-        {
-          "title": "Checkout",
-          "body": "Card details are handled by the payment provider, not stored on this site. The site keeps the plan name, the period and whether the charge succeeded."
-        },
-        {
-          "title": "Cookies",
-          "body": "A cookie that remembers the billing view or a consent choice is described on the [cookies page](/cookies/). It is not used to build an advertising profile."
+          "title": "Scan history on paid plans",
+          "body": "Paid plans keep a scan history for the period the plan states, so you can review past results while subscribed."
         }
       ]
     },
     {
-      "id": "deletion",
-      "title": "Asking for deletion",
-      "body": "Write through the form on the [contact page](/contact/) and say it is a deletion request. Name the plan and the approximate date, so the stored report or the message can be found.",
-      "items": [
-        {
-          "title": "Stored reports",
-          "body": "A report you saved on a paid plan is deleted when you ask and name it."
-        },
-        {
-          "title": "Messages",
-          "body": "A contact message is deleted once the request it describes has been handled, unless a charge dispute still needs it."
-        },
-        {
-          "title": "What cannot be deleted here",
-          "body": "A charge record the payment provider must keep under its own rules stays with that provider. Ask them for that record."
-        }
-      ]
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "cookies-and-changes",
+      "title": "Cookies and changes to this policy",
+      "body": "Cookie use is described on the [cookie policy](/cookies/) page. If this policy changes, the change appears on this page; questions go through the [contact form](/contact/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detection"
+    }
+  }
 }

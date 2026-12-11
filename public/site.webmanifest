@@ -1,11 +1,11 @@
 {
   "name": "AI Detection",
   "short_name": "AI Detection",
-  "description": "Check pasted text or a PDF for AI-written sentences in your browser. See one overall score and every flagged sentence. Your text never leaves your device.",
+  "description": "Paste text and check it for AI writing in seconds. Free AI detector with an overall score and sentence highlights — no account, no character limit, nothing uploaded.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#14342c",
-  "theme_color": "#14342c",
+  "background_color": "#1e2a78",
+  "theme_color": "#1e2a78",
   "icons": [
     {
       "src": "/favicon.svg",

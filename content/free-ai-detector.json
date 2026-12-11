@@ -1,0 +1,262 @@
+{
+  "title": "Free AI Detector — No Sign-Up, No Character Limit | AI Detection",
+  "description": "Use the free AI detector without creating an account. Paste text or upload a PDF, DOCX or TXT and get an overall score plus every flagged sentence, in your browser.",
+  "h1": "Free AI detector: check text without signing up",
+  "heroText": "Paste any text or upload a PDF, DOCX or TXT and check it with the free AI detector on this page. There is no sign up step and no character limit: the overall score and every flagged sentence appear right here, and your text never leaves your browser. Try a paragraph from a report, an essay draft or an email you are not sure about.",
+  "ctas": [
+    {
+      "label": "Check my text",
+      "href": "/free-ai-detector/",
+      "primary": true
+    },
+    {
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-free-means",
+      "title": "What free covers here",
+      "body": "Free here is the whole tool, not a trial: nothing is held back behind an account. You decide what to check and how much of it.",
+      "items": [
+        {
+          "title": "Paste or upload",
+          "body": "Check pasted text of any length, or use document upload for a PDF, DOCX or TXT file. The text is extracted in your browser and scored on the spot."
+        },
+        {
+          "title": "One score, sentence by sentence",
+          "body": "You get a single overall AI percentage plus each sentence flagged, so a mixed draft shows which parts read as machine-written and which read as human-written."
+        },
+        {
+          "title": "No account",
+          "body": "No sign up, no email address, no profile. The result is on your screen the moment the check finishes, and it is gone when you leave the page."
+        },
+        {
+          "title": "When free is enough",
+          "body": "Most one-off checks never need a paid plan — the free AI detector is the product, not a demo. Paid plans add saved scan history and batch uploads for people who check many documents a week."
+        }
+      ]
+    },
+    {
+      "id": "how-it-runs-locally",
+      "title": "How it runs in your browser",
+      "body": "The classifier is small enough to run on your device. Your text is never uploaded to a server for scoring.",
+      "steps": [
+        {
+          "title": "Your text stays with you",
+          "body": "Text you paste and text extracted from a file are scored by an on-device classifier in your browser. Nothing is sent to a server, so there is nothing to leak or store."
+        },
+        {
+          "title": "Recent browser, nothing to install",
+          "body": "You need a current version of Chrome, Edge, Firefox or Safari. Nothing is installed, and the first check warms the checker up; after that each scan is ready on your machine."
+        },
+        {
+          "title": "What this means in practice",
+          "body": "You can check confidential drafts — a contract, a student's essay, a source you promised not to share — because the text stays on your machine. The details are in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "free-caps-comparison",
+      "title": "How the free tier compares",
+      "body": "Other AI checkers put a cap or an account wall on their free scans. Here is what each tool offered when we read their sites in December 2026.",
+      "items": [
+        {
+          "title": "Why caps exist",
+          "body": "Server-run detectors pay for every scan, so their free tiers get capped or gated. A check that runs in your browser costs nothing per scan, so no cap is needed — and the checker on the [homepage](/) is the same tool, so an ai checker here has no meter to watch."
+        }
+      ],
+      "table": {
+        "caption": "Free tier limits as published, December 2026",
+        "columns": [
+          "Detector",
+          "Free paste limit",
+          "Account needed",
+          "Where the scan runs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "AI Detection",
+              "No character limit",
+              "No",
+              "In your browser"
+            ],
+            "status": "working",
+            "recordKey": "aid-free-tier"
+          },
+          {
+            "cells": [
+              "GPTZero",
+              "10,000 characters per pasted scan",
+              "Free account to get started",
+              "On their servers"
+            ],
+            "status": "working",
+            "recordKey": "gptzero-free-tier",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://gptzero.me/"
+          },
+          {
+            "cells": [
+              "ZeroGPT",
+              "15,000 characters in the homepage paste box",
+              "Register and login offered on the site",
+              "On their servers"
+            ],
+            "status": "working",
+            "recordKey": "zerogpt-free-tier",
+            "evidenceRefs": [
+              "ev_053"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://zerogpt.com/"
+          },
+          {
+            "cells": [
+              "Grammarly",
+              "An AI detector inside Grammarly; its limits sit behind Grammarly's plans",
+              "Grammarly account",
+              "On their servers"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "grammarly-free-tier",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://grammarly.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What a score can and cannot tell you",
+      "body": "An AI percentage is a signal, not a verdict. Treat it as one input among several.",
+      "items": [
+        {
+          "title": "False positives happen",
+          "body": "Human-written text can score high, especially short passages, formulaic writing or prose by non-native speakers. Never treat a single number as proof on its own."
+        },
+        {
+          "title": "Mixed and edited text",
+          "body": "A draft written by a person and polished by an AI scores somewhere in between. The sentence-level flags show where the shift happens, which is more useful than the overall figure."
+        },
+        {
+          "title": "A second opinion, not a ruling",
+          "body": "Use the score as a second opinion alongside your own reading, version history or drafts. Scores cannot prove authorship, and no detector can; the [terms of service](/terms/) say the same."
+        },
+        {
+          "title": "Question a result",
+          "body": "If a score looks plainly wrong, tell us through the [contact form](/contact/) with the text you checked and the result you expected, and we will look."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Check your text now",
+      "body": "The checker sits at the top of this page — paste a paragraph or upload a file and the score appears in your browser."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What about a scanned PDF?",
+      "answer": "A scan is an image, so there is no text layer to extract. Run text-based PDF, DOCX or TXT files through document upload, or copy the text out of the scan yourself and paste it into the box."
+    },
+    {
+      "question": "Do long documents take longer?",
+      "answer": "Yes, modestly. The work happens on your device, so a very long file takes as long as your hardware needs rather than sitting in a queue on someone else's server."
+    },
+    {
+      "question": "Is the result saved anywhere?",
+      "answer": "No. Scoring happens in your browser and nothing is stored, so there is no history to come back to. Paid plans keep a scan history on your account — the lengths are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Can students check their own drafts?",
+      "answer": "Yes, and it is a good habit before submitting: the sentence flags show which passages read as machine-written so you can rewrite them in your own voice. For academic integrity questions, your school's policy — not any detector score — is what counts."
+    },
+    {
+      "question": "Can I use it on a phone?",
+      "answer": "Yes. The check runs in your browser, so a current mobile browser handles pasted text fine. Large document uploads are more comfortable on a laptop."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Detection",
+        "applicationCategory": "WebApplication",
+        "operatingSystem": "Any",
+        "description": "Free AI detector that scores pasted text or uploaded PDF, DOCX and TXT files in your browser, with an overall percentage and sentence-level flags.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Detection"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What about a scanned PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A scan is an image, so there is no text layer to extract. Run text-based PDF, DOCX or TXT files through document upload, or copy the text out of the scan yourself and paste it into the box."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do long documents take longer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, modestly. The work happens on your device, so a very long file takes as long as your hardware needs rather than sitting in a queue on someone else's server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the result saved anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Scoring happens in your browser and nothing is stored, so there is no history to come back to. Paid plans keep a scan history on your account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can students check their own drafts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and it is a good habit before submitting: the sentence flags show which passages read as machine-written so you can rewrite them in your own voice. For academic integrity questions, your school's policy is what counts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The check runs in your browser, so a current mobile browser handles pasted text fine. Large document uploads are more comfortable on a laptop."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/marked-draft.png",
+    "alt": "A printed draft page marked with a highlighter",
+    "credit": "kaboompics via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/"
+  }
+}
