@@ -1,17 +1,16 @@
 import type { ReactNode } from "react";
-import { Figtree, Source_Serif_4 } from "next/font/google";
+import { Besley, Public_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 import "./design.css";
 
-const serif = Source_Serif_4({
+const serif = Besley({
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "600"],
   variable: "--font-serif-loaded",
 });
 
-const sans = Figtree({
+const sans = Public_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans-loaded",

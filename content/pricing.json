@@ -33,7 +33,7 @@
         },
         {
           "title": "Pro — $1 for your first month, then $9.95/mo",
-          "body": "(regular $9.95/mo, shown struck through; new customers only, cancel anytime) No cap on scans each month, 100 saved documents, 50 PDF report downloads a month, up to 5 files in one batch scan."
+          "body": "No cap on scans each month, 100 saved documents, 50 PDF report downloads a month, up to 5 files in one batch scan. New customers only; cancel anytime."
         },
         {
           "title": "Pro yearly — $8.25/mo",
@@ -65,7 +65,8 @@
             "cells": [
               "Monthly price",
               "$0",
-              "$9.95/mo ($1 first month for new customers)"
+              "$9.95/mo ($1 first month for new customers)",
+              "$19.95/mo"
             ],
             "status": "working",
             "recordKey": "price-monthly",
@@ -75,7 +76,8 @@
             "cells": [
               "Yearly price",
               "$0",
-              "$99/yr ($8.25/mo)"
+              "$99/yr ($8.25/mo)",
+              "$199/yr ($16.58/mo)"
             ],
             "status": "working",
             "recordKey": "price-yearly",
@@ -85,6 +87,7 @@
             "cells": [
               "Scans per month",
               "No cap in your browser",
+              "No cap",
               "No cap"
             ],
             "status": "working",
@@ -95,7 +98,8 @@
             "cells": [
               "Saved documents",
               "None (nothing leaves your device)",
-              "100"
+              "100",
+              "1,000"
             ],
             "status": "working",
             "recordKey": "saved-documents",
@@ -105,7 +109,8 @@
             "cells": [
               "PDF report downloads per month",
               "None",
-              "50"
+              "50",
+              "No cap"
             ],
             "status": "working",
             "recordKey": "pdf-exports",
@@ -115,7 +120,8 @@
             "cells": [
               "Files per batch scan",
               "1",
-              "5"
+              "5",
+              "25"
             ],
             "status": "working",
             "recordKey": "batch-files",
@@ -128,7 +134,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Secure checkout through Stripe. Cancel anytime."
+      "body": "Plans will check out through Stripe once sales open. Cancel anytime."
     }
   ],
   "faq": [

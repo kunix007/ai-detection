@@ -71,7 +71,7 @@
           },
           {
             "cells": [
-              "GPTZero",
+              "[GPTZero](https://gptzero.me/)",
               "Paste up to 10,000 characters per scan on the free tier; the upgrade prompt appears in the input box"
             ],
             "status": "working",
@@ -84,7 +84,7 @@
           },
           {
             "cells": [
-              "ZeroGPT",
+              "[ZeroGPT](https://zerogpt.com/)",
               "A free paste-and-check web tool on the homepage; metered limits sit behind its paid plans"
             ],
             "status": "working",
@@ -97,7 +97,7 @@
           },
           {
             "cells": [
-              "Grammarly",
+              "[Grammarly](https://www.grammarly.com/pro)",
               "The AI detector is one tool inside Grammarly's plans rather than a standalone free scan"
             ],
             "status": "working",

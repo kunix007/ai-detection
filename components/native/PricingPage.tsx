@@ -1,50 +1,233 @@
-import type { NativeRouteProps } from "./registry";
+"use client";
+
+import { useState } from "react";
+import type { PageContent, PageSection } from "../../lib/content";
+import type { SiteConfig } from "../../lib/site-config";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { PageSections } from "./PageSections";
-import { ResultsCount } from "./ResultsCount";
+import { PageFaq, SectionContent } from "./PageSections";
 import { RichText } from "./RichText";
 
-const PLANS = [
-  { id: "free", name: "Free", price: "$0", detail: "No account. The estimate stays on this visit.", recommended: false },
-  { id: "plus", name: "Plus", price: "$9", detail: "Saved checks for a teacher who wants last week still there.", recommended: true },
-  { id: "pro", name: "Pro", price: "$19", detail: "A year's history and larger batches for a department.", recommended: false },
-  { id: "semester", name: "Semester", price: "$19", detail: "One term of Plus-level saving, paid once.", recommended: false },
-];
+/**
+ * The pricing page: Free, Pro, Studio — monthly and yearly cards behind one
+ * toggle, the contract's own numbers ($9.95/$99/$19.95/$199, Pro $1 first
+ * month). Sales are not open yet, so the paid call-to-action buttons render in
+ * their pending state (aria-disabled, no checkout link anywhere) until the
+ * owner opens sales.
+ */
 
-export function PricingPage({ content, config }: NativeRouteProps) {
+type PlanCopy = { title: string; body: string };
+
+function planCopyById(content: PageContent): Record<string, PlanCopy> {
+  const plans = content.sections.find((section) => section.id === "plans");
+  const items = plans?.items ?? [];
+  const byTitle: Record<string, PlanCopy> = {};
+  for (const item of items) {
+    if (item.title.startsWith("Free —")) byTitle.free = { title: item.title, body: item.body };
+    else if (item.title.startsWith("Pro —")) byTitle.pro = { title: item.title, body: item.body };
+    else if (item.title.startsWith("Pro yearly")) byTitle.proAnnual = { title: item.title, body: item.body };
+    else if (item.title.startsWith("Studio —")) byTitle.studio = { title: item.title, body: item.body };
+    else if (item.title.startsWith("Studio yearly")) byTitle.studioAnnual = { title: item.title, body: item.body };
+  }
+  return byTitle;
+}
+
+function Card({
+  name,
+  price,
+  note,
+  strike,
+  copy,
+  featured,
+  footer,
+}: {
+  name: string;
+  price: string;
+  note?: string;
+  strike?: string;
+  copy: PlanCopy | undefined;
+  featured?: boolean;
+  footer: React.ReactNode;
+}) {
+  return (
+    <article className={featured ? "plan plan--featured" : "plan"}>
+      {featured ? <p className="plan-flag">Recommended</p> : null}
+      <h2 className="plan-name">{name}</h2>
+      <p className="plan-price">
+        <span className="plan-amount">{price}</span>
+        {strike ? <s className="plan-strike">{strike}</s> : null}
+        {note ? <span className="plan-price-note">{note}</span> : null}
+      </p>
+      {copy ? (
+        <>
+          <h3 className="plan-says">{copy.title}</h3>
+          <RichText className="plan-body" text={copy.body} />
+        </>
+      ) : null}
+      {footer}
+    </article>
+  );
+}
+
+export function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
+  const [billing, setBilling] = useState<"month" | "year">("month");
+  const copy = planCopyById(content);
+  const comparison = content.sections.find((section) => section.id === "comparison");
+  const rest = content.sections.filter((section) => section.id !== "plans" && section.id !== "comparison");
+  // A table whose rows carry a leading row label (one more cell than columns)
+  // gets an empty corner header and row headers, so values line up under the columns.
+  const table = comparison?.table;
+  const rowLabel =
+    !!table && table.rows.length > 0 && table.rows.every((row) => row.cells.length === table.columns.length + 1);
+
   return (
     <>
-      <SiteHeader config={config} />
+      <SiteHeader config={config} currentPath="/pricing/" />
       <main className="page-main pricing-page">
         <header className="page-intro">
           <h1>{content.h1}</h1>
           {content.heroText ? <RichText className="lede" text={content.heroText} /> : null}
+          <p className="plan-note">Plans go on sale soon. The checker itself is free and stays free.</p>
         </header>
-        <section className="plans" aria-label={content.h1}>
-          {PLANS.map((plan) => (
-            <article key={plan.id} className={plan.recommended ? "plan plan--featured" : "plan"}>
-              <h2 className="plan-name">{plan.name}</h2>
-              <p className="plan-price">{plan.price}</p>
-              <p className="plan-says">{plan.detail}</p>
-              {plan.id === "free" ? (
+
+        <section className="plans" aria-label="The plans" id="plans">
+          <div className="billing-toggle" role="group" aria-label="Billing period">
+            <button
+              type="button"
+              className={billing === "month" ? "toggle-option toggle-option--on" : "toggle-option"}
+              aria-pressed={billing === "month"}
+              onClick={() => setBilling("month")}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              className={billing === "year" ? "toggle-option toggle-option--on" : "toggle-option"}
+              aria-pressed={billing === "year"}
+              onClick={() => setBilling("year")}
+            >
+              Yearly — save 17%
+            </button>
+          </div>
+
+          <div className="plan-grid">
+            <Card
+              name="Free"
+              price="$0"
+              copy={copy.free}
+              footer={
                 <a className="plan-link" href="/free-ai-detector/">
                   Check a draft free
                 </a>
-              ) : (
-                <p className="plan-state">Coming soon</p>
-              )}
-            </article>
-          ))}
+              }
+            />
+            {billing === "month" ? (
+              <Card
+                name="Pro"
+                price="$1"
+                strike="$9.95/mo"
+                note="first month, then $9.95/mo"
+                featured
+                copy={copy.pro}
+                footer={<p className="plan-state">On sale soon</p>}
+              />
+            ) : (
+              <Card
+                name="Pro yearly"
+                price="$8.25/mo"
+                strike="$9.95/mo"
+                note="billed $99 once a year"
+                featured
+                copy={copy.proAnnual}
+                footer={<p className="plan-state">On sale soon</p>}
+              />
+            )}
+            {billing === "month" ? (
+              <Card
+                name="Studio"
+                price="$19.95/mo"
+                copy={copy.studio}
+                footer={<p className="plan-state">On sale soon</p>}
+              />
+            ) : (
+              <Card
+                name="Studio yearly"
+                price="$16.58/mo"
+                strike="$19.95/mo"
+                note="billed $199 once a year"
+                copy={copy.studioAnnual}
+                footer={<p className="plan-state">On sale soon</p>}
+              />
+            )}
+          </div>
         </section>
-        {content.offerNotes?.results ? (
-          <ResultsCount
-            one={content.offerNotes.results.one}
-            many={content.offerNotes.results.many}
-            none={content.offerNotes.results.none}
-          />
-        ) : null}
-        {content.offerNotes?.cancel ? <RichText className="plan-note" text={content.offerNotes.cancel} /> : null}
-        <PageSections content={content} />
+
+        <section className="copy-band" aria-label={content.h1}>
+          <div className="page-inner">
+            <div className="copy-stack">
+              {comparison ? (
+                <section className="copy-section" id={comparison.id}>
+                  <h2>{comparison.title}</h2>
+                  <div className="section-body">
+                    {comparison.body ? <RichText text={comparison.body} /> : null}
+                    {comparison.table ? (
+                      <>
+                        <p className="table-checked">
+                          Checked{" "}
+                          <time dateTime={comparison.table.lastCheckedAt}>
+                            {comparison.table.lastCheckedAt}
+                          </time>
+                        </p>
+                        <div className="table-scroll">
+                          <table>
+                            {comparison.table.caption ? <caption>{comparison.table.caption}</caption> : null}
+                            <thead>
+                              <tr>
+                                {rowLabel ? (
+                                  <th scope="col">
+                                    <span className="visually-hidden">Feature</span>
+                                  </th>
+                                ) : null}
+                                {comparison.table.columns.map((column) => (
+                                  <th key={column} scope="col">
+                                    {column}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {comparison.table.rows.map((row) => (
+                                <tr key={row.cells.join("|")}>
+                                  {row.cells.map((cell, index) =>
+                                    rowLabel && index === 0 ? (
+                                      <th key={cell} scope="row">
+                                        {cell}
+                                      </th>
+                                    ) : (
+                                      <td key={`${index}-${cell}`}>
+                                        <RichText as="span" text={cell} />
+                                      </td>
+                                    ),
+                                  )}
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </>
+                    ) : null}
+                  </div>
+                </section>
+              ) : null}
+              {rest.map((section: PageSection) => (
+                <section key={section.id} className="copy-section" id={section.id}>
+                  <h2>{section.title}</h2>
+                  <SectionContent section={section} />
+                </section>
+              ))}
+              <PageFaq content={content} />
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

@@ -18,6 +18,11 @@ const SCHEMA = [
     occurred_at TEXT NOT NULL,
     sid TEXT
   )`,
+  `CREATE TABLE IF NOT EXISTS shipsite_contact_rate (
+    visitor_key TEXT PRIMARY KEY,
+    window_start TEXT NOT NULL,
+    count INTEGER NOT NULL
+  )`,
   `CREATE INDEX IF NOT EXISTS shipsite_events_occurred_at ON shipsite_events (occurred_at)`,
 ];
 

@@ -1,4 +1,7 @@
 // Generated from the approved pricing contract (.shipsite/plan/pricing.md): the plans the pages sell.
+// 2026-12-12: regenerated for the new contract (Pro $9.95 with a $1 first month,
+// Studio $19.95; annual $99/$199 at the 17% rate) — replaces the stale
+// Pro-$9.99/Team-$19.99 table left over from the previous plan.
 export const TIERS = {
   "project": "prj_a9d29b75-4db",
   "plans": [
@@ -9,18 +12,15 @@ export const TIERS = {
       "price_usd": 0,
       "most_popular": false,
       "limits": {
-        "checks_per_month": 1000,
-        "documents_per_month": 10,
-        "batch_files_per_run": 1,
-        "stored_reports": 0,
-        "shareable_report_links_per_month": 0,
-        "report_exports_per_month": 0,
-        "seats": 1
+        "scans_per_month": "no cap",
+        "saved_documents": 0,
+        "pdf_export_downloads_per_month": 0,
+        "batch_files_per_scan": 1
       },
       "entitlements": [
-        "Paste a draft of any length \u2014 no character cap, no sign-up \u2014 and see one overall score plus every sentence the check flags",
-        "The check runs on your own device: your text never leaves your browser, and the page keeps working when you go offline",
-        "Drop in one DOCX or TXT and get the same score and the same sentence flags"
+        "Paste text or upload a PDF, DOCX or TXT file and get an overall AI-probability score with every flagged sentence highlighted",
+        "Everything runs in your browser: your text and files never leave your device",
+        "No sign-in and no character cap to run your first check"
       ],
       "checkout": "disabled"
     },
@@ -28,87 +28,92 @@ export const TIERS = {
       "id": "pro",
       "name": "Pro",
       "billing_period": "month",
-      "price_usd": 9.99,
+      "price_usd": 9.95,
       "most_popular": true,
       "limits": {
-        "checks_per_month": 5000,
-        "documents_per_month": 100,
-        "batch_files_per_run": 10,
-        "stored_reports": 100,
-        "shareable_report_links_per_month": 100,
-        "report_exports_per_month": 100,
-        "seats": 1
+        "scans_per_month": "no cap",
+        "saved_documents": 100,
+        "pdf_export_downloads_per_month": 50,
+        "batch_files_per_scan": 5,
+        "share_links": true
       },
       "entitlements": [
-        "Every sentence you got flagged, marked up on your own paper and handed back as a report you can download as PDF or DOCX and send to a professor or an editor \u2014 ready within seconds of the check finishing",
-        "A library that keeps every check you run this term, so you can re-open last week's draft and see whether your rewrite moved the score",
-        "One shareable link per report, so a reader opens the flags on your document without downloading anything"
+        "Your whole semester, saved: every scan is stored and re-openable in one click",
+        "Download the flagged-up PDF report to hand in beside your draft",
+        "Check up to 5 files in one go and share a read-only report link",
+        "Everything in Free: on-device detection, no character cap"
       ],
-      "checkout": "enabled"
+      "checkout": "enabled",
+      "intro_offer": {
+        "kind": "first_period_price",
+        "price_usd": 1,
+        "label": "$1 for your first month — new customers only, then $9.95/mo, cancel anytime"
+      }
     },
     {
       "id": "pro-annual",
       "name": "Pro",
       "billing_period": "year",
+      "annual_of": "pro",
       "price_usd": 99,
       "most_popular": false,
       "limits": {
-        "checks_per_month": 5000,
-        "documents_per_month": 100,
-        "batch_files_per_run": 10,
-        "stored_reports": 100,
-        "shareable_report_links_per_month": 100,
-        "report_exports_per_month": 100,
-        "seats": 1
+        "scans_per_month": "no cap",
+        "saved_documents": 100,
+        "pdf_export_downloads_per_month": 50,
+        "batch_files_per_scan": 5,
+        "share_links": true
       },
       "entitlements": [
-        "Every sentence you got flagged, marked up on your own paper and handed back as a report you can download as PDF or DOCX and send to a professor or an editor \u2014 ready within seconds of the check finishing",
-        "A library that keeps every check you run this year, so you can re-open last week's draft and see whether your rewrite moved the score",
-        "One shareable link per report, so a reader opens the flags on your document without downloading anything"
+        "Your whole semester, saved: every scan is stored and re-openable in one click",
+        "Download the flagged-up PDF report to hand in beside your draft",
+        "Check up to 5 files in one go and share a read-only report link",
+        "Everything in Free: on-device detection, no character cap"
       ],
       "checkout": "enabled"
     },
     {
-      "id": "team",
-      "name": "Team",
+      "id": "studio",
+      "name": "Studio",
       "billing_period": "month",
-      "price_usd": 19.99,
+      "price_usd": 19.95,
       "most_popular": false,
       "limits": {
-        "checks_per_month": 20000,
-        "documents_per_month": 400,
-        "batch_files_per_run": 50,
-        "stored_reports": 500,
-        "shareable_report_links_per_month": 400,
-        "report_exports_per_month": 200,
-        "seats": 3
+        "scans_per_month": "no cap",
+        "saved_documents": 1000,
+        "pdf_export_downloads_per_month": "no cap",
+        "batch_files_per_scan": 25,
+        "share_links": true,
+        "side_by_side_comparison": true
       },
       "entitlements": [
-        "Your whole stack of papers in one upload \u2014 up to 50 files at a time \u2014 with every report landing in one shared library a co-teacher or co-author can open",
-        "200 report exports and 400 document checks a month, 500 stored reports, and 3 seats on the same library and the same bill",
-        "A disputed flag reviewed by a human within one working day, by email"
+        "Grade a whole class in one sitting: check up to 25 files at once",
+        "1,000 stored scans and PDF report downloads whenever you need them",
+        "Compare two documents side by side and share read-only report links",
+        "Everything in Pro and Free included"
       ],
       "checkout": "enabled"
     },
     {
-      "id": "team-annual",
-      "name": "Team",
+      "id": "studio-annual",
+      "name": "Studio",
       "billing_period": "year",
+      "annual_of": "studio",
       "price_usd": 199,
       "most_popular": false,
       "limits": {
-        "checks_per_month": 20000,
-        "documents_per_month": 400,
-        "batch_files_per_run": 50,
-        "stored_reports": 500,
-        "shareable_report_links_per_month": 400,
-        "report_exports_per_month": 200,
-        "seats": 3
+        "scans_per_month": "no cap",
+        "saved_documents": 1000,
+        "pdf_export_downloads_per_month": "no cap",
+        "batch_files_per_scan": 25,
+        "share_links": true,
+        "side_by_side_comparison": true
       },
       "entitlements": [
-        "Your whole stack of papers in one upload \u2014 up to 50 files at a time \u2014 with every report landing in one shared library a co-teacher or co-author can open",
-        "200 report exports and 400 document checks a month, 500 stored reports, and 3 seats on the same library and the same bill",
-        "A disputed flag reviewed by a human within one working day, by email"
+        "Grade a whole class in one sitting: check up to 25 files at once",
+        "1,000 stored scans and PDF report downloads whenever you need them",
+        "Compare two documents side by side and share read-only report links",
+        "Everything in Pro and Free included"
       ],
       "checkout": "enabled"
     }
