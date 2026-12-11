@@ -75,7 +75,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "AI Detection pricing: Plus, Pro and Semester",
+      "title": "AI detector pricing: Plus, Pro and Semester",
       "description": "AI Detection pricing for teachers who want saved checks. Plus is $9 a month, Pro is $19 a month, and Semester is $19 once. Cancel anytime.",
       "index": true,
       "canonical": "/pricing/",

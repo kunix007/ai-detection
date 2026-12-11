@@ -1,5 +1,5 @@
 {
-  "title": "AI Detection pricing: Plus, Pro and Semester",
+  "title": "AI detector pricing: Plus, Pro and Semester",
   "description": "AI Detection pricing for teachers who want saved checks. Plus is $9 a month, Pro is $19 a month, and Semester is $19 once. Cancel anytime.",
   "h1": "AI Detection pricing",
   "heroText": "Plans are for a teacher who checks drafts through a term and wants the results kept. The check on the [free AI detector](/free-ai-detector/) page stays available without a plan.",
@@ -13,7 +13,7 @@
   },
   "ctas": [
     {
-      "label": "Start Plus",
+      "label": "Get Plus — $9/month",
       "href": "/pricing/",
       "primary": true
     },
@@ -31,19 +31,23 @@
       "items": [
         {
           "title": "Free",
-          "body": "No account. The estimate and each flagged sentence stay on this visit only."
+          "body": "No account. Results stay on this visit, no history is kept, and one file is checked at a time."
         },
         {
           "title": "Plus",
-          "body": "For a teacher who wants last week's flagged sentences still there next week."
+          "body": "$9 a month: 60 saved checks a month, 5 files at a time, kept 120 days."
         },
         {
           "title": "Yearly Plus and Pro",
-          "body": "The same saved checks, batch size and history as the monthly plans, billed once a year."
+          "body": "The same saved checks, batch size and history as the monthly plans — $90 a year for Plus, $190 a year for Pro."
         },
         {
           "title": "Pro",
-          "body": "For a department that keeps a year's worth of checks and larger batches."
+          "body": "$19 a month: 300 saved checks a month, 30 files at a time, kept 365 days."
+        },
+        {
+          "title": "Semester",
+          "body": "$19 once for one term of Plus-level saving: 60 checks a month, 5 files at a time, kept 120 days. Does not renew."
         }
       ]
     },
@@ -54,6 +58,7 @@
       "table": {
         "caption": "Allowances by plan",
         "columns": [
+          "",
           "Free",
           "Plus",
           "Pro",
@@ -65,7 +70,8 @@
               "Saved checks a month",
               "None",
               "60",
-              "300"
+              "300",
+              "60"
             ],
             "status": "working",
             "recordKey": "saved-checks",
@@ -77,7 +83,8 @@
               "Files per batch",
               "One file you open",
               "5",
-              "30"
+              "30",
+              "5"
             ],
             "status": "working",
             "recordKey": "batch-size",
@@ -89,7 +96,8 @@
               "History",
               "Not saved",
               "120 days",
-              "365 days"
+              "365 days",
+              "120 days"
             ],
             "status": "working",
             "recordKey": "history-days",
@@ -101,7 +109,8 @@
               "Price",
               "$0",
               "$9 a month, or $90 a year",
-              "$19 a month, or $190 a year"
+              "$19 a month, or $190 a year",
+              "$19 once, does not renew"
             ],
             "status": "working",
             "recordKey": "billing",

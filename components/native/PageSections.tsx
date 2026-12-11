@@ -40,10 +40,10 @@ export function SectionContent({ section }: { section: PageSection }) {
               </tr>
             </thead>
             <tbody>
-              {section.table.rows.map((row) => (
+              {section.table.rows.map((row, rowIndex) => (
                 <tr key={row.cells.join("|")}>
-                  {row.cells.map((cell) => (
-                    <td key={cell}>
+                  {row.cells.map((cell, cellIndex) => (
+                    <td key={`${rowIndex}-${cellIndex}`}>
                       <RichText as="span" text={cell} />
                     </td>
                   ))}
