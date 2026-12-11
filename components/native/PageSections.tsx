@@ -43,7 +43,9 @@ export function SectionContent({ section }: { section: PageSection }) {
               {section.table.rows.map((row) => (
                 <tr key={row.cells.join("|")}>
                   {row.cells.map((cell) => (
-                    <td key={cell}>{cell}</td>
+                    <td key={cell}>
+                      <RichText as="span" text={cell} />
+                    </td>
                   ))}
                 </tr>
               ))}

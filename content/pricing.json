@@ -38,20 +38,12 @@
           "body": "For a teacher who wants last week's flagged sentences still there next week."
         },
         {
-          "title": "Plus",
-          "body": "The same saved checks, batch size and history as monthly Plus, billed once a year."
+          "title": "Yearly Plus and Pro",
+          "body": "The same saved checks, batch size and history as the monthly plans, billed once a year."
         },
         {
           "title": "Pro",
           "body": "For a department that keeps a year's worth of checks and larger batches."
-        },
-        {
-          "title": "Pro",
-          "body": "The same saved checks, batch size and history as monthly Pro, billed once a year."
-        },
-        {
-          "title": "Semester",
-          "body": "One term of Plus-level saving, paid once, for a course that ends."
         }
       ]
     },

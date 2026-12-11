@@ -472,9 +472,12 @@ main {
 .threshold input[type="range"] {
   width: 190px;
   max-width: 100%;
-  height: 22px;
+  height: 28px;
   margin: 0;
-  background: transparent;
+  padding: 0;
+  border: 1.5px solid var(--field-line);
+  border-radius: 999px;
+  background: #fffdf7;
   accent-color: var(--accent);
   cursor: pointer;
   -webkit-appearance: none;
@@ -483,7 +486,7 @@ main {
 .threshold input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: var(--paper-line);
+  background: var(--field-line);
 }
 .threshold input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -492,19 +495,19 @@ main {
   height: 20px;
   margin-top: -8px;
   border-radius: 50%;
-  border: 2px solid var(--paper);
+  border: 0;
   background: var(--accent);
 }
 .threshold input[type="range"]::-moz-range-track {
   height: 4px;
   border-radius: 999px;
-  background: var(--paper-line);
+  background: var(--field-line);
 }
 .threshold input[type="range"]::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid var(--paper);
+  border: 0;
   background: var(--accent);
 }
 .threshold input[type="range"]:focus-visible {
@@ -812,6 +815,9 @@ main {
 .table-scroll {
   overflow-x: auto;
   max-width: 100%;
+}
+.table-scroll th {
+  white-space: nowrap;
 }
 .table-scroll table {
   width: 100%;
