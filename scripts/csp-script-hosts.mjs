@@ -41,6 +41,8 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
 // When in doubt a host goes ON this list — data reporting must never be
 // impaired by CSP.
 export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
+  // Version-pinned onnxruntime-web modules for the in-browser detector.
+  "https://cdn.jsdelivr.net",
   "https://*.google-analytics.com",
   "https://www.google-analytics.com",
   "https://*.googletagmanager.com",

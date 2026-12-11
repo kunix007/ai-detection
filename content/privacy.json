@@ -31,6 +31,11 @@
       "id": "cookies-and-changes",
       "title": "Cookies and changes to this policy",
       "body": "Cookie use is described on the [cookie policy](/cookies/) page. If this policy changes, the change appears on this page; questions go through the [contact form](/contact/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
