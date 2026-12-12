@@ -130,6 +130,151 @@
           "body": "Text a person heavily rewrote from an AI draft, or that was machine-translated, can land anywhere. Treat a middle-range score as genuinely undecided."
         }
       ]
+    },
+    {
+      "id": "before-you-submit",
+      "title": "Before you submit: run the check yourself",
+      "body": "Students hand in more checked writing than any other group, and an AI detector for students has exactly one honest use: to show you, while you can still change the draft, what a checker will flag. Run it on the text you are about to hand in, read the sentence flags, and treat what you find as a to-do list.",
+      "items": [
+        {
+          "title": "Check the version you will actually hand in",
+          "body": "Paste the final draft, not your notes, your outline or yesterday's version. The score moves between drafts, so a number from an early version tells you nothing about the file your instructor receives."
+        },
+        {
+          "title": "Read the sentence flags, not only the percentage",
+          "body": "The overall number says how the whole text reads; the flags say where. A 15% score with one flagged conclusion sentence is a different situation from a 15% spread evenly over pasted paragraphs, and only the sentence list shows you which one you have."
+        },
+        {
+          "title": "Fix flags while the deadline is still far",
+          "body": "Most flagged sentences are formulaic scaffolding you can rewrite in a minute. That rewrite is only available before submission, which is the whole case for checking early rather than the night before."
+        }
+      ]
+    },
+    {
+      "id": "flagged-sentence-grade",
+      "title": "What a flagged sentence means for your grade",
+      "body": "A flag is a resemblance score: that sentence's pattern looks like text large language models produce. It is not an accusation, and no university grade is lowered by this page — the reading below is about what a flag means when an instructor's checker raises it.",
+      "items": [
+        {
+          "title": "One flag among many sentences is normal",
+          "body": "Standard definitions, method boilerplate, quoted source text and common transitions all resemble AI patterns. If your flagged sentences are quotes, citations or stock phrases, there is usually nothing to change."
+        },
+        {
+          "title": "Institutions rarely act on a score alone",
+          "body": "Most academic-conduct processes require corroboration — drafts, version history, a conversation with you — precisely because every detector, theirs and this one, produces false positives. A score is the start of a question, not the end of one."
+        },
+        {
+          "title": "A pattern of flags in your own paragraphs deserves a rewrite",
+          "body": "If the flagged sentences are ones you genuinely cannot remember writing, that is worth acting on regardless of scores: rewrite them from your own understanding of the source, and the resemblance disappears with the wording."
+        }
+      ]
+    },
+    {
+      "id": "second-language",
+      "title": "You write in a second language: read the score with care",
+      "body": "AI detectors misread formal, carefully structured English from non-native writers more often than any other group. A Stanford study found GPT detectors classified more than half of TOEFL essays written by non-native speakers as AI-generated, while essays by native US eighth-graders largely passed ([Liang et al., 2023](https://arxiv.org/abs/2304.02819)). The same bias applies here: structured, low-idiom prose is what the model reads as machine-like.",
+      "items": [
+        {
+          "title": "Essay-formula English is not machine English",
+          "body": "The five-paragraph shape, repeated connectives like \"moreover\" and \"furthermore\", and careful hedging are what writing courses teach. They raise resemblance scores because models imitate that same textbook register — not because the text was generated."
+        },
+        {
+          "title": "Weigh the score against your process, not against zero",
+          "body": "If the flags sit in paragraphs you wrote from your own notes, keep the notes and version history; they answer a question about authorship far better than any percentage does. The score tells you which sentences to look at, and your drafts tell the real story."
+        }
+      ]
+    },
+    {
+      "id": "lower-false-flag",
+      "title": "Lower a false flag: quotes, citations, drafts, version history",
+      "body": "When the flags land on writing you know is yours, the fix is editing plus evidence. Work through them in this order.",
+      "steps": [
+        {
+          "title": "Separate quotes and citations from your own prose",
+          "body": "Quoted material, reference-list entries and citations repeat stock phrasing, so they can flag. Confirm the flagged sentence is yours before you touch it; changing a quotation to lower a score is the one edit that would be a real problem."
+        },
+        {
+          "title": "Rewrite the formulaic scaffolding",
+          "body": "Openings like \"In today's fast-paced world\", fillers like \"It is important to note that\" and closings like \"In conclusion\" are patterns humans and models both reach for. Delete them or say the same thing in your own words — usually shorter."
+        },
+        {
+          "title": "Break up uniform rhythm",
+          "body": "A paragraph of same-length declarative sentences is the strongest machine signal. Merge two sentences, split one, or lead with the concrete example you actually found; the paragraph reads better and flags less."
+        },
+        {
+          "title": "Keep the drafts that prove the process",
+          "body": "Version history in Google Docs or Word, an outline, reading notes with dates — this is what actually settles a false accusation, because it shows the writing happening. An edit made to lower a score is invisible; a kept draft trail is not."
+        }
+      ]
+    },
+    {
+      "id": "check-hand-in-file",
+      "title": "Check the file you actually hand in (DOCX or PDF)",
+      "body": "What an instructor's checker reads is your final file, not the paste buffer you tested earlier. The check on this page opens a DOCX or PDF where it sits, in your browser, so you can run it on the exact document you will upload to the course portal — the file never leaves your device.",
+      "items": [
+        {
+          "title": "Run the check on the exported document",
+          "body": "Paste-testing a paragraph misses what a whole-document scan sees: the title page, the reference list, footnotes and headers all become text. Checking the DOCX or PDF itself is the closest rehearsal of what your instructor's tool receives."
+        },
+        {
+          "title": "Expect flags on the cover page and bibliography",
+          "body": "A title page and a reference list are almost pure boilerplate, and boilerplate resembles AI output. Ignore flags in those parts; they are not sentences you wrote and not sentences a human grader will read as writing."
+        },
+        {
+          "title": "Re-check after your last edit",
+          "body": "If you fix flagged sentences and re-export, the new file is the one to check again. Scores move between versions, and the only number worth reading is the one on the file you submit."
+        }
+      ]
+    },
+    {
+      "id": "score-high-next",
+      "title": "If the score is high: what to do next",
+      "body": "A high overall score is information about the text, not a verdict about you. Read it in this order.",
+      "steps": [
+        {
+          "title": "Look at where the flags sit",
+          "body": "Whole consecutive paragraphs flagged usually means generated text is still in the draft — yours to find and replace with your own writing. Flags scattered one per section usually mean phrasing, which is a smaller edit."
+        },
+        {
+          "title": "Identify each flagged paragraph honestly",
+          "body": "For each flag, ask whether you wrote it and can explain it. The paragraph you cannot account for is the one to rewrite from scratch, from your own notes and understanding rather than from another draft of the same text."
+        },
+        {
+          "title": "Rewrite from notes, then re-check",
+          "body": "Close every source including your own previous wording, write the passage from what you understood, and run the check again. Repeated passes converge quickly: the second score is usually enough to confirm the rewrite took."
+        },
+        {
+          "title": "Keep the before and after",
+          "body": "Save both versions. If a question about the paper ever comes up, a documented rewrite — from a flagged draft to your own wording, with dates — is the strongest record you can have."
+        }
+      ]
+    },
+    {
+      "id": "students-faq",
+      "title": "Questions students ask",
+      "body": "The questions students actually bring to a check like this, answered plainly.",
+      "items": [
+        {
+          "title": "Will my university's checker agree with this score?",
+          "body": "Not number for number. Every detector, including Turnitin's and GPTZero's, estimates from similar statistical signals, so direction generally agrees — a text that reads as human here tends to pass there — but middle-range scores differ between models. Treat a low score as a good sign, not a certificate."
+        },
+        {
+          "title": "Can my school see that I ran a check?",
+          "body": "No. The scan runs in your browser, no account is involved, and nothing is uploaded or logged anywhere — there is no record on any server for anyone to look at."
+        },
+        {
+          "title": "Is checking my own essay before submitting allowed?",
+          "body": "Running a detector on your own draft is a self-check, like running a spell-checker. What policies restrict is submitting generated work as your own, not checking whether your writing resembles AI output. Check your institution's academic-integrity page for its exact wording."
+        },
+        {
+          "title": "What score is safe to submit?",
+          "body": "There is no official threshold. A practical reading: a low score with few flags needs nothing; a middle score is worth rephrasing the flagged sentences; a high score means going through paragraph by paragraph before you hand it in."
+        },
+        {
+          "title": "Does a low score prove I wrote it?",
+          "body": "No, and no detector's score proves anything in either direction — that is why the paragraphs above keep pointing at drafts, notes and version history. The score is a pre-submission self-check; your process records are the evidence."
+        }
+      ]
     }
   ],
   "faq": [
