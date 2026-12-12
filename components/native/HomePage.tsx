@@ -1,6 +1,7 @@
 import type { SiteConfig } from "../../lib/site-config";
+import { normalizeRoutePath } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DraftSheet } from "./DraftSheet";
 import { PageSections, type SectionFigure } from "./PageSections";
@@ -21,8 +22,18 @@ const figures: Record<string, SectionFigure> = {
   },
 };
 
+// "2026-12-11" → "December 11, 2026", fixed to UTC so the static export and
+// any later hydration render the same words. Unparseable input falls back to
+// the ISO date itself rather than hiding the marker.
+function formatLastUpdated(iso: string, language: string): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat(language || "en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(date);
+}
+
 export function HomePage({ config, content }: { config: SiteConfig; content: PageContent }) {
   const t = uiStringsFor(config.language);
+  const lastModified = config.routes.find((route) => normalizeRoutePath(route.path) === "/")?.lastModified;
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
@@ -41,6 +52,13 @@ export function HomePage({ config, content }: { config: SiteConfig; content: Pag
           </div>
         </section>
         <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} figures={figures} />
+        {lastModified ? (
+          <div className="page-inner">
+            <p className="ss-hint">
+              <time dateTime={lastModified}>{formatMessage(t.lastUpdated, { date: formatLastUpdated(lastModified, config.language) })}</time>
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

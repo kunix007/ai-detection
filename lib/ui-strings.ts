@@ -83,6 +83,7 @@ const primary = {
   contactSent: "Message stored. We will reply to the address you gave.",
   contactFailed: "The message was not stored. Try again in a moment.",
   footerBlurb: "AI Detection marks your own draft sentence by sentence, in the browser, before anything is submitted.",
+  lastUpdated: "Last updated: {date}",
   builtWith: "Built with ShipSite",
   footerNote: "A mark is a cue to reread, not a charge.",
 } satisfies Record<string, string>;
