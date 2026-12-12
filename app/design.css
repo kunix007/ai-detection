@@ -1027,7 +1027,7 @@ main {
 }
 .plans > .billing-toggle {
   grid-column: 1 / -1;
-  justify-self: center;
+  justify-self: start;
   margin-bottom: 4px;
 }
 .plans > .plan-grid {
