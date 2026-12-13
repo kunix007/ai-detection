@@ -37,7 +37,6 @@ function Card({
   price,
   note,
   strike,
-  copy,
   featured,
   footer,
 }: {
@@ -45,7 +44,6 @@ function Card({
   price: string;
   note?: string;
   strike?: string;
-  copy: PlanCopy | undefined;
   featured?: boolean;
   footer: React.ReactNode;
 }) {
@@ -58,12 +56,6 @@ function Card({
         {strike ? <s className="plan-strike">{strike}</s> : null}
         {note ? <span className="plan-price-note">{note}</span> : null}
       </p>
-      {copy ? (
-        <>
-          <h3 className="plan-says">{copy.title}</h3>
-          <RichText className="plan-body" text={copy.body} />
-        </>
-      ) : null}
       {footer}
     </article>
   );
@@ -74,6 +66,11 @@ export function PricingPage({ content, config }: { content: PageContent; config:
   const t = uiStringsFor(config.language);
   const lastModified = config.routes.find((route) => normalizeRoutePath(route.path) === "/pricing")?.lastModified;
   const copy = planCopyById(content);
+  const detailCopy = [
+    copy.free,
+    billing === "month" ? copy.pro : copy.proAnnual,
+    billing === "month" ? copy.studio : copy.studioAnnual,
+  ];
   const comparison = content.sections.find((section) => section.id === "comparison");
   const rest = content.sections.filter((section) => section.id !== "plans" && section.id !== "comparison");
   // A table whose rows carry a leading row label (one more cell than columns)
@@ -116,7 +113,6 @@ export function PricingPage({ content, config }: { content: PageContent; config:
             <Card
               name="Free"
               price="$0"
-              copy={copy.free}
               footer={
                 <a className="plan-link" href="/free-ai-detector/">
                   Check a draft free
@@ -130,7 +126,6 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 strike="$9.95/mo"
                 note="first month, then $9.95/mo"
                 featured
-                copy={copy.pro}
                 footer={<p className="plan-state">On sale soon</p>}
               />
             ) : (
@@ -140,7 +135,6 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 strike="$9.95/mo"
                 note="billed $99 once a year"
                 featured
-                copy={copy.proAnnual}
                 footer={<p className="plan-state">On sale soon</p>}
               />
             )}
@@ -148,7 +142,6 @@ export function PricingPage({ content, config }: { content: PageContent; config:
               <Card
                 name="Studio"
                 price="$19.95/mo"
-                copy={copy.studio}
                 footer={<p className="plan-state">On sale soon</p>}
               />
             ) : (
@@ -157,11 +150,19 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 price="$16.58/mo"
                 strike="$19.95/mo"
                 note="billed $199 once a year"
-                copy={copy.studioAnnual}
                 footer={<p className="plan-state">On sale soon</p>}
               />
             )}
           </div>
+
+          <ul className="plan-details" aria-label="What each plan includes">
+            {detailCopy.map((c) => (
+              <li className="plan-detail" key={c.title}>
+                <h3 className="plan-says">{c.title}</h3>
+                <RichText className="plan-body" text={c.body} />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="copy-band" aria-label={content.h1}>
