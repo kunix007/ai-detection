@@ -31,7 +31,7 @@ const primary = {
   thresholdLabel: "Flag from",
   thresholdValue: "{value}%",
   sampleAction: "Use sample text",
-  sampleCredit: "Sample draft written for this page and released under CC0 1.0, a public-domain dedication; paste your own to check it.",
+  sampleCredit: "Sample draft released under CC0 1.0; paste your own to check it.",
   fileReading: "Reading the file",
   clearAction: "Clear",
   checkReady: "Check this draft",
@@ -114,4 +114,13 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 /** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+}
+
+/** "2026-12-11" → "December 11, 2026", fixed to UTC so the static export and
+ * any later hydration render the same words. Unparseable input falls back to
+ * the ISO date itself rather than hiding the marker. */
+export function formatLastUpdated(iso: string, language: string): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat(language || "en", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(date);
 }
