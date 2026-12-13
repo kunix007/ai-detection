@@ -21,9 +21,9 @@
       ]
     },
     {
-      "id": "no-signup-no-upload",
+      "id": "what-free-means",
       "title": "No sign-up and no upload: what makes this different",
-      "body": "The difference from other detectors is structural, not a slogan. Most AI checkers meter their free tier, because their scanning runs on their servers and every scan costs them money — so they ask you to register and to upload the text. This detector runs on your machine instead, so there is nothing to meter: no account, no character cap, and no text or file ever sent anywhere. Figures were read from each tool's own pages in December 2026.",
+      "body": "The difference from other detectors is structural, not a slogan. Most AI checkers meter their free tier, because their scanning runs on their servers and every scan costs them money — so they ask you to register and to upload the text. This detector runs on your machine instead, so there is nothing to meter: no account, no character cap, and no text or file ever sent anywhere.",
       "items": [
         {
           "title": "The full result, every time",
@@ -33,7 +33,12 @@
           "title": "No upload of your text or files",
           "body": "Pasted text and PDF, DOCX or TXT files are opened where they sit, in your browser. No server receives the text, the file, or even the file's name."
         }
-      ],
+      ]
+    },
+    {
+      "id": "free-caps-comparison",
+      "title": "Free caps at other tools",
+      "body": "Figures were read from each tool's own pages in December 2026.",
       "table": {
         "caption": "Free-tier limits, as stated on each tool's own site",
         "columns": [
@@ -113,7 +118,7 @@
       ]
     },
     {
-      "id": "in-browser-detection",
+      "id": "how-it-runs-locally",
       "title": "What checking inside your browser means",
       "body": "\"Runs in your browser\" is a claim about where the computation happens and what records exist — and that decides who can ever see your text.",
       "items": [
@@ -132,7 +137,7 @@
       ]
     },
     {
-      "id": "false-flag-risk",
+      "id": "limits",
       "title": "False-flag risk: when not to trust a single score",
       "body": "Every AI checker estimates; none of them proves anything. These limits apply to the score you get here, and the sections below cover the situations where false flags are most common.",
       "items": [

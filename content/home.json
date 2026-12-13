@@ -348,7 +348,7 @@
     },
     {
       "question": "Do paid plans give more accurate detection?",
-      "answer": "No, and we say so plainly: free and paid checks run the same on-device model, so the scores are identical. Paid plans add saved documents, flagged-up PDF report downloads, batch file checking and shareable report links — what you take away from a check, not a better score."
+      "answer": "No, and we say so plainly: free and paid checks run the same on-device model, so the scores are identical."
     },
     {
       "question": "Does a low score prove the text is human-written?",
@@ -412,7 +412,7 @@
             "name": "Do paid plans give more accurate detection?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Free and paid checks run the same on-device model, so the scores are identical. Paid plans add saved documents, PDF report downloads, batch checking and shareable report links."
+              "text": "No. Free and paid checks run the same on-device model, so the scores are identical."
             }
           },
           {

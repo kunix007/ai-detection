@@ -7,7 +7,7 @@ import { PageSections, type SectionFigure } from "./PageSections";
 import { RichText } from "./RichText";
 
 const figures: Record<string, SectionFigure> = {
-  "in-browser-detection": {
+  "how-it-runs-locally": {
     src: "/images/laptop-evening.png",
     alt: "An open laptop on a wooden table in dim evening light, a printed magazine lying beside it.",
     caption:
