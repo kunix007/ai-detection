@@ -104,7 +104,7 @@
         },
         {
           "title": "The text is extracted on your device",
-          "body": "Words are pulled out of the file in your browser, including multi-page PDFs. No server receives the file, a copy of it, or its name."
+          "body": "Words are pulled out of the file in your browser, including multi-page PDFs. One limit to know: a scanned page saved as an image-only PDF has no text layer to read, so it cannot be scored — paste or type the words instead."
         },
         {
           "title": "You read the result, sentence by sentence",

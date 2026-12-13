@@ -226,13 +226,11 @@ export function PricingPage({ content, config }: { content: PageContent; config:
           </div>
         </section>
         {lastModified ? (
-          <div className="page-inner">
-            <p className="ss-hint">
-              <time dateTime={lastModified}>
-                {formatMessage(t.lastUpdated, { date: formatLastUpdated(lastModified, config.language) })}
-              </time>
-            </p>
-          </div>
+          <p className="ss-hint" style={{ marginTop: 18 }}>
+            <time dateTime={lastModified}>
+              {formatMessage(t.lastUpdated, { date: formatLastUpdated(lastModified, config.language) })}
+            </time>
+          </p>
         ) : null}
       </main>
       <SiteFooter config={config} />

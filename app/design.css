@@ -883,8 +883,8 @@ main {
 }
 .copy-section {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  gap: 16px 48px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   align-items: start;
 }
 .copy-section:first-child h2 {
@@ -1294,13 +1294,7 @@ main {
   margin-top: 18px;
 }
 .legal-page .copy-section {
-  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
-  gap: 12px 40px;
-}
-@media (max-width: 860px) {
-  .legal-page .copy-section {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  gap: 12px;
 }
 
 /* ---------- footer ---------- */

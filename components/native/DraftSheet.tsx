@@ -175,11 +175,12 @@ export function DraftSheet({
   const body = (
     <>
       <p className="sheet-kicker">{t.privacyLine}</p>
-      <label className="draft-label" htmlFor={`${toolId}-text`}>
+      <p className="draft-label" id={`${toolId}-text-label`}>
         {t.draftLabel}
-      </label>
+      </p>
       <textarea
         id={`${toolId}-text`}
+        aria-labelledby={`${toolId}-text-label`}
         data-tool-input="text"
         value={text}
         placeholder={t.draftPlaceholder}
