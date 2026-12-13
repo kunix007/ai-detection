@@ -466,6 +466,41 @@ main {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+.sheet-options {
+  margin-top: 8px;
+}
+.sheet-options summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--rose-ink);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+  list-style: none;
+}
+.sheet-options summary::-webkit-details-marker {
+  display: none;
+}
+.sheet-options summary::before {
+  content: "▸";
+  margin-right: 8px;
+}
+.sheet-options[open] summary::before {
+  content: "▾";
+}
+.sheet-options[open] summary {
+  margin-bottom: 8px;
+}
+.sheet-options .control-row {
+  margin-top: 0;
+}
+.sheet-options-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
 .btn-outline {
   display: inline-flex;
   align-items: center;

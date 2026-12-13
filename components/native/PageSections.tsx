@@ -66,7 +66,7 @@ export function SectionContent({ section, figure }: { section: PageSection; figu
                   <span key={row.sourceUrl}>
                     {index > 0 ? ", " : ""}
                     <a href={row.sourceUrl} target="_blank" rel="noreferrer noopener">
-                      {row.cells[0]}
+                      {row.cells[0].replace(/^\s*\[([^\]]+)\]\([^)]*\)\s*$/, "$1")}
                     </a>
                   </span>
                 ))}

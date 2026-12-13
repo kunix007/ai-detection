@@ -227,47 +227,53 @@ export function DraftSheet({
           {fileName && !reading ? <span className="file-name">{formatMessage(t.fileChosen, { name: fileName })}</span> : null}
         </div>
       ) : null}
-      <div className="control-row">
-        <label className="threshold" htmlFor={`${toolId}-threshold`}>
-          {t.thresholdLabel}
-          <input
-            id={`${toolId}-threshold`}
-            type="range"
-            min={50}
-            max={90}
-            value={threshold}
-            onChange={(event) => setThreshold(Number(event.target.value))}
-          />
-          <output htmlFor={`${toolId}-threshold`}>{formatMessage(t.thresholdValue, { value: threshold })}</output>
-        </label>
-        <button
-          type="button"
-          className="text-action"
-          data-action="sample"
-          data-shipsite-example="sample-text"
-          onClick={() => {
-            setText(sample);
-            setError("");
-            setResult(null);
-          }}
-        >
-          {t.sampleAction}
-        </button>
-        <button
-          type="button"
-          className="btn-outline"
-          data-action="clear"
-          onClick={() => {
-            setText("");
-            setResult(null);
-            setError("");
-            setFileName("");
-            runAfterFileRef.current = false;
-          }}
-        >
-          {t.clearAction}
-        </button>
-      </div>
+      <details className="sheet-options">
+        <summary>{t.optionsToggle}</summary>
+        <div className="control-row">
+          <label className="threshold" htmlFor={`${toolId}-threshold`}>
+            {t.thresholdLabel}
+            <input
+              id={`${toolId}-threshold`}
+              type="range"
+              min={50}
+              max={90}
+              value={threshold}
+              onChange={(event) => setThreshold(Number(event.target.value))}
+            />
+            <output htmlFor={`${toolId}-threshold`}>{formatMessage(t.thresholdValue, { value: threshold })}</output>
+          </label>
+          <button
+            type="button"
+            className="text-action"
+            data-action="sample"
+            data-shipsite-example="sample-text"
+            onClick={() => {
+              setText(sample);
+              setError("");
+              setResult(null);
+            }}
+          >
+            {t.sampleAction}
+          </button>
+          <button
+            type="button"
+            className="btn-outline"
+            data-action="clear"
+            onClick={() => {
+              setText("");
+              setResult(null);
+              setError("");
+              setFileName("");
+              runAfterFileRef.current = false;
+            }}
+          >
+            {t.clearAction}
+          </button>
+          <p className="sheet-options-note">
+            <a href="#how-a-sentence-is-scored">{t.methodLink}</a>
+          </p>
+        </div>
+      </details>
       <p className="sheet-credit" data-shipsite-example-credit>
         {t.sampleCredit}
       </p>
@@ -325,9 +331,6 @@ export function DraftSheet({
           </div>
           <p className="uncertain-line">{t.uncertainLine}</p>
           <p className="false-positive">{t.falsePositiveLine}</p>
-          <p>
-            <a href="#how-a-sentence-is-scored">{t.methodLink}</a>
-          </p>
           {downloadUrl ? (
             <a className="text-action" href={downloadUrl} download="draft-marks.txt" data-action="download">
               {t.downloadMarks}

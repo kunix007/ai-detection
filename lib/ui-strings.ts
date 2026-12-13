@@ -64,6 +64,7 @@ const primary = {
   falsePositiveLine: "A detector can mark fluent non-native English as machine-like. Read the mark, then decide.",
   downloadMarks: "Download marks",
   checkAgain: "Check another draft",
+  optionsToggle: "Adjust the check — flag threshold, sample text, clear",
   characterCount: "{count} characters",
   sentenceCount: "{count} sentences",
   comingSoon: "Coming soon",
