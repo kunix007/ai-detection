@@ -30,31 +30,50 @@ export function SectionContent({ section, figure }: { section: PageSection; figu
         </ul>
       ) : null}
       {section.table ? (
-        <div className="table-scroll">
-          <table>
-            {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-            <thead>
-              <tr>
-                {section.table.columns.map((column) => (
-                  <th key={column} scope="col">
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {section.table.rows.map((row) => (
-                <tr key={row.cells.join("|")}>
-                  {row.cells.map((cell) => (
-                    <td key={cell}>
-                      <RichText as="span" text={cell} />
-                    </td>
+        <>
+          <div className="table-scroll">
+            <table>
+              {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+              <thead>
+                <tr>
+                  {section.table.columns.map((column) => (
+                    <th key={column} scope="col">
+                      {column}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {section.table.rows.map((row) => (
+                  <tr key={row.cells.join("|")}>
+                    {row.cells.map((cell) => (
+                      <td key={cell}>
+                        <RichText as="span" text={cell} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {(() => {
+            const sourceRows = section.table.rows.filter((row) => row.sourceUrl);
+            if (!sourceRows.length) return null;
+            return (
+              <p className="table-sources">
+                Sources:{" "}
+                {sourceRows.map((row, index) => (
+                  <span key={row.sourceUrl}>
+                    {index > 0 ? ", " : ""}
+                    <a href={row.sourceUrl} target="_blank" rel="noreferrer noopener">
+                      {row.cells[0]}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            );
+          })()}
+        </>
       ) : null}
       {figure ? (
         <figure className="section-figure">

@@ -939,6 +939,16 @@ main {
   font-weight: 600;
   color: var(--ink);
 }
+.table-sources {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.table-sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 .faq-list {
   margin: 0;
