@@ -171,12 +171,6 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                     {comparison.body ? <RichText text={comparison.body} /> : null}
                     {comparison.table ? (
                       <>
-                        <p className="table-checked">
-                          Checked{" "}
-                          <time dateTime={comparison.table.lastCheckedAt}>
-                            {comparison.table.lastCheckedAt}
-                          </time>
-                        </p>
                         <div className="table-scroll">
                           <table>
                             {comparison.table.caption ? <caption>{comparison.table.caption}</caption> : null}

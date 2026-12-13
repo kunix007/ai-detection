@@ -924,6 +924,10 @@ main {
   vertical-align: top;
   border-bottom: 1px solid var(--paper-line);
 }
+.table-scroll th:first-child,
+.table-scroll td:first-child {
+  min-inline-size: 10rem;
+}
 .table-scroll thead th {
   font-family: var(--font-sans);
   font-size: 14px;

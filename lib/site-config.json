@@ -47,8 +47,8 @@
     {
       "path": "/free-ai-detector/",
       "contentKey": "free-ai-detector",
-      "title": "Free AI Detector — No Sign-Up, No Cap | AI Detection",
-      "description": "Check text or a PDF, DOCX or TXT file for AI writing with a free AI detector that runs in your browser. No sign-up, no character cap, nothing uploaded.",
+      "title": "免费 AI 检测器 - 免注册 · 不上传 · 浏览器内运行",
+      "description": "在浏览器里直接检测文本是否由 AI 生成:免注册、不上传文件,结果当场给出。适合学生自查与老师初查。",
       "index": true,
       "canonical": "/free-ai-detector/",
       "navLabel": "Free AI Detector",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:b62d4cffcd126218c9e0182ffd17bd62d5d33442cc1bafbb559b44523917b5df",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/pricing/",

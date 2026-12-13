@@ -1,6 +1,6 @@
-import type { SiteConfig } from "../../lib/site-config";
+import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { formatLastUpdated, formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DraftSheet } from "./DraftSheet";
 import { PageSections, type SectionFigure } from "./PageSections";
@@ -15,8 +15,9 @@ const figures: Record<string, SectionFigure> = {
   },
 };
 
-export function FreeAiDetectorPage({ config, content }: { config: SiteConfig; content: PageContent }) {
+export function FreeAiDetectorPage({ route, config, content }: { route: Route; config: SiteConfig; content: PageContent }) {
   const t = uiStringsFor(config.language);
+  const lastModified = route.lastModified;
   return (
     <>
       <SiteHeader config={config} currentPath="/free-ai-detector/" />
@@ -34,6 +35,13 @@ export function FreeAiDetectorPage({ config, content }: { config: SiteConfig; co
           </div>
         </section>
         <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} figures={figures} />
+        {lastModified ? (
+          <div className="page-inner">
+            <p className="ss-hint">
+              <time dateTime={lastModified}>{formatMessage(t.lastUpdated, { date: formatLastUpdated(lastModified, config.language) })}</time>
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
