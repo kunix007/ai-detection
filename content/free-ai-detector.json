@@ -1,58 +1,39 @@
 {
   "title": "Free AI Detector - No Sign-Up · No Upload · Runs in Your Browser",
-  "description": "Check in your browser whether text was written by AI: no sign-up, no file uploads, results on the spot. Built for students checking their own drafts and teachers doing a first pass.",
+  "description": "Check in your browser whether text was written by AI: no sign-up, no uploads, results on the spot. Made for students' drafts and teachers' first passes.",
   "h1": "Free AI detector, no sign-up",
-  "heroText": "This free AI detector scores your text on your device and shows one overall AI-probability percentage plus each sentence it flags. Paste text or upload a PDF, DOCX or TXT file — it never leaves your computer, and there is no sign-up and no character cap. Want saved documents, PDF exports and batch scans? [See what Pro adds](/pricing/).",
-  "ctas": [
-    {
-      "label": "See what Pro adds",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "heroText": "This free AI detector scores your text on your device and shows one overall AI-probability percentage plus each sentence it flags. Paste text or upload a PDF, DOCX or TXT file — it never leaves your computer, and there is no sign-up and no character cap. Paste your draft into the detector above and check it for AI traces right on this page: no sign-up, no upload, nothing ever sent anywhere.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-free-means",
-      "title": "What free means here",
-      "body": "Free is the whole scan, not a sample of it. You get the same result a paying user gets from a single check, and the limits below are honest ones.",
+      "id": "detector-first-screen",
+      "title": "The detector sits on the first screen",
+      "body": "Nothing stands between you and the tool. The free AI detector is the first thing on this page, above every section of explanation, because checking your text is the whole job of the page.",
+      "items": [
+        {
+          "title": "Start here, not behind a form",
+          "body": "The paste box is the first thing on the page. There is no sign-up screen, no email capture and no trial timer between you and a score: paste, run, and the sentence flags appear on the spot."
+        },
+        {
+          "title": "The explanations come below the tool, not above it",
+          "body": "Read the sections underneath after you have run a check — they explain what the percentage means and where detectors misjudge, which lands better once you have your own result in front of you."
+        }
+      ]
+    },
+    {
+      "id": "no-signup-no-upload",
+      "title": "No sign-up and no upload: what makes this different",
+      "body": "The difference from other detectors is structural, not a slogan. Most AI checkers meter their free tier, because their scanning runs on their servers and every scan costs them money — so they ask you to register and to upload the text. This detector runs on your machine instead, so there is nothing to meter: no account, no character cap, and no text or file ever sent anywhere. Figures were read from each tool's own pages in December 2026.",
       "items": [
         {
           "title": "The full result, every time",
           "body": "One overall AI-probability percentage for the whole text, then each sentence the model flags with its own score. Nothing is held back behind a paywall on this page."
         },
         {
-          "title": "No account, no cap",
-          "body": "You do not sign in, and the free AI detector on this page has no character limit or daily quota, because the work happens on your machine and costs the site nothing per scan."
-        },
-        {
-          "title": "What a paid plan adds",
-          "body": "Pro and Studio add things a local scan cannot do alone: documents saved to your account, downloadable PDF reports and checking several files in one pass. Pricing and limits live on the plans page."
+          "title": "No upload of your text or files",
+          "body": "Pasted text and PDF, DOCX or TXT files are opened where they sit, in your browser. No server receives the text, the file, or even the file's name."
         }
-      ]
-    },
-    {
-      "id": "how-it-runs-locally",
-      "title": "How it runs in your browser",
-      "body": "The check is a document upload that never becomes an upload. Here is the path your text takes.",
-      "steps": [
-        {
-          "title": "You paste or drop a file",
-          "body": "Paste text, or add a PDF, DOCX or TXT file. The document upload stays in your browser: the file is opened where it sits, on your device."
-        },
-        {
-          "title": "The text is extracted on your device",
-          "body": "Words are pulled out of the file in your browser, including multi-page PDFs. No server receives the file, a copy of it, or its name."
-        },
-        {
-          "title": "The classifier scores it",
-          "body": "An on-device model reads the sentences and gives each one a probability score, then combines them into the overall percentage. When it finishes, nothing was ever sent anywhere — [the privacy page](/privacy/) lists the only exceptions, such as a contact message you send yourself."
-        }
-      ]
-    },
-    {
-      "id": "free-caps-comparison",
-      "title": "Free caps at other tools",
-      "body": "Most AI checkers meter their free tier, because their scanning runs on their servers and every scan costs them money. This one does not have that constraint, so the comparison looks like this. Figures were read from each tool's own pages in December 2026.",
+      ],
       "table": {
         "caption": "Free-tier limits, as stated on each tool's own site",
         "columns": [
@@ -113,9 +94,47 @@
       }
     },
     {
-      "id": "limits",
-      "title": "Limits to know before you rely on a score",
-      "body": "Every AI checker estimates; none of them proves anything. These limits apply to the score you get here.",
+      "id": "three-steps",
+      "title": "Three steps: paste, run, read the result",
+      "body": "Three moves, and every one of them happens on this page. Here is the path your text takes.",
+      "steps": [
+        {
+          "title": "You paste or drop a file",
+          "body": "Paste text, or add a PDF, DOCX or TXT file. The document upload stays in your browser: the file is opened where it sits, on your device."
+        },
+        {
+          "title": "The text is extracted on your device",
+          "body": "Words are pulled out of the file in your browser, including multi-page PDFs. No server receives the file, a copy of it, or its name."
+        },
+        {
+          "title": "You read the result, sentence by sentence",
+          "body": "An on-device model gives each sentence a probability score and combines them into the overall percentage. You read the flags against your own text, and nothing was ever sent anywhere — [the privacy page](/privacy/) lists the only exceptions, such as a contact message you send yourself."
+        }
+      ]
+    },
+    {
+      "id": "in-browser-detection",
+      "title": "What checking inside your browser means",
+      "body": "\"Runs in your browser\" is a claim about where the computation happens and what records exist — and that decides who can ever see your text.",
+      "items": [
+        {
+          "title": "The classifier travels with the page",
+          "body": "The scoring model is code and data your browser downloads with the page and runs locally on every check. There is no server call during a scan, so the check still works even if your connection drops after the page has loaded."
+        },
+        {
+          "title": "No copy is left behind",
+          "body": "Because the text is never sent, there is no server log, no stored document and no dataset built from your writing, and there is no account holding a history of your checks. Close the tab and nothing of your text remains on this end."
+        },
+        {
+          "title": "Why that matters for an unfinished draft",
+          "body": "A draft is the most private writing there is. In-browser detection is what lets you check it, sentence by sentence, before it is finished and without it ever leaving your device."
+        }
+      ]
+    },
+    {
+      "id": "false-flag-risk",
+      "title": "False-flag risk: when not to trust a single score",
+      "body": "Every AI checker estimates; none of them proves anything. These limits apply to the score you get here, and the sections below cover the situations where false flags are most common.",
       "items": [
         {
           "title": "A score is a probability, not a verdict",

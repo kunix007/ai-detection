@@ -90,13 +90,127 @@
       ]
     },
     {
+      "id": "how-detection-works",
+      "title": "What the detector reads: how it makes its guess",
+      "body": "How does AI detection work? The classifier behind the score was trained on a very large collection of writing, some produced by people and some by large language models. From that training it learned which statistical patterns separate the two, and on a check it reads your text sentence by sentence and scores each one for resemblance to machine-written English.",
+      "items": [
+        {
+          "title": "Predictability",
+          "body": "Language models tend to pick likely words, sentence after sentence. Text where every next word is easy to guess scores higher; concrete detail, surprise and irregular rhythm score lower."
+        },
+        {
+          "title": "Uniformity",
+          "body": "Generated prose often holds a steady rhythm: similar sentence lengths, similar paragraph shapes. Human writing swings more, and the classifier reads that swing as a human signal."
+        },
+        {
+          "title": "Word choice and stock phrases",
+          "body": "Transitions like \"moreover\" and hedges like \"it is important to note\" appear in classrooms and chatbots alike — which is exactly why formulaic writing is the hard case in the next section."
+        },
+        {
+          "title": "English, one sentence at a time",
+          "body": "The model is trained on English, so the score you see is an English-language estimate — and it is given per sentence, which is why the result lists individual flags instead of one bare number."
+        }
+      ]
+    },
+    {
+      "id": "false-positive-cases",
+      "title": "Where it misjudges: non-native writing, formulaic English, rewrites and translation",
+      "body": "How accurate is AI detection? The honest answer is that AI detection false positives cluster in predictable kinds of writing. The most cited evidence comes from a Stanford study: GPT detectors classified more than half of TOEFL essays written by non-native speakers as AI-generated, while essays by US eighth-graders largely passed ([Liang et al., 2023](https://arxiv.org/abs/2304.02819)). Carefully structured, low-idiom English simply reads as machine-like to any detector.",
+      "items": [
+        {
+          "title": "Non-native academic English",
+          "body": "Writing courses teach a structured, hedged register that language models imitate, so the same features that earn marks also raise detector scores. This bias is measured, not anecdotal."
+        },
+        {
+          "title": "Formulaic writing",
+          "body": "Cover letters, documentation, form letters and five-paragraph essays are template-shaped, and templates are what generated text looks like statistically."
+        },
+        {
+          "title": "Rewrites and translations",
+          "body": "Text heavily rewritten from an AI draft, or machine-translated, lands somewhere in the middle where no detector can decide honestly."
+        },
+        {
+          "title": "AI detector accuracy is corpus-dependent",
+          "body": "Accuracy figures are measured on whatever corpus the maker chose. On the kinds of writing above, published false-positive rates run high enough that no percentage should decide on its own."
+        }
+      ]
+    },
+    {
+      "id": "school-pilots",
+      "title": "Schools ran their own pilots: too many false flags to use it",
+      "body": "When universities measured detectors against their own students' writing, several concluded the error rate was too high to act on. Vanderbilt University switched on Turnitin's AI-writing indicator in spring 2023, then turned it off that August, citing concerns about the Turnitin false positives it produced. Other institutions issued guidance telling staff never to treat a detector score as evidence on its own. The turnitin false positive problem is not a rumour from students; it is why large institutions switched the feature off.",
+      "items": [
+        {
+          "title": "Are AI detectors reliable enough for a grade?",
+          "body": "The universities that tested them concluded: not on their own. That is the same reading this site gives its own score — a prompt to look, never a verdict."
+        },
+        {
+          "title": "What the pilots measured",
+          "body": "False positives concentrate in exactly the writing schools see most — non-native writers' essays and formulaic prose — so an error rate that looks small in a lab becomes a large one in a classroom."
+        }
+      ]
+    },
+    {
+      "id": "watched-writing-cases",
+      "title": "Flagged as AI while the teacher watched the student write",
+      "body": "The clearest false positives are the ones caught in the open. In May 2023, an instructor at Texas A&M University–Commerce ran his class's essays through ChatGPT and threatened to fail everyone it called AI-written; students cleared themselves by showing their Google Docs edit histories — the record of the writing actually happening. Cases like that one are why every recommendation on this page points at drafts and version history: the process record settles what a percentage cannot.",
+      "items": [
+        {
+          "title": "What these cases have in common",
+          "body": "A score was treated as proof, and only the writing process could disprove it. Where the student had kept drafts, they won. That is the whole lesson for anyone handing in checked work."
+        }
+      ]
+    },
+    {
+      "id": "what-a-false-flag-costs",
+      "title": "What one false flag can set off: grades, scholarships, visas",
+      "body": "A false positive is not an awkward mistake that fades quietly. It can enter processes with consequences that outlast the term, which is why the way you use a detector matters more than the number it prints.",
+      "items": [
+        {
+          "title": "Grades and conduct records",
+          "body": "A score treated as evidence can lower a grade or open an academic-integrity case that follows a student's file long after the course ends."
+        },
+        {
+          "title": "Scholarships",
+          "body": "Integrity findings can put merit scholarships and financial aid at risk — money lost over what is, in the end, a statistical estimate."
+        },
+        {
+          "title": "Visas",
+          "body": "For international students, a conduct finding can surface in records that immigration processes read, so a wrong flag carries a heavier cost than any grade."
+        }
+      ]
+    },
+    {
+      "id": "use-it-safely",
+      "title": "How to use it safely: read the flags sentence by sentence, then compare against your writing process",
+      "body": "Used as a prompt to look, the detector is genuinely useful; used as a verdict, it is dangerous. So once you finish the limits section above, do exactly what it suggests: [check a passage of your own writing with the detector at the top of this page](#draft-check), and work through the result in four moves.",
+      "steps": [
+        {
+          "title": "Check text whose history you know",
+          "body": "Paste a passage where you can later verify every claim against your own drafts and notes."
+        },
+        {
+          "title": "Read the flags sentence by sentence",
+          "body": "For each flag, ask: is this formula, quotation or boilerplate — or a passage I cannot account for?"
+        },
+        {
+          "title": "Compare against your writing process",
+          "body": "Open the drafts, outline or version history. Where a flag sits in a passage your process records cover, the record wins and the score loses."
+        },
+        {
+          "title": "Act only on what you can explain",
+          "body": "Rewrite formulaic scaffolding if you want a cleaner read, and keep the process records either way. That is the whole method."
+        }
+      ]
+    },
+    {
       "id": "why-free",
       "title": "Why the check is free when others cap it",
       "body": "Most detectors give you a taste and stop you at a character limit before you have an answer. This one doesn't have that cost problem: the classifier runs on your machine, so every check costs the site nothing and there is nothing to ration. Here is what the same free check looks like elsewhere, as shown on their own pricing pages:",
       "items": [
         {
           "title": "What paying adds",
-          "body": "The score is the same on every plan: paid plans add what you take away — saved scans you can reopen, flagged-up PDF reports, checking several files at once, and shareable report links. The full list is on the pricing page."
+          "body": "Paid plans add what you take away — saved scans you can reopen, flagged-up PDF reports, checking several files at once, and shareable report links. The full list is on the pricing page."
         }
       ],
       "table": {
