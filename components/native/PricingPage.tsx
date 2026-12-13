@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import type { PageContent, PageSection } from "../../lib/content";
-import type { SiteConfig } from "../../lib/site-config";
+import { normalizeRoutePath, type SiteConfig } from "../../lib/site-config";
+import { formatLastUpdated, formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PageFaq, SectionContent } from "./PageSections";
 import { RichText } from "./RichText";
@@ -70,6 +71,8 @@ function Card({
 
 export function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const [billing, setBilling] = useState<"month" | "year">("month");
+  const t = uiStringsFor(config.language);
+  const lastModified = config.routes.find((route) => normalizeRoutePath(route.path) === "/pricing")?.lastModified;
   const copy = planCopyById(content);
   const comparison = content.sections.find((section) => section.id === "comparison");
   const rest = content.sections.filter((section) => section.id !== "plans" && section.id !== "comparison");
@@ -222,6 +225,15 @@ export function PricingPage({ content, config }: { content: PageContent; config:
             </div>
           </div>
         </section>
+        {lastModified ? (
+          <div className="page-inner">
+            <p className="ss-hint">
+              <time dateTime={lastModified}>
+                {formatMessage(t.lastUpdated, { date: formatLastUpdated(lastModified, config.language) })}
+              </time>
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

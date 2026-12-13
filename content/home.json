@@ -23,19 +23,19 @@
       "steps": [
         {
           "title": "Paste or upload",
-          "body": "Drop your text into the box, or upload a PDF, DOCX or TXT file. The text is extracted from the file on your own device, so the document itself never leaves it."
+          "body": "Drop your text into the box above, or add a file — the extraction happens on your own device, so nothing leaves it."
         },
         {
           "title": "The check runs in your browser",
-          "body": "An on-device classifier reads the wording and patterns of the text and judges how closely each sentence matches writing that AI models tend to produce. No server is involved, which is why there is no queue and no waiting for someone else's computer."
+          "body": "An on-device classifier judges how closely each sentence matches writing that AI models tend to produce — no server, so no queue."
         },
         {
           "title": "Read the score",
-          "body": "You get one overall AI-probability percentage for the whole text, plus a list of the individual sentences that scored highest. The overall number tells you the general picture; the flagged sentences tell you where it comes from."
+          "body": "One overall AI-probability percentage for the whole text, plus the individual sentences that scored highest."
         },
         {
           "title": "Decide what to change",
-          "body": "Rewrite the sentences that stand out, then run the check again. Repeating this on a draft takes seconds, so you can use it as the last step before you submit rather than a one-off test."
+          "body": "Rewrite the sentences that stand out and check again — seconds per pass, so it fits as the last step before you submit."
         }
       ]
     },
