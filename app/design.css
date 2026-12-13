@@ -950,6 +950,27 @@ main {
   .section-body .step-list > li {
     margin-top: 0;
   }
+  /* Fact lists become ruled rows: the bold title holds a fixed label column on
+     the left, the body sits beside it, so each long item scans from its anchor
+     instead of reading as one wall of text. */
+  .section-body .fact-list > li {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+    gap: 4px 28px;
+    align-items: baseline;
+    border-top: 1px solid var(--paper-line);
+    padding: 10px 0;
+    margin-top: 0;
+  }
+  .section-body .fact-list > li:last-child {
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .section-body .fact-list > li h3 {
+    margin: 0;
+  }
+  .section-body .fact-list > li p {
+    margin: 0;
+  }
 }
 
 .table-scroll {
