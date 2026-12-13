@@ -72,7 +72,7 @@ function Card({
 export function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const [billing, setBilling] = useState<"month" | "year">("month");
   const t = uiStringsFor(config.language);
-  const lastModified = config.routes.find((route) => normalizeRoutePath(route.path) === "/pricing/")?.lastModified;
+  const lastModified = config.routes.find((route) => normalizeRoutePath(route.path) === "/pricing")?.lastModified;
   const copy = planCopyById(content);
   const comparison = content.sections.find((section) => section.id === "comparison");
   const rest = content.sections.filter((section) => section.id !== "plans" && section.id !== "comparison");
