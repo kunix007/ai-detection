@@ -902,11 +902,18 @@ main {
   color: var(--ink);
 }
 .section-body {
-  max-width: 72ch;
   color: var(--ink-muted);
   font-size: 16.5px;
   line-height: 1.65;
   min-width: 0;
+}
+/* Prose keeps the ~72ch reading measure; blocks that fill the section (step
+   grids, tables, figures) span the full column so a copy section never ends
+   in an accidental empty half column beside a short heading. */
+.section-body > :where(p, div),
+.section-body .fact-list,
+.section-body .section-figure {
+  max-width: 72ch;
 }
 .section-body > * + * {
   margin-top: 12px;
@@ -931,6 +938,18 @@ main {
 }
 .section-body .step-list > li {
   margin-top: 14px;
+}
+/* Steps fill the section as a grid, so the section's content spans its whole
+   column instead of leaving an empty half beside the short heading. */
+@media (min-width: 861px) {
+  .section-body .step-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 14px 44px;
+  }
+  .section-body .step-list > li {
+    margin-top: 0;
+  }
 }
 
 .table-scroll {
