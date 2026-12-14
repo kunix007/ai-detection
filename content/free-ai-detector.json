@@ -27,7 +27,7 @@
       "items": [
         {
           "title": "The full result, every time",
-          "body": "One overall AI-probability percentage for the whole text, then each sentence the model flags with its own score. Nothing is held back behind a paywall on this page."
+          "body": "The result you see on the free tier is the complete one: nothing is held back behind a paywall on this page, and no run is metered or cut short."
         },
         {
           "title": "No upload of your text or files",
@@ -101,7 +101,7 @@
     {
       "id": "tune-the-check",
       "title": "Tune the check for this draft: threshold and sample text",
-      "body": "The free detector on this page runs entirely in your browser, and it adapts to the draft in front of you. Open the panel marked **Adjust the check** under the paste box and set the **Flag from** threshold: it decides how strongly a sentence must resemble AI output before the tool flags it. The default of 70% suits most drafts; drop it toward 50% for a cautious pass that surfaces more sentences to review, or raise it toward 90% when you only want the strongest matches. The same panel offers a sample text, so you can watch how the overall percentage and the sentence flags behave before you paste your own words. Then [run the check on this page](#draft-check): paste your text or add a PDF, DOCX or TXT file — it is opened where it sits and is never uploaded.",
+      "body": "The free detector on this page runs entirely in your browser, and it adapts to the draft in front of you. Open the panel marked **Adjust the check** under the paste box and set the **Flag from** threshold: it decides how strongly a sentence must resemble AI output before the tool flags it.\n\nThe default of 70% suits most drafts; drop it toward 50% for a cautious pass that surfaces more sentences to review, or raise it toward 90% when you only want the strongest matches. The same panel offers a sample text, so you can watch how the overall percentage and the sentence flags behave before you paste your own words.\n\nThen [run the check on this page](#draft-check): paste your text or add a PDF, DOCX or TXT file — it is opened where it sits and is never uploaded.",
       "items": [
         {
           "title": "What the threshold changes",
@@ -109,7 +109,7 @@
         },
         {
           "title": "Why sample text first",
-          "body": "One run on the sample shows the shape of the result — one overall percentage for the whole text, then each flagged sentence in the margin — so your first look at your own draft is a familiar view."
+          "body": "One run on the sample shows the shape of the result — the overall number and the flags in the margin — so your first look at your own draft is a familiar view."
         },
         {
           "title": "The image-only PDF exception",
@@ -121,96 +121,161 @@
       "id": "how-it-runs-locally",
       "title": "What checking inside your browser means",
       "body": "\"Runs in your browser\" is a claim about where the computation happens and what records exist — and that decides who can ever see your text.",
-      "items": [
-        {
-          "title": "The classifier travels with the page",
-          "body": "The scoring model is code and data your browser downloads with the page and runs locally on every check. There is no server call during a scan, so the check still works even if your connection drops after the page has loaded."
-        },
-        {
-          "title": "No copy is left behind",
-          "body": "Because the text is never sent, there is no server log, no stored document and no dataset built from your writing, and there is no account holding a history of your checks. Close the tab and nothing of your text remains on this end."
-        },
-        {
-          "title": "Why that matters for an unfinished draft",
-          "body": "A draft is the most private writing there is. In-browser detection is what lets you check it, sentence by sentence, before it is finished and without it ever leaving your device."
-        }
-      ]
+      "table": {
+        "caption": "What \"in your browser\" commits to",
+        "columns": [
+          "What happens",
+          "What that means for your text"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The classifier travels with the page",
+              "The scoring model is code and data your browser downloads with the page and runs locally on every check. There is no server call during a scan, so the check still works even if your connection drops after the page has loaded."
+            ]
+          },
+          {
+            "cells": [
+              "No copy is left behind",
+              "Because the text is never sent, there is no server log, no stored document and no dataset built from your writing, and there is no account holding a history of your checks. Close the tab and nothing of your text remains on this end."
+            ]
+          },
+          {
+            "cells": [
+              "Why that matters for an unfinished draft",
+              "A draft is the most private writing there is. In-browser detection is what lets you check it, sentence by sentence, before it is finished and without it ever leaving your device."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "limits",
       "title": "False-flag risk: when not to trust a single score",
       "body": "Every AI checker estimates; none of them proves anything. These limits apply to the score you get here, and the sections below cover the situations where false flags are most common.",
-      "items": [
-        {
-          "title": "A score is a probability, not a verdict",
-          "body": "The percentage says how strongly the writing pattern resembles AI output. It cannot tell you who or what wrote a sentence, and it is not evidence of misconduct on its own."
-        },
-        {
-          "title": "Short samples score less reliably",
-          "body": "A single sentence or a 30-word paragraph gives the model little to read. The overall percentage steadies as the text gets longer."
-        },
-        {
-          "title": "Edited and translated text blurs the line",
-          "body": "Text a person heavily rewrote from an AI draft, or that was machine-translated, can land anywhere. Treat a middle-range score as genuinely undecided."
-        }
-      ]
+      "table": {
+        "caption": "Limits every checker shares",
+        "columns": [
+          "Limit",
+          "What it means for the score"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A score is a probability, not a verdict",
+              "The percentage says how strongly the writing pattern resembles AI output. It cannot tell you who or what wrote a sentence, and it is not evidence of misconduct on its own."
+            ]
+          },
+          {
+            "cells": [
+              "Short samples score less reliably",
+              "A single sentence or a 30-word paragraph gives the model little to read. The overall percentage steadies as the text gets longer."
+            ]
+          },
+          {
+            "cells": [
+              "Edited and translated text blurs the line",
+              "Text a person heavily rewrote from an AI draft, or that was machine-translated, can land anywhere. Treat a middle-range score as genuinely undecided."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "before-you-submit",
       "title": "Before you submit: run the check yourself",
       "body": "Students hand in more checked writing than any other group, and an AI detector for students has exactly one honest use: to show you, while you can still change the draft, what a checker will flag. Run it on the text you are about to hand in, read the sentence flags, and treat what you find as a to-do list.",
-      "items": [
-        {
-          "title": "Check the version you will actually hand in",
-          "body": "Paste the final draft, not your notes, your outline or yesterday's version. The score moves between drafts, so a number from an early version tells you nothing about the file your instructor receives."
-        },
-        {
-          "title": "Read the sentence flags, not only the percentage",
-          "body": "The overall number says how the whole text reads; the flags say where. A 15% score with one flagged conclusion sentence is a different situation from a 15% spread evenly over pasted paragraphs, and only the sentence list shows you which one you have."
-        },
-        {
-          "title": "Fix flags while the deadline is still far",
-          "body": "Most flagged sentences are formulaic scaffolding you can rewrite in a minute. That rewrite is only available before submission, which is the whole case for checking early rather than the night before."
-        }
-      ]
+      "table": {
+        "caption": "Three moves before you hand work in",
+        "columns": [
+          "Move",
+          "Why it matters"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Check the version you will actually hand in",
+              "Paste the final draft, not your notes, your outline or yesterday's version. The score moves between drafts, so a number from an early version tells you nothing about the file your instructor receives."
+            ]
+          },
+          {
+            "cells": [
+              "Read the sentence flags, not only the percentage",
+              "The overall number says how the whole text reads; the flags say where. A 15% score with one flagged conclusion sentence is a different situation from a 15% spread evenly over pasted paragraphs, and only the sentence list shows you which one you have."
+            ]
+          },
+          {
+            "cells": [
+              "Fix flags while the deadline is still far",
+              "Most flagged sentences are formulaic scaffolding you can rewrite in a minute. That rewrite is only available before submission, which is the whole case for checking early rather than the night before."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "night-before-routine",
       "title": "Your night-before routine: paste, flag, rewrite, re-run",
       "body": "The night before submission is exactly when the detector above earns its keep: a free pass over the finished draft, run on your own machine before anyone else reads it. The routine is the four moves in the heading. Paste the final text into [the detector at the top of this page](#draft-check) — or add the DOCX, PDF or TXT file you will actually submit; it opens in your browser and is never uploaded. Read one overall percentage for the whole draft, then walk the sentence flags in the margin. Rewrite what deserves it, and re-run the check on the edited text to confirm the flags on your own sentences are gone.",
-      "items": [
-        {
-          "title": "Keep each pass small",
-          "body": "Rewrite only the flagged sentences, then re-check. A whole-draft rewrite makes the second score impossible to compare against the first; small passes show exactly which edit removed which flag."
-        },
-        {
-          "title": "Re-run, don't re-read",
-          "body": "The first run tells you where; the second tells you whether the rewrite worked. Scores move between versions, so only a re-run on the edited text confirms a flag is gone."
-        },
-        {
-          "title": "Leave room for one more pass",
-          "body": "A flag found at midnight can still be fixed; a flag found after submission cannot. The check itself takes seconds — the model runs in the browser tab, with no upload and no queue — so the routine fits before the deadline."
-        }
-      ]
+      "table": {
+        "caption": "Habits that keep the night-before check honest",
+        "columns": [
+          "Habit",
+          "Why it keeps the check honest"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Keep each pass small",
+              "Rewrite only the flagged sentences, then re-check. A whole-draft rewrite makes the second score impossible to compare against the first; small passes show exactly which edit removed which flag."
+            ]
+          },
+          {
+            "cells": [
+              "Re-run, don't re-read",
+              "The first run tells you where; the second tells you whether the rewrite worked. Scores move between versions, so only a re-run on the edited text confirms a flag is gone."
+            ]
+          },
+          {
+            "cells": [
+              "Leave room for one more pass",
+              "A flag found at midnight can still be fixed; a flag found after submission cannot. The check itself takes seconds — the model runs in the browser tab, with no upload and no queue — so the routine fits before the deadline."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "your-own-flags",
       "title": "Your own flags: which sentences to rewrite first",
       "body": "The flags in the margin are the detector's shortlist: sentences whose pattern most resembles machine output, each with its own score, from the same run that produced the overall percentage. No flag is an accusation and nothing on this page lowers a grade — the list is a triage order for your editing. [Read your flags in the result above](#draft-check) and sort them into these groups before touching anything.",
-      "items": [
-        {
-          "title": "Flags on quotations and citations: leave them",
-          "body": "Quoted source text, reference-list entries and standard definitions repeat stock phrasing, so they flag even when they are exactly right. Confirm the sentence is a quotation or citation and move on — changing one to lower a score would be the only real mistake on the list."
-        },
-        {
-          "title": "Flags on your argument sentences: first in line",
-          "body": "A flag on a sentence carrying your own reasoning matters more than one on a transition, because that sentence is what a grader reads as your thinking. Give it the first rewrite, in your own words and in a shape you chose."
-        },
-        {
-          "title": "Flags on connective tissue: batch them",
-          "body": "Transitions, hedges and filler phrases that carry no meaning of their own can be rewritten in one pass at the end. They are cheap edits, and the re-run shows their scores falling together."
-        }
-      ]
+      "table": {
+        "caption": "The triage order for your flags",
+        "columns": [
+          "Flag on",
+          "What to do first"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Flags on quotations and citations: leave them",
+              "Quoted source text, reference-list entries and standard definitions repeat stock phrasing, so they flag even when they are exactly right. Confirm the sentence is a quotation or citation and move on — changing one to lower a score would be the only real mistake on the list."
+            ]
+          },
+          {
+            "cells": [
+              "Flags on your argument sentences: first in line",
+              "A flag on a sentence carrying your own reasoning matters more than one on a transition, because that sentence is what a grader reads as your thinking. Give it the first rewrite, in your own words and in a shape you chose."
+            ]
+          },
+          {
+            "cells": [
+              "Flags on connective tissue: batch them",
+              "Transitions, hedges and filler phrases that carry no meaning of their own can be rewritten in one pass at the end. They are cheap edits, and the re-run shows their scores falling together."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "second-language",
@@ -231,93 +296,153 @@
       "id": "lower-false-flag",
       "title": "Lower a false flag: quotes, citations, drafts, version history",
       "body": "When the flags land on writing you know is yours, the fix is editing plus evidence. Work through them in this order.",
-      "steps": [
-        {
-          "title": "Separate quotes and citations from your own prose",
-          "body": "Quoted material, reference-list entries and citations repeat stock phrasing, so they can flag. Confirm the flagged sentence is yours before you touch it; changing a quotation to lower a score is the one edit that would be a real problem."
-        },
-        {
-          "title": "Rewrite the formulaic scaffolding",
-          "body": "Openings like \"In today's fast-paced world\", fillers like \"It is important to note that\" and closings like \"In conclusion\" are patterns humans and models both reach for. Delete them or say the same thing in your own words — usually shorter."
-        },
-        {
-          "title": "Break up uniform rhythm",
-          "body": "A paragraph of same-length declarative sentences is the strongest machine signal. Merge two sentences, split one, or lead with the concrete example you actually found; the paragraph reads better and flags less."
-        },
-        {
-          "title": "Keep the drafts that prove the process",
-          "body": "Version history in Google Docs or Word, an outline, reading notes with dates — this is what actually settles a false accusation, because it shows the writing happening. An edit made to lower a score is invisible; a kept draft trail is not."
-        }
-      ]
+      "table": {
+        "caption": "The order to work through",
+        "columns": [
+          "Step",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Separate quotes and citations from your own prose",
+              "Quoted material, reference-list entries and citations repeat stock phrasing, so they can flag. Confirm the flagged sentence is yours before you touch it; changing a quotation to lower a score is the one edit that would be a real problem."
+            ]
+          },
+          {
+            "cells": [
+              "Rewrite the formulaic scaffolding",
+              "Openings like \"In today's fast-paced world\", fillers like \"It is important to note that\" and closings like \"In conclusion\" are patterns humans and models both reach for. Delete them or say the same thing in your own words — usually shorter."
+            ]
+          },
+          {
+            "cells": [
+              "Break up uniform rhythm",
+              "A paragraph of same-length declarative sentences is the strongest machine signal. Merge two sentences, split one, or lead with the concrete example you actually found; the paragraph reads better and flags less."
+            ]
+          },
+          {
+            "cells": [
+              "Keep the drafts that prove the process",
+              "Version history in Google Docs or Word, an outline, reading notes with dates — this is what actually settles a false accusation, because it shows the writing happening. An edit made to lower a score is invisible; a kept draft trail is not."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "check-hand-in-file",
       "title": "Check the file you actually hand in (DOCX or PDF)",
       "body": "What an instructor's checker reads is your final file, not the paste buffer you tested earlier. The check on this page opens a DOCX or PDF where it sits, in your browser, so you can run it on the exact document you will upload to the course portal — the file never leaves your device.",
-      "items": [
-        {
-          "title": "Run the check on the exported document",
-          "body": "Paste-testing a paragraph misses what a whole-document scan sees: the title page, the reference list, footnotes and headers all become text. Checking the DOCX or PDF itself is the closest rehearsal of what your instructor's tool receives."
-        },
-        {
-          "title": "Expect flags on the cover page and bibliography",
-          "body": "A title page and a reference list are almost pure boilerplate, and boilerplate resembles AI output. Ignore flags in those parts; they are not sentences you wrote and not sentences a human grader will read as writing."
-        },
-        {
-          "title": "Re-check after your last edit",
-          "body": "If you fix flagged sentences and re-export, the new file is the one to check again. Scores move between versions, and the only number worth reading is the one on the file you submit."
-        }
-      ]
+      "table": {
+        "caption": "Checking the file you hand in",
+        "columns": [
+          "Do this",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Run the check on the exported document",
+              "Paste-testing a paragraph misses what a whole-document scan sees: the title page, the reference list, footnotes and headers all become text. Checking the DOCX or PDF itself is the closest rehearsal of what your instructor's tool receives."
+            ]
+          },
+          {
+            "cells": [
+              "Expect flags on the cover page and bibliography",
+              "A title page and a reference list are almost pure boilerplate, and boilerplate resembles AI output. Ignore flags in those parts; they are not sentences you wrote and not sentences a human grader will read as writing."
+            ]
+          },
+          {
+            "cells": [
+              "Re-check after your last edit",
+              "If you fix flagged sentences and re-export, the new file is the one to check again. Scores move between versions, and the only number worth reading is the one on the file you submit."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "score-high-own-words",
       "title": "If the score is high but you wrote every word",
       "body": "A high percentage from the detector above means the writing patterns resemble machine output — and formal, carefully structured English resembles it no matter whose hands produced it. The number is information about the text, never a verdict about you. [Run the check](#draft-check), then read the result in this order.",
-      "steps": [
-        {
-          "title": "Look at where the flags sit",
-          "body": "Whole consecutive paragraphs flagged usually means generated text is still in the draft — yours to find and replace with your own writing. Flags scattered one per section usually mean phrasing, which is a smaller edit."
-        },
-        {
-          "title": "Identify each flagged paragraph honestly",
-          "body": "For each flag, ask whether you wrote it and can explain it. The paragraph you cannot account for is the one to treat as unfinished work rather than as a number to argue with."
-        },
-        {
-          "title": "Rewrite from notes, then re-check",
-          "body": "Close every source, including your own previous wording, write the passage from what you understood, and run the check again. Repeated passes converge quickly: the second score is usually enough to confirm the rewrite took."
-        },
-        {
-          "title": "Keep the before and after",
-          "body": "Save both versions. If a question about the paper ever comes up, a documented rewrite — from a flagged draft to your own wording, with dates — is the strongest record you can have."
-        }
-      ]
+      "table": {
+        "caption": "How to read a high result on text you wrote yourself",
+        "columns": [
+          "Step",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Look at where the flags sit",
+              "Whole consecutive paragraphs flagged usually means generated text is still in the draft — yours to find and replace with your own writing. Flags scattered one per section usually mean phrasing, which is a smaller edit."
+            ]
+          },
+          {
+            "cells": [
+              "Identify each flagged paragraph honestly",
+              "For each flag, ask whether you wrote it and can explain it. The paragraph you cannot account for is the one to treat as unfinished work rather than as a number to argue with."
+            ]
+          },
+          {
+            "cells": [
+              "Rewrite from notes, then re-check",
+              "Close every source, including your own previous wording, write the passage from what you understood, and run the check again. Repeated passes converge quickly: the second score is usually enough to confirm the rewrite took."
+            ]
+          },
+          {
+            "cells": [
+              "Keep the before and after",
+              "Save both versions. If a question about the paper ever comes up, a documented rewrite — from a flagged draft to your own wording, with dates — is the strongest record you can have."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "students-faq",
       "title": "Questions students ask",
       "body": "The questions students actually bring to a check like this, answered plainly.",
-      "items": [
-        {
-          "title": "Will my university's checker agree with this score?",
-          "body": "Not number for number. Every detector, including Turnitin's and GPTZero's, estimates from similar statistical signals, so direction generally agrees — a text that reads as human here tends to pass there — but middle-range scores differ between models. Treat a low score as a good sign, not a certificate."
-        },
-        {
-          "title": "Can my school see that I ran a check?",
-          "body": "No. The scan runs in your browser, no account is involved, and nothing is uploaded or logged anywhere — there is no record on any server for anyone to look at."
-        },
-        {
-          "title": "Is checking my own essay before submitting allowed?",
-          "body": "Running a detector on your own draft is a self-check, like running a spell-checker. What policies restrict is submitting generated work as your own, not checking whether your writing resembles AI output. Check your institution's academic-integrity page for its exact wording."
-        },
-        {
-          "title": "What score is safe to submit?",
-          "body": "There is no official threshold. A practical reading: a low score with few flags needs nothing; a middle score is worth rephrasing the flagged sentences; a high score means going through paragraph by paragraph before you hand it in."
-        },
-        {
-          "title": "Does a low score prove I wrote it?",
-          "body": "No, and no detector's score proves anything in either direction — that is why the paragraphs above keep pointing at drafts, notes and version history. The score is a pre-submission self-check; your process records are the evidence."
-        }
-      ]
+      "table": {
+        "caption": "What students ask, answered plainly",
+        "columns": [
+          "Question",
+          "Answer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Will my university's checker agree with this score?",
+              "Not number for number. Every detector, including Turnitin's and GPTZero's, estimates from similar statistical signals, so direction generally agrees — a text that reads as human here tends to pass there — but middle-range scores differ between models. Treat a low score as a good sign, not a certificate."
+            ]
+          },
+          {
+            "cells": [
+              "Can my school see that I ran a check?",
+              "No. The scan runs in your browser, no account is involved, and nothing is uploaded or logged anywhere — there is no record on any server for anyone to look at."
+            ]
+          },
+          {
+            "cells": [
+              "Is checking my own essay before submitting allowed?",
+              "Running a detector on your own draft is a self-check, like running a spell-checker. What policies restrict is submitting generated work as your own, not checking whether your writing resembles AI output. Check your institution's academic-integrity page for its exact wording."
+            ]
+          },
+          {
+            "cells": [
+              "What score is safe to submit?",
+              "There is no official threshold. A practical reading: a low score with few flags needs nothing; a middle score is worth rephrasing the flagged sentences; a high score means going through paragraph by paragraph before you hand it in."
+            ]
+          },
+          {
+            "cells": [
+              "Does a low score prove I wrote it?",
+              "No, and no detector's score proves anything in either direction — that is why the paragraphs above keep pointing at drafts, notes and version history. The score is a pre-submission self-check; your process records are the evidence."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [

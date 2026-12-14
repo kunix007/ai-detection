@@ -879,7 +879,11 @@ main {
 .copy-stack {
   display: grid;
   gap: 34px;
-  max-width: 100%;
+  /* One reading measure for every block on the page — prose, headings,
+     tables and step grids alike — centred in the container, so the right
+     edge never jumps from block to block and no half column is left empty. */
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 .copy-section {
   display: grid;
@@ -907,9 +911,8 @@ main {
   line-height: 1.65;
   min-width: 0;
 }
-/* Prose keeps the ~72ch reading measure; blocks that fill the section (step
-   grids, tables, figures) span the full column so a copy section never ends
-   in an accidental empty half column beside a short heading. */
+/* Prose keeps the reading measure set on .copy-stack; the 72ch cap below
+   only guards contexts (contact aside) that are not inside the stack. */
 .section-body > :where(p, div),
 .section-body .fact-list,
 .section-body .section-figure {
@@ -1090,7 +1093,8 @@ main {
   width: 100%;
 }
 .page-intro {
-  max-width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
   padding-bottom: 12px;
 }
 .page-intro h1 {
@@ -1101,6 +1105,7 @@ main {
 }
 .page-intro .lede {
   margin-top: 12px;
+  max-width: 100%;
 }
 .wide-band {
   background: var(--paper);
@@ -1190,7 +1195,7 @@ main {
   font-size: 14px;
   color: var(--desk-muted);
   margin-top: 14px;
-  max-width: 70ch;
+  max-width: 100%;
 }
 .plan-details {
   grid-column: 1 / -1;
