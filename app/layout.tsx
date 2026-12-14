@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Besley, Public_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
+import AnalyticsTags from "@/components/AnalyticsTags";
 import "./globals.css";
 import "./design.css";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           } as React.CSSProperties
         }
       >
+        <AnalyticsTags />
         {children}
       </body>
     </html>

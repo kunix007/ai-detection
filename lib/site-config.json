@@ -1436,5 +1436,12 @@
       "google_sign_in"
     ]
   },
+  "analyticsTags": {
+    "ga4": "G-QWH4KT5ETM",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aidetection.dev"
+    }
+  },
   "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
 }
