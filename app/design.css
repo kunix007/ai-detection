@@ -1003,7 +1003,7 @@ main {
   .section-body .step-list > li {
     margin-top: 0;
   }
-  /* Fact lists become ruled rows: the bold title holds a fixed label column on
+  /* Fact lists become aligned rows: the bold title holds a fixed label column on
      the left, the body sits beside it, so each long item scans from its anchor
      instead of reading as one wall of text. */
   .section-body .fact-list > li {
@@ -1011,12 +1011,8 @@ main {
     grid-template-columns: minmax(7rem, 25%) minmax(0, 1fr);
     gap: 4px 28px;
     align-items: baseline;
-    border-top: 1px solid var(--paper-line);
-    padding: 10px 0;
+    padding: 12px 0;
     margin-top: 0;
-  }
-  .section-body .fact-list > li:last-child {
-    border-bottom: 1px solid var(--paper-line);
   }
   .section-body .fact-list > li h3 {
     margin: 0;
@@ -1496,7 +1492,6 @@ main {
   flex-wrap: wrap;
   gap: 6px 22px;
   justify-content: space-between;
-  border-top: 1px solid rgba(242, 241, 234, 0.18);
   font-size: 13.5px;
   color: var(--desk-muted);
 }
