@@ -12,13 +12,34 @@
       "items": [
         {
           "title": "Start here, not behind a form",
-          "body": "The paste box is the first thing on the page. There is no sign-up screen, no email capture and no trial timer between you and a score: paste, run, and the sentence flags appear on the spot."
+          "body": "The paste box is the first thing on the page. There is no sign-up screen, no email capture and no trial timer between you and a run of the check: pick the draft you have, paste it, and read the result where you sit."
         },
         {
           "title": "The explanations come below the tool, not above it",
           "body": "Read the sections underneath after you have run a check — they explain what the percentage means and where detectors misjudge, which lands better once you have your own result in front of you."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What sits on this page, in order",
+        "columns": [
+          "On this page",
+          "What it means for you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The paste box, first thing on the page",
+              "No sign-up screen, no email capture and no trial timer: paste the draft you have and read the result where you sit."
+            ]
+          },
+          {
+            "cells": [
+              "Sections of explanation, below the tool",
+              "Read them after your run: what the percentage means and where detectors misjudge land better with your own result in front of you."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "what-free-means",
@@ -33,7 +54,28 @@
           "title": "No upload of your text or files",
           "body": "Pasted text and PDF, DOCX or TXT files are opened where they sit, in your browser. No server receives the text, the file, or even the file's name."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The free tier here, next to the server-metered norm",
+        "columns": [
+          "What you get here",
+          "Why it can stay this way"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The full result, every time — nothing held back behind a paywall, no run metered or cut short",
+              "The check runs on your machine, so a scan costs nothing to serve."
+            ]
+          },
+          {
+            "cells": [
+              "No upload of your text or files — pasted text and PDF, DOCX or TXT files open in your browser",
+              "No server receives the text, the file, or even the file's name."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "free-caps-comparison",
@@ -101,7 +143,21 @@
     {
       "id": "tune-the-check",
       "title": "Tune the check for this draft: threshold and sample text",
-      "body": "The free detector on this page runs entirely in your browser, and it adapts to the draft in front of you. Open the panel marked **Adjust the check** under the paste box and set the **Flag from** threshold: it decides how strongly a sentence must resemble AI output before the tool flags it.\n\nThe default of 70% suits most drafts; drop it toward 50% for a cautious pass that surfaces more sentences to review, or raise it toward 90% when you only want the strongest matches. The same panel offers a sample text, so you can watch how the overall percentage and the sentence flags behave before you paste your own words.\n\nThen [run the check on this page](#draft-check): paste your text or add a PDF, DOCX or TXT file — it is opened where it sits and is never uploaded.",
+      "body": "The free detector on this page runs entirely in your browser, and it adapts to the draft in front of you. Setting it is three moves:",
+      "steps": [
+        {
+          "title": "Open **Adjust the check** under the paste box",
+          "body": "Its **Flag from** threshold decides how strongly a sentence must resemble AI output before the tool flags it."
+        },
+        {
+          "title": "Set the threshold for this draft",
+          "body": "Pick where the flag line sits for this draft — the table below shows what each range surfaces."
+        },
+        {
+          "title": "Watch the sample, then run your own text",
+          "body": "The same panel offers a sample text, so you can watch how the overall percentage and the sentence flags behave before you paste your own words. Then [run the check on this page](#draft-check): paste your text or add a PDF, DOCX or TXT file — it is opened where it sits and is never uploaded."
+        }
+      ],
       "items": [
         {
           "title": "What the threshold changes",
@@ -115,7 +171,34 @@
           "title": "The image-only PDF exception",
           "body": "TXT, DOCX and text-layer PDF files open on your device, including multi-page PDFs. A scanned page saved as an image-only PDF has no text layer to read, so it cannot be scored — paste or type the words instead."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Flag from: what each range surfaces",
+        "columns": [
+          "Flag from",
+          "What it surfaces"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "50%",
+              "A cautious pass — more sentences fill the margin to review."
+            ]
+          },
+          {
+            "cells": [
+              "70% (the default)",
+              "Suits most drafts."
+            ]
+          },
+          {
+            "cells": [
+              "90%",
+              "Only the strongest matches remain."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-it-runs-locally",

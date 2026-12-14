@@ -446,12 +446,51 @@
           "title": "Nothing leaves your device",
           "body": "Pasted text and uploaded files are processed on your machine and never leave it. There is no server copy, no analysis log, no dataset built from your writing. The full policy lives on the [privacy page](/privacy/), and the [cookie policy](/cookies/) explains the only cookies the site sets."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The privacy model, one question per row",
+        "columns": [
+          "Question",
+          "Answer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where does the check run?",
+              "In your browser, on your machine."
+            ]
+          },
+          {
+            "cells": [
+              "Does a server receive my text or file?",
+              "No. Nothing is uploaded — not even a file's name."
+            ]
+          },
+          {
+            "cells": [
+              "Is anything kept after the check?",
+              "No server copy, no analysis log; nothing outlasts the tab."
+            ]
+          },
+          {
+            "cells": [
+              "Is my writing used to train anything?",
+              "No. No dataset is built from it, and no human reads it."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "try-it",
       "title": "Run your check",
       "body": "The checker itself lives on the tool page: paste, upload, read the score.",
+      "flow": [
+        "Open the free AI detector",
+        "Paste text or drop a PDF, DOCX or TXT",
+        "Check this draft — on your device",
+        "Overall percentage + each flagged sentence"
+      ],
       "steps": [
         {
           "title": "Start your free AI detection",
