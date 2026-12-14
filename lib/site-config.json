@@ -1433,8 +1433,7 @@
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
+      "google_sign_in"
     ]
   },
   "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
