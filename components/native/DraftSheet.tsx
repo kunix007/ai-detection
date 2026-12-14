@@ -271,7 +271,7 @@ export function DraftSheet({
             {t.clearAction}
           </button>
           <p className="sheet-options-note">
-            <a href="#how-a-sentence-is-scored">{t.methodLink}</a>
+            <a href="#limits">{t.methodLink}</a>
           </p>
         </div>
       </details>

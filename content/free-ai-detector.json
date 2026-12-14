@@ -99,21 +99,21 @@
       }
     },
     {
-      "id": "three-steps",
-      "title": "Three steps: paste, run, read the result",
-      "body": "Three moves, and every one of them happens on this page. Here is the path your text takes.",
-      "steps": [
+      "id": "tune-the-check",
+      "title": "Tune the check for this draft: threshold and sample text",
+      "body": "The free detector on this page runs entirely in your browser, and it adapts to the draft in front of you. Open the panel marked **Adjust the check** under the paste box and set the **Flag from** threshold: it decides how strongly a sentence must resemble AI output before the tool flags it. The default of 70% suits most drafts; drop it toward 50% for a cautious pass that surfaces more sentences to review, or raise it toward 90% when you only want the strongest matches. The same panel offers a sample text, so you can watch how the overall percentage and the sentence flags behave before you paste your own words. Then [run the check on this page](#draft-check): paste your text or add a PDF, DOCX or TXT file — it is opened where it sits and is never uploaded.",
+      "items": [
         {
-          "title": "You paste or drop a file",
-          "body": "Paste text, or add a PDF, DOCX or TXT file. The document upload stays in your browser: the file is opened where it sits, on your device."
+          "title": "What the threshold changes",
+          "body": "A sentence's score is its own probability, so the threshold moves only the flag line, never the underlying percentages. Lower it and the margin column fills with more sentences to look at; raise it and only the closest matches remain."
         },
         {
-          "title": "The text is extracted on your device",
-          "body": "Words are pulled out of the file in your browser, including multi-page PDFs. One limit to know: a scanned page saved as an image-only PDF has no text layer to read, so it cannot be scored — paste or type the words instead."
+          "title": "Why sample text first",
+          "body": "One run on the sample shows the shape of the result — one overall percentage for the whole text, then each flagged sentence in the margin — so your first look at your own draft is a familiar view."
         },
         {
-          "title": "You read the result, sentence by sentence",
-          "body": "An on-device model gives each sentence a probability score and combines them into the overall percentage. You read the flags against your own text, and nothing was ever sent anywhere — [the privacy page](/privacy/) lists the only exceptions, such as a contact message you send yourself."
+          "title": "The image-only PDF exception",
+          "body": "TXT, DOCX and text-layer PDF files open on your device, including multi-page PDFs. A scanned page saved as an image-only PDF has no text layer to read, so it cannot be scored — paste or type the words instead."
         }
       ]
     },
@@ -175,21 +175,40 @@
       ]
     },
     {
-      "id": "flagged-sentence-grade",
-      "title": "What a flagged sentence means for your grade",
-      "body": "A flag is a resemblance score: that sentence's pattern looks like text large language models produce. It is not an accusation, and no university grade is lowered by this page — the reading below is about what a flag means when an instructor's checker raises it.",
+      "id": "night-before-routine",
+      "title": "Your night-before routine: paste, flag, rewrite, re-run",
+      "body": "The night before submission is exactly when the detector above earns its keep: a free pass over the finished draft, run on your own machine before anyone else reads it. The routine is the four moves in the heading. Paste the final text into [the detector at the top of this page](#draft-check) — or add the DOCX, PDF or TXT file you will actually submit; it opens in your browser and is never uploaded. Read one overall percentage for the whole draft, then walk the sentence flags in the margin. Rewrite what deserves it, and re-run the check on the edited text to confirm the flags on your own sentences are gone.",
       "items": [
         {
-          "title": "One flag among many sentences is normal",
-          "body": "Standard definitions, method boilerplate, quoted source text and common transitions all resemble AI patterns. If your flagged sentences are quotes, citations or stock phrases, there is usually nothing to change."
+          "title": "Keep each pass small",
+          "body": "Rewrite only the flagged sentences, then re-check. A whole-draft rewrite makes the second score impossible to compare against the first; small passes show exactly which edit removed which flag."
         },
         {
-          "title": "Institutions rarely act on a score alone",
-          "body": "Most academic-conduct processes require corroboration — drafts, version history, a conversation with you — precisely because every detector, theirs and this one, produces false positives. A score is the start of a question, not the end of one."
+          "title": "Re-run, don't re-read",
+          "body": "The first run tells you where; the second tells you whether the rewrite worked. Scores move between versions, so only a re-run on the edited text confirms a flag is gone."
         },
         {
-          "title": "A pattern of flags in your own paragraphs deserves a rewrite",
-          "body": "If the flagged sentences are ones you genuinely cannot remember writing, that is worth acting on regardless of scores: rewrite them from your own understanding of the source, and the resemblance disappears with the wording."
+          "title": "Leave room for one more pass",
+          "body": "A flag found at midnight can still be fixed; a flag found after submission cannot. The check itself takes seconds — the model runs in the browser tab, with no upload and no queue — so the routine fits before the deadline."
+        }
+      ]
+    },
+    {
+      "id": "your-own-flags",
+      "title": "Your own flags: which sentences to rewrite first",
+      "body": "The flags in the margin are the detector's shortlist: sentences whose pattern most resembles machine output, each with its own score, from the same run that produced the overall percentage. No flag is an accusation and nothing on this page lowers a grade — the list is a triage order for your editing. [Read your flags in the result above](#draft-check) and sort them into these groups before touching anything.",
+      "items": [
+        {
+          "title": "Flags on quotations and citations: leave them",
+          "body": "Quoted source text, reference-list entries and standard definitions repeat stock phrasing, so they flag even when they are exactly right. Confirm the sentence is a quotation or citation and move on — changing one to lower a score would be the only real mistake on the list."
+        },
+        {
+          "title": "Flags on your argument sentences: first in line",
+          "body": "A flag on a sentence carrying your own reasoning matters more than one on a transition, because that sentence is what a grader reads as your thinking. Give it the first rewrite, in your own words and in a shape you chose."
+        },
+        {
+          "title": "Flags on connective tissue: batch them",
+          "body": "Transitions, hedges and filler phrases that carry no meaning of their own can be rewritten in one pass at the end. They are cheap edits, and the re-run shows their scores falling together."
         }
       ]
     },
@@ -251,9 +270,9 @@
       ]
     },
     {
-      "id": "score-high-next",
-      "title": "If the score is high: what to do next",
-      "body": "A high overall score is information about the text, not a verdict about you. Read it in this order.",
+      "id": "score-high-own-words",
+      "title": "If the score is high but you wrote every word",
+      "body": "A high percentage from the detector above means the writing patterns resemble machine output — and formal, carefully structured English resembles it no matter whose hands produced it. The number is information about the text, never a verdict about you. [Run the check](#draft-check), then read the result in this order.",
       "steps": [
         {
           "title": "Look at where the flags sit",
@@ -261,11 +280,11 @@
         },
         {
           "title": "Identify each flagged paragraph honestly",
-          "body": "For each flag, ask whether you wrote it and can explain it. The paragraph you cannot account for is the one to rewrite from scratch, from your own notes and understanding rather than from another draft of the same text."
+          "body": "For each flag, ask whether you wrote it and can explain it. The paragraph you cannot account for is the one to treat as unfinished work rather than as a number to argue with."
         },
         {
           "title": "Rewrite from notes, then re-check",
-          "body": "Close every source including your own previous wording, write the passage from what you understood, and run the check again. Repeated passes converge quickly: the second score is usually enough to confirm the rewrite took."
+          "body": "Close every source, including your own previous wording, write the passage from what you understood, and run the check again. Repeated passes converge quickly: the second score is usually enough to confirm the rewrite took."
         },
         {
           "title": "Keep the before and after",
