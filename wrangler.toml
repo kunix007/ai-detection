@@ -26,6 +26,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 SHIPSITE_PROJECT_ID = "prj_a9d29b75-4db"
+WAFFO_STORE_ID = "STO_3nSnwdFyKN1myOCVzG5zY0"
 NEXT_PUBLIC_SITE_URL = "https://prj-a9d29b75-4db-ai-detection.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -53,6 +54,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
 SHIPSITE_PROJECT_ID = "prj_a9d29b75-4db"
+WAFFO_STORE_ID = "STO_3nSnwdFyKN1myOCVzG5zY0"
 NEXT_PUBLIC_SITE_URL = "https://prj-a9d29b75-4db-ai-detection.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -80,5 +82,6 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_a9d29b75-4db"
-NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-a9d29b75-4db-ai-detection.arthurlee2008.workers.dev"
+WAFFO_STORE_ID = "STO_3nSnwdFyKN1myOCVzG5zY0"
+NEXT_PUBLIC_SITE_URL = "https://aidetection.dev"
 SHIPSITE_ENVIRONMENT = "production"
