@@ -1208,12 +1208,31 @@ main {
   padding: 14px 0;
   border-top: 1px solid var(--paper-line);
 }
-.plan-detail .plan-body {
+/* Each plan's copy is one fact per line: a short rose dash marks every line so
+   the item scans from its title anchor instead of reading as a wall of text. */
+.plan-detail .plan-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.plan-detail .plan-facts > li {
+  position: relative;
+  padding-left: 18px;
   font-size: 16.5px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--ink-muted);
   max-width: 60ch;
-  margin: 0;
+}
+.plan-detail .plan-facts > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 10px;
+  height: 2px;
+  background: var(--rose-ink);
 }
 
 @media (max-width: 980px) {
