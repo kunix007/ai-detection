@@ -20,135 +20,223 @@
       "id": "how-it-works",
       "title": "How it works",
       "body": "Four steps, one screen, nothing to install. The whole check finishes before you would have finished signing up somewhere else.",
-      "steps": [
-        {
-          "title": "Paste or upload",
-          "body": "Drop your text into the box above, or add a file — the extraction happens on your own device, so nothing leaves it."
-        },
-        {
-          "title": "The check runs in your browser",
-          "body": "An on-device classifier judges how closely each sentence matches writing that AI models tend to produce — no server, so no queue."
-        },
-        {
-          "title": "Read the score",
-          "body": "One overall AI-probability percentage for the whole text, plus the individual sentences that scored highest."
-        },
-        {
-          "title": "Decide what to change",
-          "body": "Rewrite the sentences that stand out and check again — seconds per pass, so it fits as the last step before you submit."
-        }
-      ]
+      "table": {
+        "caption": "From paste to decision",
+        "columns": [
+          "Step",
+          "What happens"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Paste or upload",
+              "Drop your text into the box above, or add a file — the extraction happens on your own device, so nothing leaves it."
+            ]
+          },
+          {
+            "cells": [
+              "The check runs in your browser",
+              "An on-device classifier judges how closely each sentence matches writing that AI models tend to produce — no server, so no queue."
+            ]
+          },
+          {
+            "cells": [
+              "Read the score",
+              "One overall AI-probability percentage for the whole text, plus the individual sentences that scored highest."
+            ]
+          },
+          {
+            "cells": [
+              "Decide what to change",
+              "Rewrite the sentences that stand out and check again — seconds per pass, so it fits as the last step before you submit."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "what-the-score-means",
       "title": "What the score means",
       "body": "The percentage is a probability, not a verdict. Read it with the flagged sentences beside it, and treat both as one signal among the others you already have about who wrote the text.",
-      "items": [
-        {
-          "title": "The overall percentage",
-          "body": "An estimate of how much of the text reads like AI-generated writing. A low score means the classifier found little that looks machine-written; a high score means much of it did."
-        },
-        {
-          "title": "Sentence-level flags",
-          "body": "Each highlighted sentence scored high on its own. These are the parts a reviewer would want to read closely, and the parts worth rewriting if the text is yours."
-        },
-        {
-          "title": "False positives happen",
-          "body": "No detector is right every time. Formulaic writing — a form letter, boilerplate instructions, heavily templated academic prose — can score high even when a person wrote every word. A false positive on genuinely human-written text is the main risk to weigh, and it is why this tool gives you the sentences, not just a number."
-        },
-        {
-          "title": "High scores need context",
-          "body": "A high score on a draft a student wrote with heavy AI assistance and one on text they wrote alone mean different things. The score cannot tell you which happened; only the surrounding facts can."
-        }
-      ]
+      "table": {
+        "caption": "How to read the result",
+        "columns": [
+          "Part of the result",
+          "How to read it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The overall percentage",
+              "An estimate of how much of the text reads like AI-generated writing. A low score means the classifier found little that looks machine-written; a high score means much of it did."
+            ]
+          },
+          {
+            "cells": [
+              "Sentence-level flags",
+              "Each highlighted sentence scored high on its own. These are the parts a reviewer would want to read closely, and the parts worth rewriting if the text is yours."
+            ]
+          },
+          {
+            "cells": [
+              "False positives happen",
+              "No detector is right every time. Formulaic writing — a form letter, boilerplate instructions, heavily templated academic prose — can score high even when a person wrote every word. A false positive on genuinely human-written text is the main risk to weigh, and it is why this tool gives you the sentences, not just a number."
+            ]
+          },
+          {
+            "cells": [
+              "High scores need context",
+              "A high score on a draft a student wrote with heavy AI assistance and one on text they wrote alone mean different things. The score cannot tell you which happened; only the surrounding facts can."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "limits",
       "title": "What this detector cannot do",
       "body": "Honest limits, stated up front, so you know what the score is worth before you rely on it.",
-      "items": [
-        {
-          "title": "Not proof of anything",
-          "body": "A percentage is an estimate, and estimates carry error in both directions. A score alone should never decide a misconduct case, a grade, or a hiring decision."
-        },
-        {
-          "title": "Not a plagiarism checker",
-          "body": "This tool asks whether text reads as machine-written, not whether it was copied from a source. Checking sources against a database is a different job for a different tool."
-        },
-        {
-          "title": "English text",
-          "body": "The classifier is trained on English writing. Results on text in other languages are not reliable and are not what the tool is for."
-        },
-        {
-          "title": "Academic integrity decisions stay human",
-          "body": "Teachers and institutions should treat any detector's output as one data point. Talk to the writer, look at drafts and version history, and weigh the score alongside real evidence before acting on academic integrity concerns."
-        },
-        {
-          "title": "No guarantee against future models",
-          "body": "Detectors and generators improve in steps. A classifier trained on today's models judges today's text; scores on writing from a much newer model are less certain."
-        }
-      ]
+      "table": {
+        "caption": "What the score cannot do",
+        "columns": [
+          "What it is not",
+          "What that means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Not proof of anything",
+              "A percentage is an estimate, and estimates carry error in both directions. A score alone should never decide a misconduct case, a grade, or a hiring decision."
+            ]
+          },
+          {
+            "cells": [
+              "Not a plagiarism checker",
+              "This tool asks whether text reads as machine-written, not whether it was copied from a source. Checking sources against a database is a different job for a different tool."
+            ]
+          },
+          {
+            "cells": [
+              "English text",
+              "The classifier is trained on English writing. Results on text in other languages are not reliable and are not what the tool is for."
+            ]
+          },
+          {
+            "cells": [
+              "Academic integrity decisions stay human",
+              "Teachers and institutions should treat any detector's output as one data point. Talk to the writer, look at drafts and version history, and weigh the score alongside real evidence before acting on academic integrity concerns."
+            ]
+          },
+          {
+            "cells": [
+              "No guarantee against future models",
+              "Detectors and generators improve in steps. A classifier trained on today's models judges today's text; scores on writing from a much newer model are less certain."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-detection-works",
       "title": "What the detector reads: how it makes its guess",
       "body": "How does AI detection work? The classifier behind the score was trained on a very large collection of writing, some produced by people and some by large language models. From that training it learned which statistical patterns separate the two, and on a check it reads your text sentence by sentence and scores each one for resemblance to machine-written English.",
-      "items": [
-        {
-          "title": "Predictability",
-          "body": "Language models tend to pick likely words, sentence after sentence. Text where every next word is easy to guess scores higher; concrete detail, surprise and irregular rhythm score lower."
-        },
-        {
-          "title": "Uniformity",
-          "body": "Generated prose often holds a steady rhythm: similar sentence lengths, similar paragraph shapes. Human writing swings more, and the classifier reads that swing as a human signal."
-        },
-        {
-          "title": "Word choice and stock phrases",
-          "body": "Transitions like \"moreover\" and hedges like \"it is important to note\" appear in classrooms and chatbots alike — which is exactly why formulaic writing is the hard case in the next section."
-        },
-        {
-          "title": "English, one sentence at a time",
-          "body": "The model is trained on English, so the score you see is an English-language estimate — and it is given per sentence, which is why the result lists individual flags instead of one bare number."
-        }
-      ]
+      "table": {
+        "caption": "The patterns behind the score",
+        "columns": [
+          "Pattern",
+          "What it does to the score"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Predictability",
+              "Language models tend to pick likely words, sentence after sentence. Text where every next word is easy to guess scores higher; concrete detail, surprise and irregular rhythm score lower."
+            ]
+          },
+          {
+            "cells": [
+              "Uniformity",
+              "Generated prose often holds a steady rhythm: similar sentence lengths, similar paragraph shapes. Human writing swings more, and the classifier reads that swing as a human signal."
+            ]
+          },
+          {
+            "cells": [
+              "Word choice and stock phrases",
+              "Transitions like \"moreover\" and hedges like \"it is important to note\" appear in classrooms and chatbots alike — which is exactly why formulaic writing is the hard case in the next section."
+            ]
+          },
+          {
+            "cells": [
+              "English, one sentence at a time",
+              "The model is trained on English, so the score you see is an English-language estimate — and it is given per sentence, which is why the result lists individual flags instead of one bare number."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "false-positive-cases",
       "title": "Where it misjudges: non-native writing, formulaic English, rewrites and translation",
       "body": "How accurate is AI detection? The honest answer is that AI detection false positives cluster in predictable kinds of writing. The most cited evidence comes from a Stanford study: GPT detectors classified more than half of TOEFL essays written by non-native speakers as AI-generated, while essays by US eighth-graders largely passed ([Liang et al., 2023](https://arxiv.org/abs/2304.02819)). Carefully structured, low-idiom English simply reads as machine-like to any detector.",
-      "items": [
-        {
-          "title": "Non-native academic English",
-          "body": "Writing courses teach a structured, hedged register that language models imitate, so the same features that earn marks also raise detector scores. This bias is measured, not anecdotal."
-        },
-        {
-          "title": "Formulaic writing",
-          "body": "Cover letters, documentation, form letters and five-paragraph essays are template-shaped, and templates are what generated text looks like statistically."
-        },
-        {
-          "title": "Rewrites and translations",
-          "body": "Text heavily rewritten from an AI draft, or machine-translated, lands somewhere in the middle where no detector can decide honestly."
-        },
-        {
-          "title": "AI detector accuracy is corpus-dependent",
-          "body": "Accuracy figures are measured on whatever corpus the maker chose. On the kinds of writing above, published false-positive rates run high enough that no percentage should decide on its own."
-        }
-      ]
+      "table": {
+        "caption": "Writing detectors misjudge",
+        "columns": [
+          "Kind of writing",
+          "Why it reads as machine-like"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Non-native academic English",
+              "Writing courses teach a structured, hedged register that language models imitate, so the same features that earn marks also raise detector scores. This bias is measured, not anecdotal."
+            ]
+          },
+          {
+            "cells": [
+              "Formulaic writing",
+              "Cover letters, documentation, form letters and five-paragraph essays are template-shaped, and templates are what generated text looks like statistically."
+            ]
+          },
+          {
+            "cells": [
+              "Rewrites and translations",
+              "Text heavily rewritten from an AI draft, or machine-translated, lands somewhere in the middle where no detector can decide honestly."
+            ]
+          },
+          {
+            "cells": [
+              "AI detector accuracy is corpus-dependent",
+              "Accuracy figures are measured on whatever corpus the maker chose. On the kinds of writing above, published false-positive rates run high enough that no percentage should decide on its own."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "school-pilots",
       "title": "Schools ran their own pilots: too many false flags to use it",
       "body": "When universities measured detectors against their own students' writing, several concluded the error rate was too high to act on. Vanderbilt University switched on Turnitin's AI-writing indicator in spring 2023, then turned it off that August, citing concerns about the Turnitin false positives it produced. Other institutions issued guidance telling staff never to treat a detector score as evidence on its own. The turnitin false positive problem is not a rumour from students; it is why large institutions switched the feature off.",
-      "items": [
-        {
-          "title": "Are AI detectors reliable enough for a grade?",
-          "body": "The universities that tested them concluded: not on their own. That is the same reading this site gives its own score — a prompt to look, never a verdict."
-        },
-        {
-          "title": "What the pilots measured",
-          "body": "False positives concentrate in exactly the writing schools see most — non-native writers' essays and formulaic prose — so an error rate that looks small in a lab becomes a large one in a classroom."
-        }
-      ]
+      "table": {
+        "caption": "What the campus pilots measured",
+        "columns": [
+          "Question the pilots asked",
+          "What they concluded"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Are AI detectors reliable enough for a grade?",
+              "The universities that tested them concluded: not on their own. That is the same reading this site gives its own score — a prompt to look, never a verdict."
+            ]
+          },
+          {
+            "cells": [
+              "What the pilots measured",
+              "False positives concentrate in exactly the writing schools see most — non-native writers' essays and formulaic prose — so an error rate that looks small in a lab becomes a large one in a classroom."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "watched-writing-cases",
@@ -165,43 +253,71 @@
       "id": "what-a-false-flag-costs",
       "title": "What one false flag can set off: grades, scholarships, visas",
       "body": "A false positive is not an awkward mistake that fades quietly. It can enter processes with consequences that outlast the term, which is why the way you use a detector matters more than the number it prints.",
-      "items": [
-        {
-          "title": "Grades and conduct records",
-          "body": "A score treated as evidence can lower a grade or open an academic-integrity case that follows a student's file long after the course ends."
-        },
-        {
-          "title": "Scholarships",
-          "body": "Integrity findings can put merit scholarships and financial aid at risk — money lost over what is, in the end, a statistical estimate."
-        },
-        {
-          "title": "Visas",
-          "body": "For international students, a conduct finding can surface in records that immigration processes read, so a wrong flag carries a heavier cost than any grade."
-        }
-      ]
+      "table": {
+        "caption": "What one wrong flag can set off",
+        "columns": [
+          "What is at stake",
+          "Why it matters"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Grades and conduct records",
+              "A score treated as evidence can lower a grade or open an academic-integrity case that follows a student's file long after the course ends."
+            ]
+          },
+          {
+            "cells": [
+              "Scholarships",
+              "Integrity findings can put merit scholarships and financial aid at risk — money lost over what is, in the end, a statistical estimate."
+            ]
+          },
+          {
+            "cells": [
+              "Visas",
+              "For international students, a conduct finding can surface in records that immigration processes read, so a wrong flag carries a heavier cost than any grade."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "use-it-safely",
       "title": "How to use it safely: read the flags sentence by sentence, then compare against your writing process",
       "body": "Used as a prompt to look, the detector is genuinely useful; used as a verdict, it is dangerous. So once you finish the limits section above, do exactly what it suggests: [check a passage of your own writing with the detector at the top of this page](#draft-check), and work through the result in four moves.",
-      "steps": [
-        {
-          "title": "Check text whose history you know",
-          "body": "Paste a passage where you can later verify every claim against your own drafts and notes."
-        },
-        {
-          "title": "Read the flags sentence by sentence",
-          "body": "For each flag, ask: is this formula, quotation or boilerplate — or a passage I cannot account for?"
-        },
-        {
-          "title": "Compare against your writing process",
-          "body": "Open the drafts, outline or version history. Where a flag sits in a passage your process records cover, the record wins and the score loses."
-        },
-        {
-          "title": "Act only on what you can explain",
-          "body": "Rewrite formulaic scaffolding if you want a cleaner read, and keep the process records either way. That is the whole method."
-        }
-      ]
+      "table": {
+        "caption": "The four moves",
+        "columns": [
+          "Move",
+          "What you do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Check text whose history you know",
+              "Paste a passage where you can later verify every claim against your own drafts and notes."
+            ]
+          },
+          {
+            "cells": [
+              "Read the flags sentence by sentence",
+              "For each flag, ask: is this formula, quotation or boilerplate — or a passage I cannot account for?"
+            ]
+          },
+          {
+            "cells": [
+              "Compare against your writing process",
+              "Open the drafts, outline or version history. Where a flag sits in a passage your process records cover, the record wins and the score loses."
+            ]
+          },
+          {
+            "cells": [
+              "Act only on what you can explain",
+              "Rewrite formulaic scaffolding if you want a cleaner read, and keep the process records either way. That is the whole method."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "why-free",
@@ -287,24 +403,39 @@
       "id": "when-to-check",
       "title": "When a check is worth running",
       "body": "The tool is built around one moment: the last look before the text leaves your hands. These are the situations it fits.",
-      "items": [
-        {
-          "title": "Before you submit",
-          "body": "You used AI tools to draft, outline or polish an essay, and you want to know how much of the result still reads machine-written before your instructor sees it."
-        },
-        {
-          "title": "After heavy editing",
-          "body": "You rewrote an AI draft in your own words and want to confirm the rewrite actually changed how the text reads, not just its wording."
-        },
-        {
-          "title": "Reviewing work you commissioned",
-          "body": "You hired a writer and want a second signal on the draft before you pay for it, beside your own read-through."
-        },
-        {
-          "title": "Checking your own older writing",
-          "body": "Template-heavy writing — cover letters, documentation, application essays — sometimes patterns like generated text. A check tells you which passages could be misread, so you can loosen them up."
-        }
-      ]
+      "table": {
+        "caption": "When a check earns its keep",
+        "columns": [
+          "Moment",
+          "What the check tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Before you submit",
+              "You used AI tools to draft, outline or polish an essay, and you want to know how much of the result still reads machine-written before your instructor sees it."
+            ]
+          },
+          {
+            "cells": [
+              "After heavy editing",
+              "You rewrote an AI draft in your own words and want to confirm the rewrite actually changed how the text reads, not just its wording."
+            ]
+          },
+          {
+            "cells": [
+              "Reviewing work you commissioned",
+              "You hired a writer and want a second signal on the draft before you pay for it, beside your own read-through."
+            ]
+          },
+          {
+            "cells": [
+              "Checking your own older writing",
+              "Template-heavy writing — cover letters, documentation, application essays — sometimes patterns like generated text. A check tells you which passages could be misread, so you can loosen them up."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "privacy",
