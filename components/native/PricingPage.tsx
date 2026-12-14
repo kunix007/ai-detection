@@ -18,6 +18,26 @@ import { RichText } from "./RichText";
 
 type PlanCopy = { title: string; body: string };
 
+/**
+ * Split a plan's approved body copy into scannable fragments without changing
+ * a word: at sentence ends, then at "; " and ": ", and at a comma when the
+ * next fragment starts a number (so "100 saved documents, 50 PDF downloads a
+ * month" reads as one fact per line). Long plan paragraphs otherwise stack
+ * into a wall of 30-word items.
+ */
+function planFacts(body: string): string[] {
+  const sentences = body.split(/(?<=[.!?])\s+/);
+  const facts: string[] = [];
+  for (const sentence of sentences) {
+    const parts = sentence.split(/(?<=[;:])\s+|,\s+(?=(?:up to )?\d)/);
+    for (const part of parts) {
+      const trimmed = part.trim();
+      if (trimmed.length > 0) facts.push(trimmed);
+    }
+  }
+  return facts;
+}
+
 function planCopyById(content: PageContent): Record<string, PlanCopy> {
   const plans = content.sections.find((section) => section.id === "plans");
   const items = plans?.items ?? [];
@@ -159,7 +179,13 @@ export function PricingPage({ content, config }: { content: PageContent; config:
             {detailCopy.map((c) => (
               <li className="plan-detail" key={c.title}>
                 <h3 className="plan-says">{c.title}</h3>
-                <RichText className="plan-body" text={c.body} />
+                <ul className="plan-facts">
+                  {planFacts(c.body).map((fact, index) => (
+                    <li key={index}>
+                      <RichText as="span" text={fact} />
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
