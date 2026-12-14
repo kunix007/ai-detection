@@ -487,7 +487,6 @@
       "body": "The checker itself lives on the tool page: paste, upload, read the score.",
       "flow": [
         "Open the free AI detector",
-        "Paste text or drop a PDF, DOCX or TXT",
         "Check this draft — on your device",
         "Overall percentage + each flagged sentence"
       ],
