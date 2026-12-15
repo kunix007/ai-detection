@@ -69,7 +69,6 @@ function Card({
 }) {
   return (
     <article className={featured ? "plan plan--featured" : "plan"}>
-      {featured ? <p className="plan-flag">Recommended</p> : null}
       <h2 className="plan-name">{name}</h2>
       <p className="plan-price">
         <span className="plan-amount">{price}</span>
@@ -144,7 +143,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 name="Pro"
                 price="$1"
                 strike="$9.95/mo"
-                note="first month, then $9.95/mo"
+                note="Recommended — first month, then $9.95/mo"
                 featured
                 footer={<p className="plan-state">On sale soon</p>}
               />
@@ -153,7 +152,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 name="Pro yearly"
                 price="$8.25/mo"
                 strike="$9.95/mo"
-                note="billed $99 once a year"
+                note="Recommended — billed $99 once a year"
                 featured
                 footer={<p className="plan-state">On sale soon</p>}
               />
