@@ -58,7 +58,7 @@
     },
     {
       "question": "How long does a refund take?",
-      "answer": "We review requests as fast as we can match them to the payment. Once approved, the refund goes back through Stripe to the card you paid with; how fast your bank posts it depends on the bank, usually within a few business days."
+      "answer": "We review requests as fast as we can match them to the payment. Once approved, the refund goes back through Waffo to the card you paid with; how fast your bank posts it depends on the bank, usually within a few business days."
     }
   ]
 }

@@ -28,7 +28,7 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions and billing",
-      "body": "Paid plans are billed monthly or yearly through Stripe and renew at the rate shown when you bought them unless you cancel first. You can cancel anytime and keep access to the end of the paid period. Refunds follow the refunds and cancellation page."
+      "body": "Paid plans are billed monthly or yearly through Waffo and renew at the rate shown when you bought them unless you cancel first. You can cancel anytime and keep access to the end of the paid period. Refunds follow the refunds and cancellation page."
     },
     {
       "id": "acceptable-use",

@@ -117,7 +117,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Plans will check out through Stripe once sales open. Cancel anytime."
+      "body": "Plans will check out through Waffo once sales open. Cancel anytime."
     }
   ],
   "faq": [
@@ -139,7 +139,7 @@
     },
     {
       "question": "A charge on my card looks wrong — who do I write?",
-      "answer": "Use the [contact form](/contact/) with the plan name, the date and the amount, and the owner will look into it. Billing runs through Stripe, which also handles the secure checkout."
+      "answer": "Use the [contact form](/contact/) with the plan name, the date and the amount, and the owner will look into it. Billing runs through Waffo, which also handles the secure checkout."
     }
   ],
   "schema": {
@@ -201,7 +201,7 @@
             "name": "A charge on my card looks wrong — who do I write?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the contact form with the plan name, the date and the amount, and the owner will look into it. Billing runs through Stripe, which also handles the secure checkout."
+              "text": "Use the contact form with the plan name, the date and the amount, and the owner will look into it. Billing runs through Waffo, which also handles the secure checkout."
             }
           }
         ]

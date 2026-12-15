@@ -16,7 +16,7 @@
         },
         {
           "title": "A billing or plan question",
-          "body": "Name the plan, the date of the charge and the amount. Payments run through Stripe, so include the email address on the payment if it differs from your account."
+          "body": "Name the plan, the date of the charge and the amount. Payments run through Waffo, so include the email address on the payment if it differs from your account."
         },
         {
           "title": "A privacy or deletion request",

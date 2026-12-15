@@ -31,7 +31,7 @@
         },
         {
           "title": "Payments",
-          "body": "Payments are processed by Stripe. The site receives your plan and payment status, not your full card details."
+          "body": "Payments are processed by Waffo. The site receives your plan and payment status, not your full card details."
         },
         {
           "title": "Contact messages",

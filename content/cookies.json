@@ -31,7 +31,7 @@
         },
         {
           "title": "Checkout",
-          "body": "Payments run on Stripe, which sets its own cookies during checkout for fraud prevention. We never see those cookie contents; read the Stripe cookie notice at checkout."
+          "body": "Payments run on Waffo, which sets its own cookies during checkout for fraud prevention. We never see those cookie contents; read the Waffo cookie notice at checkout."
         }
       ]
     },
