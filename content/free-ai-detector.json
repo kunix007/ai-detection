@@ -235,7 +235,7 @@
     {
       "id": "limits",
       "title": "False-flag risk: when not to trust a single score",
-      "body": "Every AI checker estimates; none of them proves anything. If you are weighing whether a score deserves your trust at all, our guide to [ai detection false positives](/) walks through the documented cases where writing a person actually wrote was flagged as AI. These limits apply to the score you get here, and the sections below cover the situations where false flags are most common.",
+      "body": "Every AI checker estimates; none of them proves anything. If you are weighing whether a score deserves your trust at all, our guide to [ai detection false positives](/) walks through the documented cases where writing a person actually wrote was flagged as AI. For a teacher, the useful next step after a flag is to ask for the draft history or discuss the passage with the student; this free AI detector can prompt that review, but it cannot replace it. These limits apply to the score you get here, and the sections below cover the situations where false flags are most common.",
       "table": {
         "caption": "Limits every checker shares",
         "columns": [
@@ -299,7 +299,25 @@
     {
       "id": "night-before-routine",
       "title": "Your night-before routine: paste, flag, rewrite, re-run",
-      "body": "The night before submission is exactly when the detector above earns its keep: a free pass over the finished draft, run on your own machine before anyone else reads it. The routine is the four moves in the heading. Paste the final text into [the detector at the top of this page](#draft-check) — or add the DOCX, PDF or TXT file you will actually submit; it opens in your browser and is never uploaded. Read one overall percentage for the whole draft, then walk the sentence flags in the margin. Rewrite what deserves it, and re-run the check on the edited text to confirm the flags on your own sentences are gone.",
+      "body": "The night before submission is exactly when the detector above earns its keep: a free pass over the finished draft, run on your own machine before anyone else reads it. The routine is the four moves below.",
+      "steps": [
+        {
+          "title": "Paste",
+          "body": "Paste the final text into [the detector at the top of this page](#draft-check) — or add the DOCX, PDF or TXT file you will actually submit; it opens in your browser and is never uploaded."
+        },
+        {
+          "title": "Read",
+          "body": "Read one overall percentage for the whole draft, then walk the sentence flags in the margin."
+        },
+        {
+          "title": "Rewrite",
+          "body": "Rewrite what deserves it."
+        },
+        {
+          "title": "Re-check",
+          "body": "Re-run the check on the edited text to confirm the flags on your own sentences are gone."
+        }
+      ],
       "table": {
         "caption": "Habits that keep the night-before check honest",
         "columns": [

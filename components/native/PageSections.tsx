@@ -23,7 +23,7 @@ export function SectionContent({ section, figure }: { section: PageSection; figu
         <ol className="step-list">
           {section.steps.map((step) => (
             <li key={step.title}>
-              <h3>{step.title}</h3>
+              <h3><RichText as="span" text={step.title} /></h3>
               <RichText text={step.body} />
             </li>
           ))}

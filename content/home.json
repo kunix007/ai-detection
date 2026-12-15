@@ -57,7 +57,7 @@
     {
       "id": "what-the-score-means",
       "title": "What the score means",
-      "body": "The percentage is a probability, not a verdict. Read it with the flagged sentences beside it, and treat both as one signal among the others you already have about who wrote the text.",
+      "body": "The percentage is a probability, not a verdict. Read it with the flagged sentences beside it, and treat both as one signal among the others you already have about who wrote the text. For revision, this AI detection view works as a sorting aid: compare flagged claims with your notes and draft history before deciding what to rewrite.",
       "table": {
         "caption": "How to read the result",
         "columns": [

@@ -373,15 +373,10 @@ main {
   align-items: center;
   gap: 10px 12px;
   margin-top: 14px;
-  padding: 8px 14px;
-  border: 1.5px dashed var(--secondary);
-  border-radius: var(--radius-sm);
   color: var(--ink-muted);
 }
 .file-row:hover,
 .file-row:focus-within {
-  border: 2px solid var(--accent);
-  background: #FDFCF8;
   color: var(--ink);
 }
 .file-icon {
@@ -1431,6 +1426,9 @@ main {
 }
 .legal-page .copy-section {
   gap: 12px;
+}
+.legal-page .section-body > p {
+  max-width: 65ch;
 }
 
 /* ---------- footer ---------- */
