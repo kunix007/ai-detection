@@ -16,7 +16,7 @@ export function SectionContent({ section, figure }: { section: PageSection; figu
               <li key={label}>{label}</li>
             ))}
           </ol>
-          <figcaption>The whole loop runs in your browser — nothing uploads.</figcaption>
+          <figcaption>The whole loop runs in your browser: nothing uploads.</figcaption>
         </figure>
       ) : null}
       {section.steps?.length ? (

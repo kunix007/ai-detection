@@ -245,7 +245,7 @@
       "path": "/ai-detector-for-students/",
       "contentKey": "ai-detector-for-students",
       "role": "landing_variant",
-      "title": "AI Detector for Students — Check Your Draft Before Submit",
+      "title": "AI Detector for Students: Check Your Draft Before Submit",
       "description": "An AI detector for students to run before you submit: sentence-level flags, honest false-positive guidance, no sign-up, and your text never leaves your browser.",
       "index": true,
       "navLabel": "For Students",
@@ -1442,7 +1442,7 @@
       ]
     }
   ],
-  "footerNote": "AI Detection is an independent site run by its owner. Scores are estimates to guide your own editing — they are not proof of authorship and not affiliated with any detector company.",
+  "footerNote": "AI Detection is an independent site run by its owner. Scores are estimates to guide your own editing; they are not proof of authorship and not affiliated with any detector company.",
   "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",

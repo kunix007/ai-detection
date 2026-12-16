@@ -3,12 +3,20 @@ import type { PageContent } from "../../lib/content";
 import { formatLastUpdated, formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DraftSheet } from "./DraftSheet";
-import { PageSections } from "./PageSections";
+import { PageSections, type SectionFigure } from "./PageSections";
 import { RichText } from "./RichText";
 
 export function AiDetectorForStudentsPage({ route, config, content }: { route: Route; config: SiteConfig; content: PageContent }) {
   const t = uiStringsFor(config.language);
   const lastModified = route.lastModified;
+  const figures: Record<string, SectionFigure> = {
+    "why-original-writing-gets-flagged": {
+      src: "/images/marked-draft.png",
+      alt: "A hand holding a green highlighter marks one sentence near the margin of an open printed book.",
+      caption:
+        "A flag works like a highlighter mark: it points at the sentence worth rereading, not at a verdict.",
+    },
+  };
   return (
     <>
       <SiteHeader config={config} currentPath="/ai-detector-for-students/" />
@@ -25,7 +33,7 @@ export function AiDetectorForStudentsPage({ route, config, content }: { route: R
             <RichText className="lede lede-under" text={content.heroText} />
           </div>
         </section>
-        <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} />
+        <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} figures={figures} />
         {lastModified ? (
           <div className="page-inner">
             <p className="ss-hint">
