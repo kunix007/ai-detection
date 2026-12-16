@@ -1453,6 +1453,7 @@
   },
   "analyticsTags": {
     "ga4": "G-QWH4KT5ETM",
+    "cloudflare": "fa08b5c0104d48f69ebc25651d2745a2",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aidetection.dev"
