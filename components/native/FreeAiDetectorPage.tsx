@@ -1,5 +1,6 @@
 import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
+import Link from "next/link";
 import { formatLastUpdated, formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DraftSheet } from "./DraftSheet";
@@ -35,6 +36,12 @@ export function FreeAiDetectorPage({ route, config, content }: { route: Route; c
           </div>
         </section>
         <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} figures={figures} />
+        <div className="page-inner">
+          <p className="ss-hint">
+            Writing an essay right now? The same detector has a step-by-step student walkthrough:{" "}
+            <Link href="/ai-detector-for-students/">check your draft before you submit</Link>.
+          </p>
+        </div>
         {lastModified ? (
           <div className="page-inner">
             <p className="ss-hint">

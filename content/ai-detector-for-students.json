@@ -1,0 +1,117 @@
+{
+  "title": "AI Detector for Students — Check Your Draft Before Submit",
+  "description": "An AI detector for students to run before you submit: sentence-level flags, honest false-positive guidance, no sign-up, and your text never leaves your browser.",
+  "h1": "AI Detector for Students: Check Your Draft Before You Submit",
+  "heroText": "The detector above is preset for one job: the last pass on your draft before it goes in. Paste your finished essay or open a PDF, DOCX or TXT file, and get an overall AI-probability percentage plus the individual sentences flagged — run entirely in your browser, with no sign-up and nothing uploaded.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "check-your-draft-before-you-submit",
+      "title": "Check your draft before you submit",
+      "body": "The tool on this page is this site's own free detector, set up here for a pre-submission pass. Paste your full draft into the box, or read a PDF, DOCX or TXT file straight in — the file is opened in your browser and no server receives it. One run gives you an overall AI-probability percentage plus each sentence the model flags, so you can revise what looks weak and re-check before you hand it in. There is no sign-up in front of the tool and no character cap on the draft you paste. It is the same free detector as at [/free-ai-detector/](/free-ai-detector/), preset on this page for the final check before submitting.",
+      "items": [
+        {
+          "title": "One run, two reads",
+          "body": "The overall percentage tells you how the whole draft reads; the sentence-level flags show you where. The flags are what you act on — they name the exact sentences worth a second look."
+        },
+        {
+          "title": "Re-check as often as the draft changes",
+          "body": "Every run happens on your machine, so there is nothing to meter: revise a paragraph, paste the new version, run it again. The check is there each time your draft changes, not once per account."
+        }
+      ]
+    },
+    {
+      "id": "what-your-score-proves",
+      "title": "What your AI score does — and does not — prove",
+      "body": "Treat the score as a second opinion on your writing, the way you would treat a spell-checker's squiggle: useful for finding something worth looking at, not a verdict on you. It measures how closely your sentences resemble patterns common in AI-generated text. It does not measure who wrote them, and no single number should settle a judgment about your work.",
+      "items": [
+        {
+          "title": "What the number is",
+          "body": "A probability that the text resembles AI output, computed from patterns in the wording. It is an estimate with real uncertainty, which is why every score here sits next to its limitations rather than standing alone."
+        },
+        {
+          "title": "What it is not",
+          "body": "It is not evidence of cheating, and this site does not present it as one. A detector cannot identify an author; it can only say that some sentences read like AI output often does — which is a reason to look, not a reason to conclude."
+        }
+      ]
+    },
+    {
+      "id": "why-original-writing-gets-flagged",
+      "title": "Why original student writing gets flagged",
+      "body": "False positives are documented, and two causes come up again and again in student work. Understanding them is what makes a flag readable instead of frightening — a flag tells you the sentence resembles a pattern, not that it was written by a machine.",
+      "items": [
+        {
+          "title": "Non-native English patterns",
+          "body": "Writing by students whose first language is not English is disproportionately mislabelled as AI, because careful, conventional phrasing can resemble the patterns detectors look for. If this is you, a flag on your work means even less than usual."
+        },
+        {
+          "title": "Formulaic academic phrasing",
+          "body": "The structures academic writing teaches — thesis-led openings, summarising transitions, neat concluding sentences — are also the structures AI output imitates. A well-drilled essay can flag precisely because it is disciplined, not because it is generated."
+        }
+      ]
+    },
+    {
+      "id": "read-flags-against-your-drafts",
+      "title": "Read flagged sentences against your draft history",
+      "body": "Once you have your flags, do not accept the score as the final word — go to the materials only you have. Your drafts, notes and version records are the better evidence, because they show the sentence arriving in your own hand.",
+      "items": [
+        {
+          "title": "Find the sentence in an earlier draft",
+          "body": "Open your previous versions, your notes or your outline and look for the flagged sentence. If it appears in an early draft, or grew out of a note you wrote weeks ago, the flag has found a habit of yours — not a machine."
+        },
+        {
+          "title": "Ask what the flag is actually seeing",
+          "body": "For each flagged sentence, read it against the causes above: is it phrasing shaped by your first language, or a template your course taught? Naming the cause turns \"the detector flagged me\" into \"this sentence reads like a template, and here is why I wrote it that way.\""
+        }
+      ]
+    },
+    {
+      "id": "revise-with-evidence",
+      "title": "Revise your own writing with evidence",
+      "body": "Act on the flags the way an editor would: read each flagged sentence, decide whether it genuinely reads formulaic, and rewrite the ones that do — in your own voice, for clarity, not to dodge a score. Then run the revised draft through the detector above and watch the result change. The purpose is a draft you can defend sentence by sentence; the score moving is a side effect of that, not the goal.",
+      "items": [
+        {
+          "title": "Rewrite the sentences that deserve it",
+          "body": "If a flagged sentence is genuinely stock phrasing — the kind you could find in a thousand essays — say it the way you would say it out loud. If it says exactly what you mean and flags anyway, leave it: you now know why it flagged, and your draft history says the sentence is yours."
+        },
+        {
+          "title": "Re-run and compare",
+          "body": "Paste the revised draft into the detector above for a fresh run. Comparing the new flags with the old ones shows you which changes actually moved the needle — and which flags were never about the writing at all."
+        }
+      ]
+    },
+    {
+      "id": "keep-your-process-evidence",
+      "title": "What to keep if you need to explain your process",
+      "body": "The strongest protection for your work is a record of it being written. If a teacher ever questions the text, you will not win the conversation with a detector score — yours or theirs. You will win it by showing the process: how the draft grew from notes into paragraphs.",
+      "items": [
+        {
+          "title": "Keep the trail as you write",
+          "body": "Save your outlines, early drafts, reading notes and version history — Google Docs and Word both keep version records automatically; leave them on. A folder of dated drafts is the evidence no probability score can argue with."
+        },
+        {
+          "title": "Then check your draft",
+          "body": "When your records are in order, run the final version through the detector above once more, read the remaining flags against what you now know about your own writing, and submit."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the score final?",
+      "answer": "No. It is a second opinion — a probability that your text resembles AI output, not a judgment about you. The sections above explain how to read it against your own draft history, which is the stronger evidence."
+    },
+    {
+      "question": "Can my own writing be flagged?",
+      "answer": "Yes, and false positives are documented. \"Why original student writing gets flagged\" above names the two most common causes in student work: non-native English patterns and formulaic academic phrasing."
+    },
+    {
+      "question": "Does my text get uploaded?",
+      "answer": "No. The check runs in your browser, so your text and your files never leave your device — there is no server to send them to."
+    },
+    {
+      "question": "How do I re-check after revising?",
+      "answer": "Paste the revised draft into the detector above and run it again — there is no limit on runs and no sign-up between them."
+    }
+  ]
+}
