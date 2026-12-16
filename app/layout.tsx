@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Besley, Public_Sans } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import AnalyticsTags from "@/components/AnalyticsTags";
+import "./frame.css";
 import "./globals.css";
 import "./design.css";
 

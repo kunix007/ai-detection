@@ -984,19 +984,36 @@ main {
 .section-body .fact-list > li + li {
   margin-top: 10px;
 }
-.section-body .step-list > li {
-  margin-top: 14px;
+.section-body .step-list {
+  counter-reset: step;
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
 }
-/* Steps fill the section as a grid, so the section's content spans its whole
-   column instead of leaving an empty half beside the short heading. */
+.section-body .step-list > li {
+  counter-increment: step;
+  margin-top: 0;
+  padding: var(--space-s);
+  background: var(--paper-soft);
+  border-radius: var(--radius-sm);
+}
+.section-body .step-list > li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+/* Numbered cards separate each step; on wider screens the pairs share the
+   section's column so a visitor can compare their headings at a glance. */
 @media (min-width: 861px) {
   .section-body .step-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
-    gap: 14px 44px;
-  }
-  .section-body .step-list > li {
-    margin-top: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   /* Fact lists become aligned rows: the bold title holds a fixed label column on
      the left, the body sits beside it, so each long item scans from its anchor
@@ -1308,7 +1325,8 @@ main {
   color: var(--desk-muted);
 }
 .contact-aside h2 {
-  font-size: 1.25rem;
+  font-size: var(--step-3);
+  line-height: 1.25;
   color: var(--desk-ink);
   margin-bottom: 10px;
 }
