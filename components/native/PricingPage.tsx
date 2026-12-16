@@ -124,7 +124,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
               aria-pressed={billing === "year"}
               onClick={() => setBilling("year")}
             >
-              Yearly — save 17%
+              Yearly (save 17%)
             </button>
           </div>
 
@@ -143,7 +143,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 name="Pro"
                 price="$1"
                 strike="$9.95/mo"
-                note="Recommended — first month, then $9.95/mo"
+                note="Recommended: first month, then $9.95/mo"
                 featured
                 footer={<p className="plan-state">On sale soon</p>}
               />
@@ -152,7 +152,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 name="Pro yearly"
                 price="$8.25/mo"
                 strike="$9.95/mo"
-                note="Recommended — billed $99 once a year"
+                note="Recommended: billed $99 once a year"
                 featured
                 footer={<p className="plan-state">On sale soon</p>}
               />

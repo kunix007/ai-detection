@@ -66,6 +66,10 @@ export type PageSection = {
   /** A small code-drawn flow diagram: one labelled chip per stage, drawn in
    *  order, no photograph — the anchor a text-only screen lacks. */
   flow?: string[];
+  /** Caption for the flow diagram when the default does not fit the section. */
+  flowNote?: string;
+  /** Set true to lay the section's prose and flow beside its step cards. */
+  split?: boolean;
 };
 
 export type PageContent = {

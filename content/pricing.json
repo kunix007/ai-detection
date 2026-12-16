@@ -1,5 +1,5 @@
 {
-  "title": "AI Detector Pricing — Free Plan and Paid Plans | AI Detection",
+  "title": "AI Detector Pricing: Free Plan and Paid Plans | AI Detection",
   "description": "AI Detection plans compared: a free in-browser checker, Pro with an intro first month, and Studio for high-volume saved documents, PDF exports and batch scans. Cancel anytime.",
   "h1": "AI Detection pricing",
   "heroText": "Students and teachers check one document at a time and need nothing more than the free checker. Writers, editors and reviewers who work through documents every week save time on saved records, downloadable reports and batch scans. Pick the shape that matches your week.",
@@ -24,11 +24,11 @@
         },
         {
           "title": "Studio — $19.95/mo",
-          "body": "For editors, research groups and departments that run checks all week — the tier built for volume. The exact numbers are in the comparison table below."
+          "body": "For editors, research groups and departments that run checks all week: the tier built for volume. The exact numbers are in the comparison table below."
         },
         {
           "title": "Studio yearly — $16.58/mo",
-          "body": "Save 17% against monthly; billed $199 once a year. The same Studio entitlements, at the lowest rate the site offers — the best value if you will keep the plan a year."
+          "body": "Save 17% against monthly; billed $199 once a year. The same Studio entitlements, at the lowest rate the site offers, the best value if you will keep the plan a year."
         }
       ]
     },
@@ -138,7 +138,7 @@
       "answer": "Refunds follow the terms on the [refunds and cancellation](/refund/) page: what qualifies, and how to request one. Cancel-anytime means no future charge, and a qualifying purchase is refunded."
     },
     {
-      "question": "A charge on my card looks wrong — who do I write?",
+      "question": "A charge on my card looks wrong: who do I write?",
       "answer": "Use the [contact form](/contact/) with the plan name, the date and the amount, and the owner will look into it. Billing runs through Waffo, which also handles the secure checkout."
     }
   ],
@@ -198,7 +198,7 @@
           },
           {
             "@type": "Question",
-            "name": "A charge on my card looks wrong — who do I write?",
+            "name": "A charge on my card looks wrong: who do I write?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Use the contact form with the plan name, the date and the amount, and the owner will look into it. Billing runs through Waffo, which also handles the secure checkout."

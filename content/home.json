@@ -1,5 +1,5 @@
 {
-  "title": "AI Detection — Check Text for AI, Free & No Sign-Up",
+  "title": "AI Detection: Check Text for AI, Free & No Sign-Up",
   "description": "Paste text or upload a PDF, DOCX or TXT and get an overall AI-probability score with every flagged sentence highlighted. Runs in your browser, free, no sign-up.",
   "h1": "AI Detection: check text for AI, free, no sign-up",
   "heroText": "Paste your text or upload a PDF, DOCX or TXT file, and this AI detection tool gives you one overall AI-probability percentage plus every sentence it flags, right on the page. The check runs in your browser: your text and files never leave your device. There is no sign-up and no character cap, so you can run the check you came for now, and again tomorrow.",
@@ -30,13 +30,13 @@
           {
             "cells": [
               "Paste or upload",
-              "Drop your text into the box above, or add a file — the extraction happens on your own device, so nothing leaves it."
+              "Drop your text into the box above, or add a file: the extraction happens on your own device, so nothing leaves it."
             ]
           },
           {
             "cells": [
               "The check runs in your browser",
-              "An on-device classifier judges how closely each sentence matches writing that AI models tend to produce — no server, so no queue."
+              "An on-device classifier judges how closely each sentence matches writing that AI models tend to produce: no server, so no queue."
             ]
           },
           {
@@ -48,7 +48,7 @@
           {
             "cells": [
               "Decide what to change",
-              "Rewrite the sentences that stand out and check again — seconds per pass, so it fits as the last step before you submit."
+              "Rewrite the sentences that stand out and check again: seconds per pass, so it fits as the last step before you submit."
             ]
           }
         ]
@@ -80,7 +80,7 @@
           {
             "cells": [
               "False positives happen",
-              "No detector is right every time. Formulaic writing — a form letter, boilerplate instructions, heavily templated academic prose — can score high even when a person wrote every word. A false positive on genuinely human-written text is the main risk to weigh, and it is why this tool gives you the sentences, not just a number."
+              "No detector is right every time. Formulaic writing (a form letter, boilerplate instructions, heavily templated academic prose) can score high even when a person wrote every word. A false positive on genuinely human-written text is the main risk to weigh, and it is why this tool gives you the sentences, not just a number."
             ]
           },
           {
@@ -162,13 +162,13 @@
           {
             "cells": [
               "Word choice and stock phrases",
-              "Transitions like \"moreover\" and hedges like \"it is important to note\" appear in classrooms and chatbots alike — which is exactly why formulaic writing is the hard case in the next section."
+              "Transitions like \"moreover\" and hedges like \"it is important to note\" appear in classrooms and chatbots alike, which is exactly why formulaic writing is the hard case in the next section."
             ]
           },
           {
             "cells": [
               "English, one sentence at a time",
-              "The model is trained on English, so the score you see is an English-language estimate — and it is given per sentence, which is why the result lists individual flags instead of one bare number."
+              "The model is trained on English, so the score you see is an English-language estimate, and it is given per sentence, which is why the result lists individual flags instead of one bare number."
             ]
           }
         ]
@@ -226,13 +226,13 @@
           {
             "cells": [
               "Are AI detectors reliable enough for a grade?",
-              "The universities that tested them concluded: not on their own. That is the same reading this site gives its own score — a prompt to look, never a verdict."
+              "The universities that tested them concluded: not on their own. That is the same reading this site gives its own score: a prompt to look, never a verdict."
             ]
           },
           {
             "cells": [
               "What the pilots measured",
-              "False positives concentrate in exactly the writing schools see most — non-native writers' essays and formulaic prose — so an error rate that looks small in a lab becomes a large one in a classroom."
+              "False positives concentrate in exactly the writing schools see most (non-native writers' essays and formulaic prose), so an error rate that looks small in a lab becomes a large one in a classroom."
             ]
           }
         ]
@@ -241,7 +241,7 @@
     {
       "id": "watched-writing-cases",
       "title": "Flagged as AI while the teacher watched the student write",
-      "body": "The clearest false positives are the ones caught in the open. In May 2023, an instructor at Texas A&M University–Commerce ran his class's essays through ChatGPT and threatened to fail everyone it called AI-written; students cleared themselves by showing their Google Docs edit histories — the record of the writing actually happening. Cases like that one are why every recommendation on this page points at drafts and version history: the process record settles what a percentage cannot.",
+      "body": "The clearest false positives are the ones caught in the open. In May 2023, an instructor at Texas A&M University–Commerce ran his class's essays through ChatGPT and threatened to fail everyone it called AI-written; students cleared themselves by showing their Google Docs edit histories: the record of the writing actually happening. Cases like that one are why every recommendation on this page points at drafts and version history: the process record settles what a percentage cannot.",
       "items": [
         {
           "title": "What these cases have in common",
@@ -269,7 +269,7 @@
           {
             "cells": [
               "Scholarships",
-              "Integrity findings can put merit scholarships and financial aid at risk — money lost over what is, in the end, a statistical estimate."
+              "Integrity findings can put merit scholarships and financial aid at risk: money lost over what is, in the end, a statistical estimate."
             ]
           },
           {
@@ -301,7 +301,7 @@
           {
             "cells": [
               "Read the flags sentence by sentence",
-              "For each flag, ask: is this formula, quotation or boilerplate — or a passage I cannot account for?"
+              "For each flag, ask: is this formula, quotation or boilerplate, or a passage I cannot account for?"
             ]
           },
           {
@@ -326,7 +326,7 @@
       "items": [
         {
           "title": "What paying adds",
-          "body": "Paid plans add what you take away — saved scans you can reopen, flagged-up PDF reports, checking several files at once, and shareable report links. The full list is on the pricing page."
+          "body": "Paid plans add what you take away: saved scans you can reopen, flagged-up PDF reports, checking several files at once, and shareable report links. The full list is on the pricing page."
         }
       ],
       "table": {
@@ -431,7 +431,7 @@
           {
             "cells": [
               "Checking your own older writing",
-              "Template-heavy writing — cover letters, documentation, application essays — sometimes patterns like generated text. A check tells you which passages could be misread, so you can loosen them up."
+              "Template-heavy writing (cover letters, documentation, application essays) sometimes patterns like generated text. A check tells you which passages could be misread, so you can loosen them up."
             ]
           }
         ]
@@ -463,7 +463,7 @@
           {
             "cells": [
               "Does a server receive my text or file?",
-              "No. Nothing is uploaded — not even a file's name."
+              "No. Nothing is uploaded, not even a file's name."
             ]
           },
           {
@@ -487,13 +487,13 @@
       "body": "The checker itself lives on the tool page: paste, upload, read the score.",
       "flow": [
         "Open the free AI detector",
-        "Check this draft — on your device",
+        "Check this draft, on your device",
         "Overall percentage + each flagged sentence"
       ],
       "steps": [
         {
           "title": "Start your free AI detection",
-          "body": "Open the [free AI detector](/free-ai-detector/) and run your first check now — no sign-up, no cap, nothing uploaded. If you later want saved scans and PDF reports, [the plans](/pricing/) are one click away too."
+          "body": "Open the [free AI detector](/free-ai-detector/) and run your first check now: no sign-up, no cap, nothing uploaded. If you later want saved scans and PDF reports, [the plans](/pricing/) are one click away too."
         }
       ]
     }
@@ -505,7 +505,7 @@
     },
     {
       "question": "How accurate is the score?",
-      "answer": "It is an honest probability, not a guarantee. Like every AI detector, it can flag human-written text by mistake — a false positive — especially formal or templated writing. That is why the result shows the overall percentage plus each flagged sentence, so you can judge the passages yourself instead of trusting one number."
+      "answer": "It is an honest probability, not a guarantee. Like every AI detector, it can flag human-written text by mistake (a false positive), especially formal or templated writing. That is why the result shows the overall percentage plus each flagged sentence, so you can judge the passages yourself instead of trusting one number."
     },
     {
       "question": "Can it check a PDF or Word document?",
@@ -513,7 +513,7 @@
     },
     {
       "question": "What should I do if my text scores high?",
-      "answer": "Read the flagged sentences first. If the writing is yours and those passages are formulaic, rewrite them in your own voice and check again. If the score still seems wrong for text you know is human-written, treat the result as a false positive — and you can [tell us through the contact form](/contact/) what you pasted and what you expected, so it helps improve the tool."
+      "answer": "Read the flagged sentences first. If the writing is yours and those passages are formulaic, rewrite them in your own voice and check again. If the score still seems wrong for text you know is human-written, treat the result as a false positive, and you can [tell us through the contact form](/contact/) what you pasted and what you expected, so it helps improve the tool."
     },
     {
       "question": "Do paid plans give more accurate detection?",

@@ -18,7 +18,7 @@ const figures: Record<string, SectionFigure> = {
     src: "/images/two-readers.png",
     alt: "Two readers sitting on a yellow sofa going over the same papers in an orange folder, one pointing at a page.",
     caption:
-      "A check reads like a second reader's notes on the same pages — it starts the conversation, it does not end it.",
+      "A check reads like a second reader's notes on the same pages: it starts the conversation, it does not end it.",
   },
 };
 

@@ -1,5 +1,5 @@
 {
-  "title": "Contact AI Detection — Send a Message | AI Detection",
+  "title": "Contact AI Detection: Send a Message | AI Detection",
   "description": "Write to AI Detection about a result that looks wrong, a billing question, a privacy request or a missing feature. The owner reads every message from the form.",
   "h1": "Contact AI Detection",
   "heroText": "The message form below goes straight to the site's owner, an independent operator who reads every message. Tell the site what you need and include the details listed for your kind of message so it can be acted on.",
@@ -20,7 +20,7 @@
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what data you are asking about — saved documents, account details or a contact message — and the site will confirm what exists and delete what you ask."
+          "body": "Say what data you are asking about (saved documents, account details or a contact message), and the site will confirm what exists and delete what you ask."
         },
         {
           "title": "A missing feature",

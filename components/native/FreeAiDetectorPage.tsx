@@ -12,7 +12,7 @@ const figures: Record<string, SectionFigure> = {
     src: "/images/laptop-evening.png",
     alt: "An open laptop on a wooden table in dim evening light, a printed magazine lying beside it.",
     caption:
-      "The scoring runs inside this browser tab — the draft never leaves your machine, whatever the hour.",
+      "The scoring runs inside this browser tab: the draft never leaves your machine, whatever the hour.",
   },
 };
 

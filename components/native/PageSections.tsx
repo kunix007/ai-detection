@@ -6,29 +6,44 @@ export type SectionFigure = { src: string; alt: string; caption: string };
 
 /** A section's own content: body prose, steps, items and the comparison table. */
 export function SectionContent({ section, figure }: { section: PageSection; figure?: SectionFigure }) {
+  const flowFigure = section.flow?.length ? (
+    <figure className="section-flow">
+      <ol>
+        {section.flow.map((label) => (
+          <li key={label}>{label}</li>
+        ))}
+      </ol>
+      <figcaption>{section.flowNote ?? "The whole loop runs in your browser: nothing uploads."}</figcaption>
+    </figure>
+  ) : null;
+  const body = section.body ? <RichText text={section.body} /> : null;
+  const stepList = section.steps?.length ? (
+    <ol className="step-list">
+      {section.steps.map((step) => (
+        <li key={step.title}>
+          <h3><RichText as="span" text={step.title} /></h3>
+          <RichText text={step.body} />
+        </li>
+      ))}
+    </ol>
+  ) : null;
   return (
     <div className="section-body">
-      {section.body ? <RichText text={section.body} /> : null}
-      {section.flow?.length ? (
-        <figure className="section-flow">
-          <ol>
-            {section.flow.map((label) => (
-              <li key={label}>{label}</li>
-            ))}
-          </ol>
-          <figcaption>The whole loop runs in your browser: nothing uploads.</figcaption>
-        </figure>
-      ) : null}
-      {section.steps?.length ? (
-        <ol className="step-list">
-          {section.steps.map((step) => (
-            <li key={step.title}>
-              <h3><RichText as="span" text={step.title} /></h3>
-              <RichText text={step.body} />
-            </li>
-          ))}
-        </ol>
-      ) : null}
+      {section.split && stepList ? (
+        <div className="section-split">
+          <div>
+            {body}
+            {flowFigure}
+          </div>
+          {stepList}
+        </div>
+      ) : (
+        <>
+          {body}
+          {stepList}
+          {flowFigure}
+        </>
+      )}
       {section.items?.length ? (
         <ul className="fact-list">
           {section.items.map((item) => (

@@ -9,6 +9,13 @@
       "id": "check-your-draft-before-you-submit",
       "title": "Check your draft before you submit",
       "body": "The tool on this page is this site's own free detector, set up here for a pre-submission pass. It is the same AI detector for students as at [/free-ai-detector/](/free-ai-detector/): there is no sign-up in front of it and no character cap on the draft you paste, and the file is opened in your browser, so no server ever receives it.",
+      "split": true,
+      "flow": [
+        "Paste the draft or open the file",
+        "Run the check in your browser",
+        "Overall percentage and flagged sentences",
+        "Revise and re-run"
+      ],
       "steps": [
         {
           "title": "Paste or open the draft",
@@ -37,7 +44,34 @@
           "title": "What it is not",
           "body": "It is not evidence of cheating, and this site does not present it as one. A detector cannot identify an author; it can only say that some sentences read like AI output often does, which is a reason to look, not a reason to conclude. Research reaches the same conclusion from the theory side: telling AI text from human text reliably gets harder, not easier, as models improve [Sadasivan et al., 2023](https://arxiv.org/abs/2305.18159)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The score, in one line each",
+        "columns": [
+          "Question",
+          "What the score answers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What it measures",
+              "How closely your sentences resemble patterns common in AI-generated text."
+            ]
+          },
+          {
+            "cells": [
+              "What it cannot measure",
+              "Who wrote them: a detector cannot identify an author."
+            ]
+          },
+          {
+            "cells": [
+              "What a flag is for",
+              "A reason to look at the sentence, not a reason to conclude."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "why-original-writing-gets-flagged",
@@ -46,7 +80,7 @@
       "items": [
         {
           "title": "Non-native English patterns",
-          "body": "Writing by students whose first language is not English is disproportionately mislabelled as AI, because careful, conventional phrasing can resemble the patterns detectors look for. [Liang et al., 2023](https://arxiv.org/abs/2304.02819) measured this across seven popular GPT detectors and found non-native English essays flagged far more often. If this is you, a flag on your work means even less than usual."
+          "body": "Writing by students whose first language is not English is disproportionately mislabelled as AI, because careful, conventional phrasing can resemble the patterns detectors look for. [Liang et al., 2023](https://arxiv.org/abs/2304.02819) measured this across seven popular GPT detectors and found non-native English essays flagged far more often. Stanford HAI covered the same study for what it means in classrooms ([Stanford HAI, 2023](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers/)). If this is you, a flag on your work means even less than usual."
         },
         {
           "title": "Formulaic academic phrasing",
@@ -57,7 +91,7 @@
     {
       "id": "read-flags-against-your-drafts",
       "title": "Read flagged sentences against your draft history",
-      "body": "Once you have your flags, do not accept the score as the final word. Go to the materials only you have: your drafts, notes and version records are the better evidence, because they show the sentence arriving in your own hand.",
+      "body": "Once you have your flags, do not accept the score as the final word. Go to the materials only you have: your drafts, notes and version records are the better evidence, because they show the sentence arriving in your own hand. An AI detector for students cannot see any of that, which is why the draft history is the stronger half of the conversation.",
       "items": [
         {
           "title": "Find the sentence in an earlier draft",
@@ -67,12 +101,26 @@
           "title": "Ask what the flag is actually seeing",
           "body": "For each flagged sentence, read it against the causes above: is it phrasing shaped by your first language, or a template your course taught? Naming the cause turns \"the detector flagged me\" into \"this sentence reads like a template, and here is why I wrote it that way.\""
         }
-      ]
+      ],
+      "flow": [
+        "Run the check",
+        "Open the first flagged sentence",
+        "Find it in an earlier draft",
+        "Decide with the draft history"
+      ],
+      "flowNote": "The loop this section describes: the flag starts the look, your draft history settles it."
     },
     {
       "id": "revise-with-evidence",
       "title": "Revise your own writing with evidence",
       "body": "Act on the flags the way an editor would: read each flagged sentence, decide whether it genuinely reads formulaic, and rewrite the ones that do, in your own voice and for clarity, not to dodge a score. Then run the revised draft through the AI detector for students above and watch the result change. The purpose is a draft you can defend sentence by sentence; the score moving is a side effect of that, not the goal.",
+      "flow": [
+        "Read each flagged sentence",
+        "Decide if it genuinely reads formulaic",
+        "Rewrite in your own voice",
+        "Re-run and compare the flags"
+      ],
+      "flowNote": "Every re-run happens on your machine: there is no cap on runs and no sign-up between them.",
       "items": [
         {
           "title": "Rewrite the sentences that deserve it",
@@ -90,11 +138,33 @@
       "body": "The strongest protection for your work is a record of it being written. If a teacher ever questions the text, you will not win the conversation with a detector score, yours or theirs. You will win it by showing the process: how the draft grew from notes into paragraphs. The table below maps each piece of evidence to where it already lives and what it shows.",
       "table": {
         "caption": "Process evidence a conversation about authorship can be built on",
-        "columns": ["Keep", "Where it lives already", "What it shows"],
+        "columns": [
+          "Keep",
+          "Where it lives already",
+          "What it shows"
+        ],
         "rows": [
-          { "cells": ["Outlines and early drafts", "Google Docs or Word version history", "The draft growing from your notes into paragraphs"] },
-          { "cells": ["Reading notes", "Your notes folder or notebook", "The sources each paragraph came from"] },
-          { "cells": ["Dated final versions", "A folder you save each draft into", "When each version was written"] }
+          {
+            "cells": [
+              "Outlines and early drafts",
+              "Google Docs or Word version history",
+              "The draft growing from your notes into paragraphs"
+            ]
+          },
+          {
+            "cells": [
+              "Reading notes",
+              "Your notes folder or notebook",
+              "The sources each paragraph came from"
+            ]
+          },
+          {
+            "cells": [
+              "Dated final versions",
+              "A folder you save each draft into",
+              "When each version was written"
+            ]
+          }
         ]
       },
       "items": [
