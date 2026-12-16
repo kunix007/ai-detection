@@ -202,6 +202,7 @@ export function DraftSheet({
           </svg>
           <label className="file-button">
             {t.fileLabel}
+            <span className="file-choose" aria-hidden="true">{t.fileChoose}</span>
             <input
               ref={fileRef}
               data-tool-input="file"

@@ -25,6 +25,7 @@ const primary = {
   draftHint: "Paste a paragraph or a whole essay. The counter is only a guide.",
   draftPlaceholder: "Paste your draft…",
   fileLabel: "…or choose a PDF, DOCX or TXT file",
+  fileChoose: "Choose file",
   fileHint: "TXT, DOCX or PDF. The words stay in this tab.",
   fileChosen: "File chosen: {name}",
   fileClear: "Remove file",
