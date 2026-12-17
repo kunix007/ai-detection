@@ -251,6 +251,17 @@
       "navLabel": "For Students",
       "lastModified": "2026-12-16",
       "canonical": "/ai-detector-for-students/"
+    },
+    {
+      "path": "/ai-detector-for-teachers/",
+      "contentKey": "ai-detector-for-teachers",
+      "role": "landing_variant",
+      "title": "AI Detector for Teachers — No Upload, False-Flag Evidence",
+      "description": "Check student work for AI writing without uploading it: the detector runs on your device, with sentence-level flags, false-positive evidence and honest limits.",
+      "index": true,
+      "navLabel": "For Teachers",
+      "lastModified": "2026-12-17",
+      "canonical": "/ai-detector-for-teachers/"
     }
   ],
   "nav": [
@@ -269,6 +280,10 @@
     {
       "label": "For Students",
       "href": "/ai-detector-for-students/"
+    },
+    {
+      "label": "For Teachers",
+      "href": "/ai-detector-for-teachers/"
     }
   ],
   "navGroups": [],
