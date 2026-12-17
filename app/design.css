@@ -264,7 +264,7 @@ main {
   margin-bottom: 20px;
 }
 .tool-first h1 {
-  font-size: clamp(1.875rem, 1.2rem + 1.75vw, 2.25rem);
+  font-size: var(--step-4);
   line-height: 1.1;
   color: var(--desk-ink);
   max-width: none;
@@ -997,9 +997,24 @@ main {
 .section-body .fact-list {
   list-style: none;
   padding-left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
 }
-.section-body .fact-list > li + li {
-  margin-top: 10px;
+.section-body .fact-list > li {
+  margin-top: 0;
+  padding: var(--space-s);
+  /* A tile is a light surface even inside a dark band, so it carries
+     the sheet's own ink instead of inheriting the band's. */
+  color: var(--ink);
+  background: var(--paper-soft);
+  border-radius: var(--radius-sm);
+}
+.section-body .fact-list > li h3 {
+  margin: 0 0 var(--space-xs);
+}
+.section-body .fact-list > li p {
+  margin: 0;
 }
 .section-body .step-list {
   counter-reset: step;
@@ -1042,22 +1057,11 @@ main {
   .section-body .step-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  /* Fact lists become aligned rows: the bold title holds a fixed label column on
-     the left, the body sits beside it, so each long item scans from its anchor
-     instead of reading as one wall of text. */
-  .section-body .fact-list > li {
-    display: grid;
-    grid-template-columns: minmax(7rem, 25%) minmax(0, 1fr);
-    gap: 4px 28px;
-    align-items: baseline;
-    padding: 12px 0;
-    margin-top: 0;
-  }
-  .section-body .fact-list > li h3 {
-    margin: 0;
-  }
-  .section-body .fact-list > li p {
-    margin: 0;
+  /* Fact lists become a card grid on wide screens: each item is its own
+     paper tile, so a stack of long items scans tile by tile instead of
+     reading as one wall of text. */
+  .section-body .fact-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1380,6 +1384,11 @@ main {
 .contact-aside .section-body h3 {
   color: var(--desk-ink);
 }
+/* A fact-list item is a light tile (see .fact-list > li); its h3 keeps the
+   sheet's ink, not the dark aside's. */
+.contact-aside .section-body .fact-list h3 {
+  color: var(--ink);
+}
 .contact-aside .section-body a {
   color: var(--desk-ink);
   text-decoration-color: var(--rose-bright);
@@ -1607,9 +1616,6 @@ main {
   .tool-first .tool-head {
     gap: 8px;
     margin-bottom: 14px;
-  }
-  .tool-first h1 {
-    font-size: clamp(1.85rem, 1.3rem + 3vw, 2.4rem);
   }
   .lede {
     font-size: 16px;
