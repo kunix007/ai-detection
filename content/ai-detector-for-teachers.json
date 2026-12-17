@@ -1,0 +1,154 @@
+{
+  "title": "AI Detector for Teachers — No Upload, False-Flag Evidence",
+  "description": "Check student work for AI writing without uploading it: the detector runs on your device, with sentence-level flags, false-positive evidence and honest limits.",
+  "h1": "AI Detector for Teachers: Check Submissions Without Uploading Them",
+  "heroText": "The detector on this page is set up for one job: a first pass on student submissions. Paste the text or open a PDF, DOCX or TXT file, and get an overall AI-probability percentage plus the individual sentences flagged. The submission never leaves your device, and this page carries the tool itself, not a description of one that lives somewhere else.",
+  "ctas": [
+    {
+      "label": "Check a submission",
+      "href": "/ai-detector-for-teachers/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "check-a-submission-right-here",
+      "title": "Check a submission right here",
+      "body": "The tool is on this page, not behind a link. It is this site's own free detector — the same engine as the [free AI detector](/free-ai-detector/) — arranged here for grading: paste the submission or open a PDF, DOCX or TXT, adjust the sensitivity threshold, and read the sentence-level highlights. There is no sign-up in front of it, and this page adds no paywall, price or upgrade offer of its own. What the paid tier adds, stated once and plainly: batch document queues, a document library with history, shareable report links, and annotated DOCX and PDF export. None of that stands between you and a free run above.",
+      "items": [
+        {
+          "title": "Paste or open the file",
+          "body": "Paste the full submission into the box, or read a PDF, DOCX or TXT file straight in. There is no character cap on what you check."
+        },
+        {
+          "title": "Set the threshold",
+          "body": "The sensitivity dial decides how eager the detector is: a stricter setting flags more sentences, a looser one fewer. You can move it between runs."
+        },
+        {
+          "title": "Read the two results",
+          "body": "One run gives an overall AI-probability percentage for the whole text, plus each sentence the model flags, highlighted in place."
+        },
+        {
+          "title": "No account anywhere",
+          "body": "Nothing to create, log into or confirm before or after a run. The check works the first time you land here."
+        }
+      ]
+    },
+    {
+      "id": "what-the-flags-mean",
+      "title": "What the flags mean on a draft you did not write",
+      "body": "Reading someone else's writing is a different act from reading your own: you cannot check a flag against drafts only the author has. So read the two results for what they are — a first-pass signal about the text, not a verdict about the writer.",
+      "items": [
+        {
+          "title": "The overall percentage",
+          "body": "How closely the whole submission reads like AI output, computed from patterns in the wording. It is an estimate with real uncertainty, which is why it never appears here standing alone."
+        },
+        {
+          "title": "The per-sentence flags",
+          "body": "Where the resemblance is strongest. A highlighted sentence says: this phrasing resembles patterns common in AI text — a reason to look at it, not a finding about how it was produced."
+        },
+        {
+          "title": "First pass, not final word",
+          "body": "The flags narrow where your attention should go. What settles the question is everything a detector cannot see: drafts, notes, version history and the student's own account of the process."
+        }
+      ]
+    },
+    {
+      "id": "human-writing-gets-flagged",
+      "title": "The evidence: detectors flag human writing",
+      "body": "This page leads with that evidence rather than burying it, because it changes what a flag is worth. Published work documents detectors mislabelling ordinary human writing, and the prose most at risk is the simplest and most formulaic — short declarative sentences, template transitions, thesis-led structure. Vanderbilt's Center for Teaching advised faculty not to rely on Turnitin's AI score for exactly this reason, citing its false-positive risk ([Vanderbilt CTL, 2023](https://cft.vanderbilt.edu/2023/08/16/turnitin-ai-detector/)).",
+      "items": [
+        {
+          "title": "Why simple prose flags",
+          "body": "A detector looks for predictability in the wording. Writing that is clear, plain and structurally conventional — the kind composition courses teach and reward — is exactly the kind that can resemble AI output without any AI involved."
+        },
+        {
+          "title": "What this does to a flag's weight",
+          "body": "A flag on plain, disciplined prose carries little evidentiary weight on its own. If the flagged sentences are the most formulaic ones in the paper, the honest reading is that the detector found a writing habit, not a machine."
+        }
+      ]
+    },
+    {
+      "id": "second-language-writers",
+      "title": "Second-language writers get flagged more",
+      "body": "There is a published finding on top of the general false-positive problem: [Liang et al., 2023](https://arxiv.org/abs/2304.02819) tested seven popular GPT detectors and found that essays by non-native English writers were mislabelled as AI far more often than native-speaker essays. Stanford HAI covered the same study for what it means in classrooms ([Stanford HAI, 2023](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers/)). Careful, conventional phrasing — the safest English a second-language writer can produce — is precisely what the pattern-matching rewards with a flag.",
+      "items": [
+        {
+          "title": "How this changes the weigh-up",
+          "body": "Before acting on any flag, ask whether the writer's first language is not English. If it is, the flag means less than it would for anyone else on your roster, and the published bias gives you a concrete reason to lower its weight rather than a vague hesitation."
+        },
+        {
+          "title": "The practical rule",
+          "body": "A flag on a second-language writer's work is a starting point for conversation, and a known-biased signal is never the opening accusation. Treat it the way you would treat any instrument with a documented error rate in one direction."
+        }
+      ]
+    },
+    {
+      "id": "when-a-flag-should-decide",
+      "title": "When a flag should decide, and when it should not",
+      "body": "A flagged result is a prompt for a conversation — never proof of cheating on its own. That is this site's position, not a disclaimer appended to it: detection here is built as a second opinion within your academic integrity process, the same way a spell-checker's squiggle is a prompt to look, not a ruling on the writer.",
+      "items": [
+        {
+          "title": "What a flag should decide",
+          "body": "Whether you look closer. Read the flagged sentences against the causes above — formulaic structure, plain prose, second-language phrasing — and against drafts or notes if you have them. If the flags survive that, you have earned the conversation."
+        },
+        {
+          "title": "What a flag should never decide",
+          "body": "A grade, an integrity charge, or an accusation. No score on this page is evidence of cheating, and a result you cannot explain to the student in one sentence is not a result to act on."
+        },
+        {
+          "title": "One move that helps the conversation",
+          "body": "You can invite the student to run their own draft through the detector before you meet, on the [page built for students](/ai-detector-for-students/) — it puts the same tool, with the same honest limits, in their hands."
+        }
+      ]
+    },
+    {
+      "id": "no-upload",
+      "title": "No upload: the text stays on your device",
+      "body": "Detection here runs in your browser, not on a server. That matters for student work specifically: submissions include unsubmitted drafts and the writing of minors, schools carry real privacy expectations about both, and pasting a student's words to a stranger's server is not a decision a first-pass tool should force on you.",
+      "items": [
+        {
+          "title": "Why it is verifiable, not a marketing line",
+          "body": "You can test the claim instead of trusting it: load this page, disconnect from the network, and run a check. It still completes, because nothing is sent anywhere — the model and the analysis both live on your machine."
+        },
+        {
+          "title": "What this means for your records",
+          "body": "What you paste is not stored, logged or retained by anyone. The result exists on your screen for as long as your session, and the submission exists nowhere else."
+        }
+      ]
+    },
+    {
+      "id": "first-pass-routine-for-a-stack",
+      "title": "A first-pass routine for a stack of submissions",
+      "body": "Checking a class set goes faster with the same shape every time. The routine below takes one submission from paste to decision in a single pass, and tells you what to do with the ones that come back uncertain.",
+      "items": [
+        {
+          "title": "One threshold for the whole stack",
+          "body": "Pick a threshold before you start and keep it for every submission, so the results are comparable across the class. If the same kind of plain, formulaic prose keeps flagging, raise the threshold a step rather than doubting each result one at a time."
+        },
+        {
+          "title": "Run and read only what is flagged",
+          "body": "Paste or open each submission in the detector above, then go straight to the highlights. The overall percentage sorts the stack; the flagged sentences are the only ones that need reading today."
+        },
+        {
+          "title": "Park the uncertain ones",
+          "body": "A mid-range percentage, or a flag you can explain by the causes above, goes in the conversation pile, not the gradebook. The routine's honest output is three piles — nothing to do, worth a look, worth a conversation — and the third pile is the biggest one for a reason you have now read the evidence for."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this check for plagiarism too?",
+      "answer": "No. The detector identifies writing that resembles AI-generated text; it does not compare text against published sources or other students' work, and it is not a plagiarism or similarity checker."
+    },
+    {
+      "question": "Can it read handwritten or photographed work?",
+      "answer": "No. The detector works on typed text only — pasted text, or a PDF, DOCX or TXT file. Photographs of handwritten pages have nothing for it to read; you would need to transcribe the text first."
+    },
+    {
+      "question": "Is this detector affiliated with my school, Turnitin or GPTZero?",
+      "answer": "No. This is an independent free detector, built and hosted here, with no relationship to any school, district or commercial detection service."
+    }
+  ]
+}
