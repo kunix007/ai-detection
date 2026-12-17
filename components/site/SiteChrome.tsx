@@ -31,14 +31,16 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <span className="brand-word">{config.brandName}</span>
         </Link>
         <nav className="header-nav" aria-label={config.brandName}>
-          {links.map((link) => {
-            const current = isCurrent(pathname, link.href);
-            return (
-              <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
-                {link.label}
-              </Link>
-            );
-          })}
+          {links
+            .filter((link) => link.href !== "/" && link.label !== config.brandName)
+            .map((link) => {
+              const current = isCurrent(pathname, link.href);
+              return (
+                <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
+                  {link.label}
+                </Link>
+              );
+            })}
         </nav>
         <button
           type="button"

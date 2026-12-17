@@ -2,7 +2,7 @@
   "title": "AI Detector for Teachers — No Upload, False-Flag Evidence",
   "description": "Check student work for AI writing without uploading it: the detector runs on your device, with sentence-level flags, false-positive evidence and honest limits.",
   "h1": "AI Detector for Teachers: Check Submissions Without Uploading Them",
-  "heroText": "The detector on this page is set up for one job: a first pass on student submissions. Paste the text or open a PDF, DOCX or TXT file, and get an overall AI-probability percentage plus the individual sentences flagged. The submission never leaves your device, and this page carries the tool itself, not a description of one that lives somewhere else.",
+  "heroText": "This AI detector for teachers is set up for one job: a first pass on student submissions. Paste the text or open a PDF, DOCX or TXT file, and get an overall AI-probability percentage plus the individual sentences flagged. The submission never leaves your device, and this page carries the tool itself, not a description of one that lives somewhere else.",
   "ctas": [
     {
       "label": "Check a submission",
@@ -14,7 +14,7 @@
     {
       "id": "check-a-submission-right-here",
       "title": "Check a submission right here",
-      "body": "The tool is on this page, not behind a link. It is this site's own free detector — the same engine as the [free AI detector](/free-ai-detector/) — arranged here for grading: paste the submission or open a PDF, DOCX or TXT, adjust the sensitivity threshold, and read the sentence-level highlights. There is no sign-up in front of it, and this page adds no paywall, price or upgrade offer of its own. What the paid tier adds, stated once and plainly: batch document queues, a document library with history, shareable report links, and annotated DOCX and PDF export. None of that stands between you and a free run above.",
+      "body": "The tool is on this page, not behind a link. It is this site's own free AI detector for teachers — the same engine as the [free AI detector](/free-ai-detector/) — arranged here for grading: paste the submission or open a PDF, DOCX or TXT, adjust the sensitivity threshold, and read the sentence-level highlights. There is no sign-up in front of it, and this page adds no paywall, price or upgrade offer of its own. What the paid tier adds, stated once and plainly: batch document queues, a document library with history, shareable report links, and annotated DOCX and PDF export. None of that stands between you and a free run above.",
       "items": [
         {
           "title": "Paste or open the file",
@@ -56,7 +56,7 @@
     {
       "id": "human-writing-gets-flagged",
       "title": "The evidence: detectors flag human writing",
-      "body": "This page leads with that evidence rather than burying it, because it changes what a flag is worth. Published work documents detectors mislabelling ordinary human writing, and the prose most at risk is the simplest and most formulaic — short declarative sentences, template transitions, thesis-led structure. Vanderbilt's Center for Teaching advised faculty not to rely on Turnitin's AI score for exactly this reason, citing its false-positive risk ([Vanderbilt CTL, 2023](https://cft.vanderbilt.edu/2023/08/16/turnitin-ai-detector/)).",
+      "body": "This page leads with that evidence rather than burying it, because it changes what a flag is worth. Published work documents how often an AI detector for teachers mislabels ordinary human writing, and the prose most at risk is the simplest and most formulaic — short declarative sentences, template transitions, thesis-led structure. Vanderbilt's Center for Teaching advised faculty not to rely on Turnitin's AI score for exactly this reason, citing its false-positive risk ([Vanderbilt CTL, 2023](https://cft.vanderbilt.edu/2023/08/16/turnitin-ai-detector/)).",
       "items": [
         {
           "title": "Why simple prose flags",
@@ -105,7 +105,7 @@
     {
       "id": "no-upload",
       "title": "No upload: the text stays on your device",
-      "body": "Detection here runs in your browser, not on a server. That matters for student work specifically: submissions include unsubmitted drafts and the writing of minors, schools carry real privacy expectations about both, and pasting a student's words to a stranger's server is not a decision a first-pass tool should force on you.",
+      "body": "This AI detector for teachers runs in your browser, not on a server. That matters for student work specifically: submissions include unsubmitted drafts and the writing of minors, schools carry real privacy expectations about both, and pasting a student's words to a stranger's server is not a decision a first-pass tool should force on you.",
       "items": [
         {
           "title": "Why it is verifiable, not a marketing line",
@@ -120,7 +120,7 @@
     {
       "id": "first-pass-routine-for-a-stack",
       "title": "A first-pass routine for a stack of submissions",
-      "body": "Checking a class set goes faster with the same shape every time. The routine below takes one submission from paste to decision in a single pass, and tells you what to do with the ones that come back uncertain.",
+      "body": "Checking a class set with an AI detector for teachers goes faster with the same shape every time. The routine below takes one submission from paste to decision in a single pass, and tells you what to do with the ones that come back uncertain.",
       "items": [
         {
           "title": "One threshold for the whole stack",
@@ -148,7 +148,7 @@
     },
     {
       "question": "Is this detector affiliated with my school, Turnitin or GPTZero?",
-      "answer": "No. This is an independent free detector, built and hosted here, with no relationship to any school, district or commercial detection service."
+      "answer": "No. This is an independent free AI detector for teachers, built and hosted here, with no relationship to any school, district or commercial detection service."
     }
   ]
 }
