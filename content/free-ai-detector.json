@@ -267,7 +267,7 @@
     {
       "id": "before-you-submit",
       "title": "Before you submit: run the check yourself",
-      "body": "Students hand in more checked writing than any other group, and an AI detector for students has exactly one honest use: to show you, while you can still change the draft, what a checker will flag. Run it on the text you are about to hand in, read the sentence flags, and treat what you find as a to-do list. Our full [AI detector for students](/ai-detector-for-students/) guide walks the whole pre-submission routine step by step, from choosing the draft to read to deciding which flags to rewrite. If you are the one doing the marking rather than the writing, the same detector is arranged for grading in our [AI detector for teachers](/ai-detector-for-teachers/) guide.",
+      "body": "Students hand in more checked writing than any other group, and an AI detector for students has exactly one honest use: to show you, while you can still change the draft, what a checker will flag. Run it on the text you are about to hand in, read the sentence flags, and treat what you find as a to-do list. Our full [AI detector for students](/ai-detector-for-students/) guide walks the whole pre-submission routine step by step, from choosing the draft to read to deciding which flags to rewrite. If you are the one doing the marking rather than the writing, the same detector is arranged for grading in our [ai detector for teachers](/ai-detector-for-teachers/) guide.",
       "table": {
         "caption": "Three moves before you hand work in",
         "columns": [
