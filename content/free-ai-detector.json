@@ -235,7 +235,7 @@
     {
       "id": "limits",
       "title": "False-flag risk: when not to trust a single score",
-      "body": "Every AI checker estimates; none of them proves anything. If you are weighing whether a score deserves your trust at all, our guide to [ai detection false positives](/) walks through the documented cases where writing a person actually wrote was flagged as AI. For a teacher, the useful next step after a flag is to ask for the draft history or discuss the passage with the student; this free AI detector can prompt that review, but it cannot replace it. These limits apply to the score you get here, and the sections below cover the situations where false flags are most common.",
+      "body": "Every AI checker estimates; none of them proves anything. If you are weighing whether a score deserves your trust at all, our guide to [ai detection false positives](/) walks through the documented cases where writing a person actually wrote was flagged as AI. The [About AI Detection](/about/) page states in plain words who the detector is for, how it reaches a score, and why we make no accuracy promise. For a teacher, the useful next step after a flag is to ask for the draft history or discuss the passage with the student; this free AI detector can prompt that review, but it cannot replace it. These limits apply to the score you get here, and the sections below cover the situations where false flags are most common.",
       "table": {
         "caption": "Limits every checker shares",
         "columns": [

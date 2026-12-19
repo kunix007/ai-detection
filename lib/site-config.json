@@ -262,6 +262,17 @@
       "navLabel": "For Teachers",
       "lastModified": "2026-12-17",
       "canonical": "/ai-detector-for-teachers/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About AI Detection — What This Detector Does and Its Limits",
+      "description": "What our free AI detector does, who it's for, how AI detection works in plain words, and the honest limits: false positives and accuracy.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-19",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -284,6 +295,10 @@
     {
       "label": "For Teachers",
       "href": "/ai-detector-for-teachers/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],

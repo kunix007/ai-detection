@@ -1,0 +1,82 @@
+{
+  "title": "About AI Detection — What This Detector Does and Its Limits",
+  "description": "What our free AI detector does, who it's for, how AI detection works in plain words, and the honest limits: false positives and accuracy.",
+  "h1": "About AI Detection",
+  "heroText": "AI Detection is a free detector that runs entirely in your browser: paste text, get an overall probability score and see which sentences look most AI-written. There is no sign-up and no character cap, and your text never leaves your device. This page explains who it is for, how it reaches a score, and — just as plainly — where it can be wrong.",
+  "ctas": [
+    {
+      "label": "Run a check now",
+      "href": "/free-ai-detector/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-tool-does",
+      "title": "What the tool does",
+      "body": "The whole thing happens in your browser, not on a server. You paste text or drop in a file, the page scores it on your own machine, and the result appears in seconds: one overall probability that the text resembles AI writing, plus a mark on each sentence that scores highest. Nothing is uploaded, no account is asked for, and there is no limit on how much or how often you check.",
+      "items": [
+        {
+          "title": "Two kinds of result in one run",
+          "body": "The overall percentage gives you the big picture; the sentence-level marks show you where to look. You read both together: the number tells you the shape of the text, the highlights tell you which sentences drive it."
+        },
+        {
+          "title": "Your text stays with you",
+          "body": "Because the scoring model runs inside your browser, the text you paste is never sent anywhere — not to us, not to anyone. You can verify this yourself: once the page has loaded, you can disconnect from the internet and a check will still run to completion."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "It is built first for students: the last check of a paper before you submit it, when you want to know whether any passage reads as machine-written — without handing your unfinished draft to a stranger's server. Two other groups use it the same way:",
+      "items": [
+        {
+          "title": "Teachers",
+          "body": "A first pass on a submission that reads oddly, before any conversation with the student. The sentence highlights show which passages to actually read closely."
+        },
+        {
+          "title": "Editors and freelance writers",
+          "body": "A record kept before delivery, so a client's question about AI use has an answer attached to it."
+        }
+      ]
+    },
+    {
+      "id": "how-detection-works",
+      "title": "How detection works, in plain words",
+      "body": "AI-generated text tends to be predictable: each word follows from the ones before it the way a language model would expect. The detector measures that predictability, sentence by sentence. Sentences whose word choices are highly probable — the smooth, statistically likely kind — score higher; sentences with more human surprise in them score lower. What you see highlighted is simply where the text was most predictable, and the overall percentage is those sentence scores gathered into one number.",
+      "items": [
+        {
+          "title": "Why this matters for reading the result",
+          "body": "Predictability is a signal, not a proof. Formulaic writing, heavy editing to a template, or a polished style can all score high. The score tells you where the pattern is, not who wrote it."
+        }
+      ]
+    },
+    {
+      "id": "what-the-score-means",
+      "title": "What the score means",
+      "body": "A score here is a second opinion to help you decide whether to revise — nothing more. It is not a verdict on your writing and it is not evidence that anyone cheated. If your own draft comes back high, the useful move is to read the flagged sentences and decide whether they sound like you; if a student's work comes back high, the useful move is a conversation. Every score on the site sits next to a note on its limits for exactly this reason."
+    },
+    {
+      "id": "honest-limits",
+      "title": "The limits, stated honestly",
+      "body": "False positives happen. Human-written text — especially clean, formal, well-edited prose — can be flagged, and no detector anywhere can tell you with certainty who or what wrote a passage. That is why we promise no accuracy percentage: we have not measured one we would stand behind, and a big number on a competitor's homepage does not make their score evidence either. Treat every result as one input, never as the sole judgment.",
+      "items": [
+        {
+          "title": "What a flagged sentence actually tells you",
+          "body": "That the sentence is predictable, nothing else. Read it, decide if it sounds like the writer, and revise it if you want it to read more naturally. That decision is yours; the tool only points."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "The scope is text detection and nothing else. The tool does not analyze images or video, it does not check plagiarism, and it offers nothing designed to bypass AI detection — no humanizing rewriter, no evading tricks. If you are here for any of those, this is not the tool for it."
+    },
+    {
+      "id": "try-it",
+      "title": "Try it",
+      "body": "Everything on this page describes [the free detector](/free-ai-detector/), which is one click away: paste your text and see the score and the sentence marks on the spot. The rest of the site — explanations, comparisons, background on how detection works — sits in the navigation above whenever you need it."
+    }
+  ]
+}
