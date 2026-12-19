@@ -1459,6 +1459,7 @@
   ],
   "footerNote": "AI Detection is an independent site run by its owner. Scores are estimates to guide your own editing; they are not proof of authorship and not affiliated with any detector company.",
   "attribution": false,
+  "contactEmail": "hello@aidetection.dev",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1468,6 +1469,7 @@
   },
   "analyticsTags": {
     "ga4": "G-QWH4KT5ETM",
+    "clarity": "zukk43swiy",
     "cloudflare": "fa08b5c0104d48f69ebc25651d2745a2",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
