@@ -981,7 +981,13 @@ main {
   max-width: 72ch;
 }
 .section-body > * + * {
-  margin-top: 12px;
+  margin-top: var(--space-xs);
+}
+/* RichText's multi-paragraph mode wraps its <p>s in one div, so the direct
+   sibling rule above never reaches them; paragraphs inside it space
+   themselves on the same scale instead of running together as one block. */
+.prose-split p + p {
+  margin-top: var(--space-xs);
 }
 .section-body a {
   color: var(--rose-ink);

@@ -43,7 +43,7 @@ export function RichText({ text, as: Tag = "p", className }: { text: string; as?
     return <Tag className={className}>{parseInline(text, "t")}</Tag>;
   }
   return (
-    <div className={className}>
+    <div className={className ? `${className} prose-split` : "prose-split"}>
       {paragraphs.map((part, index) => (
         <p key={index}>{parseInline(part, `p${index}`)}</p>
       ))}

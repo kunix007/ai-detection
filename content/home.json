@@ -57,7 +57,7 @@
     {
       "id": "what-the-score-means",
       "title": "What the score means",
-      "body": "The percentage is a probability, not a verdict. Read it with the flagged sentences beside it, and treat both as one signal among the others you already have about who wrote the text. For revision, this AI detection view works as a sorting aid: compare flagged claims with your notes and draft history before deciding what to rewrite. Are you a student? Our dedicated guide on the [ai detector for students](/ai-detector-for-students/) page shows how to self-check before submitting. Teaching instead? The [ai detector for teachers](/ai-detector-for-teachers/) guide arranges the same check for grading, with the classroom limits spelled out.",
+      "body": "The percentage is a probability, not a verdict. Read it with the flagged sentences beside it, and treat both as one signal among the others you already have about who wrote the text.\n\nFor revision, this AI detection view works as a sorting aid: compare flagged claims with your notes and draft history before deciding what to rewrite.\n\nAre you a student? Our dedicated guide on the [ai detector for students](/ai-detector-for-students/) page shows how to self-check before submitting. Teaching instead? The [ai detector for teachers](/ai-detector-for-teachers/) guide arranges the same check for grading, with the classroom limits spelled out.",
       "table": {
         "caption": "How to read the result",
         "columns": [
