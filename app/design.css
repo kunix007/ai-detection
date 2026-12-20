@@ -1082,18 +1082,13 @@ main {
     grid-column: 3;
     margin: 0;
   }
-  .section-body .fact-list > li {
-    display: grid;
-    grid-template-columns: minmax(9em, 13em) minmax(0, 1fr);
-    column-gap: var(--space-s);
-    align-items: start;
-  }
-  .section-body .fact-list > li > h3 {
-    margin: 0;
-  }
-  .section-body .fact-list > li > p,
-  .section-body .fact-list > li > div {
-    margin: 0;
+  /* A stack of full-width rows turns long, bold-led items into a wall. In
+     two side-by-side columns of tiles the stack is halved and each tile's
+     heading becomes an anchor the eye can scan before (or instead of) its
+     body; the tile is too narrow for the step list's label column, so the
+     heading keeps its place above the body (base rules). */
+  .section-body .fact-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
