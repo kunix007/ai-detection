@@ -1047,23 +1047,11 @@ main {
   font-weight: 700;
   letter-spacing: 0.08em;
 }
-/* A section laid out in two columns: prose and its flow diagram on the left,
-   the numbered step cards on the right. One column when the screen cannot
-   hold both. */
-.section-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-s);
-  align-items: start;
-}
+/* Each step list item becomes one scannable row: the bold lead is a label in a
+   fixed left column (a step's number keeps its own gutter before it), the
+   body runs to the right, so the eye walks a spine of short labels instead
+   of reading a wall of long bold-led blocks. */
 @media (min-width: 861px) {
-  .section-split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  /* Each list item becomes one scannable row: the bold lead is a label in a
-     fixed left column (a step's number keeps its own gutter before it), the
-     body runs to the right, so the eye walks a spine of short labels instead
-     of reading a wall of long bold-led blocks. */
   .section-body .step-list > li {
     display: grid;
     grid-template-columns: 3em minmax(9em, 15em) minmax(0, 1fr);
