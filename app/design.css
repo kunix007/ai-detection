@@ -1060,14 +1060,40 @@ main {
   .section-split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-  .section-body .step-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Each list item becomes one scannable row: the bold lead is a label in a
+     fixed left column (a step's number keeps its own gutter before it), the
+     body runs to the right, so the eye walks a spine of short labels instead
+     of reading a wall of long bold-led blocks. */
+  .section-body .step-list > li {
+    display: grid;
+    grid-template-columns: 3em minmax(9em, 15em) minmax(0, 1fr);
+    column-gap: var(--space-s);
+    align-items: start;
   }
-  /* Fact lists become a card grid on wide screens: each item is its own
-     paper tile, so a stack of long items scans tile by tile instead of
-     reading as one wall of text. */
-  .section-body .fact-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .section-body .step-list > li::before {
+    margin-bottom: 0;
+  }
+  .section-body .step-list > li > h3 {
+    grid-column: 2;
+    margin: 0;
+  }
+  .section-body .step-list > li > p,
+  .section-body .step-list > li > div {
+    grid-column: 3;
+    margin: 0;
+  }
+  .section-body .fact-list > li {
+    display: grid;
+    grid-template-columns: minmax(9em, 13em) minmax(0, 1fr);
+    column-gap: var(--space-s);
+    align-items: start;
+  }
+  .section-body .fact-list > li > h3 {
+    margin: 0;
+  }
+  .section-body .fact-list > li > p,
+  .section-body .fact-list > li > div {
+    margin: 0;
   }
 }
 
