@@ -29,21 +29,9 @@ export function SectionContent({ section, figure }: { section: PageSection; figu
   ) : null;
   return (
     <div className="section-body">
-      {section.split && stepList ? (
-        <div className="section-split">
-          <div>
-            {body}
-            {flowFigure}
-          </div>
-          {stepList}
-        </div>
-      ) : (
-        <>
-          {body}
-          {stepList}
-          {flowFigure}
-        </>
-      )}
+      {body}
+      {flowFigure}
+      {stepList}
       {section.items?.length ? (
         <ul className="fact-list">
           {section.items.map((item) => (

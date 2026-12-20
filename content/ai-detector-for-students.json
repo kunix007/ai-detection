@@ -9,7 +9,6 @@
       "id": "check-your-draft-before-you-submit",
       "title": "Check your draft before you submit",
       "body": "The tool on this page is this site's own free detector, set up here for a pre-submission pass. It is the same AI detector for students as at [/free-ai-detector/](/free-ai-detector/): there is no sign-up in front of it and no character cap on the draft you paste, and the file is opened in your browser, so no server ever receives it.",
-      "split": true,
       "flow": [
         "Paste the draft or open the file",
         "Run the check in your browser",

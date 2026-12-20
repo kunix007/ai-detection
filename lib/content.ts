@@ -68,9 +68,7 @@ export type PageSection = {
   flow?: string[];
   /** Caption for the flow diagram when the default does not fit the section. */
   flowNote?: string;
-  /** Set true to lay the section's prose and flow beside its step cards. */
-  split?: boolean;
-};
+  };
 
 export type PageContent = {
   title?: string;
