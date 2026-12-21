@@ -273,6 +273,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-19",
       "canonical": "/about/"
+    },
+    {
+      "path": "/turnitin-ai-detector/",
+      "contentKey": "turnitin-ai-detector",
+      "role": "guide",
+      "title": "Turnitin AI Detector: Why You Can't Self-Check & What to Do",
+      "description": "Turnitin has no public self-check entry. Learn how its AI detection runs at schools, and run a free browser-based sentence-level check before you submit.",
+      "index": true,
+      "navLabel": "Turnitin AI Detector",
+      "lastModified": "2026-12-21",
+      "canonical": "/turnitin-ai-detector/"
     }
   ],
   "nav": [
@@ -291,6 +302,10 @@
     {
       "label": "For Students",
       "href": "/ai-detector-for-students/"
+    },
+    {
+      "label": "Turnitin AI Detector",
+      "href": "/turnitin-ai-detector/"
     },
     {
       "label": "For Teachers",
