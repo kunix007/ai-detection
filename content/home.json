@@ -17,6 +17,60 @@
   ],
   "sections": [
     {
+      "id": "what-ai-detection-means",
+      "title": "What AI detection means, in one answer",
+      "body": "AI detection is software that estimates whether a piece of text was written by a person or produced by an AI language model. It reads the statistical habits of the writing — how predictable the word choices are, how evenly the rhythm holds, whether stock phrases and list-like transitions recur — and answers with an AI probability plus the individual sentences that contributed most to it.\n\nThat answer is a signal, not proof. Detectors err in both directions: formulaic writing by a person can score high, and lightly edited AI text can score low. Read the percentage as a question-raiser that points you at specific sentences, never as a verdict on its own."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example you can verify in one minute",
+      "body": "The claim a detector page usually asks you to take on faith — that machine writing scores high and human writing does not — you can test right here. The tool on this page runs the classifier on your own device and draws the per-sentence flags in the margin, so the example below reproduces live.\n\nPaste the first row into the box above on its own and run the check, then clear it, paste the second row and run it again. Leave the threshold slider at its default, and compare which sentences the margin flags.",
+      "table": {
+        "caption": "Two samples, one run each",
+        "columns": [
+          "Paste this",
+          "What you should see"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "My neighbour's cat, Margaret, waits on the third stair every morning at 6:12, yowling until someone opens the back door — even on Sundays.",
+              "Plainly human-styled: a precise 6:12, a cat carrying a person's name, a complaint about Sundays. Concrete, irregular detail like this reads as human to the classifier, so the sentence should stay out of the machine band."
+            ]
+          },
+          {
+            "cells": [
+              "It is important to note that regular exercise offers numerous benefits. Additionally, a balanced diet contributes significantly to overall health. Furthermore, adequate sleep plays a crucial role in maintaining wellbeing.",
+              "Plainly machine-styled: three sentences of matching length and rhythm, list-like transitions (additionally, furthermore) and the stock hedge it is important to note. Every sentence should land in the machine band and be flagged."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "what-it-is-used-for",
+      "title": "What AI detection is used for — and what it must not decide alone",
+      "body": "Used as a first look rather than a last word, a detector saves everyone the work of reading blind. These are the jobs it is actually good for — and the one decision it must never make by itself.",
+      "items": [
+        {
+          "title": "A self-check before submitting",
+          "body": "Run your own draft through the check and rewrite the sentences that flag before anyone else reads them. The text never leaves your device, so the last look costs you nothing but a minute."
+        },
+        {
+          "title": "Triage for teachers",
+          "body": "A stack of thirty submissions cannot all get a conversation. A score sorts the pile into review-first and read-normally, so the limited time goes to the drafts whose sentences need a closer human look."
+        },
+        {
+          "title": "Screening drafts for editors",
+          "body": "An editor screening submissions can spot text that reads machine-written before fact-checking it, and raise the flagged passages with the writer early rather than after publication."
+        },
+        {
+          "title": "What it must not decide alone",
+          "body": "Never a misconduct case, a grade or a hiring decision. A percentage is an estimate with error in both directions, and acting on it alone punishes a person on a guess. Pair any flag with drafts, version history and a conversation with the writer; the limits section below spells out what this detector cannot do."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "body": "Four steps, one screen, nothing to install. The whole check finishes before you would have finished signing up somewhere else.",
