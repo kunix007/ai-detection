@@ -1,0 +1,83 @@
+{
+  "title": "Turnitin AI Detector: Why You Can't Self-Check & What to Do",
+  "description": "Turnitin has no public self-check entry. Learn how its AI detection runs at schools, and run a free browser-based sentence-level check before you submit.",
+  "h1": "Turnitin AI Detector: Why You Can't Self-Check Before Submitting",
+  "heroText": "Turnitin's AI writing detection has no public self-check entry: it runs only for instructors, inside a school's Turnitin licence, so you cannot run your own paper through it before you submit. This page is independent and not affiliated with Turnitin. It explains how the check works at schools, then shows you the self-check you can actually run — a free detector that scores your draft sentence by sentence, right in your browser.",
+  "ctas": [
+    {
+      "label": "Run a free check on your draft",
+      "href": "/free-ai-detector/",
+      "primary": true
+    },
+    {
+      "label": "More guidance for students",
+      "href": "/ai-detector-for-students/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "no-self-check",
+      "title": "Why you can't check yourself in Turnitin",
+      "body": "Turnitin's AI writing detection is available only to instructors, through an institution's Turnitin licence. There is no student-facing entry point and no public website where you could paste a draft and see the score Turnitin would give it. Any page offering a 'Turnitin self-check' to students is not Turnitin. Your first sight of a Turnitin-style AI judgement, in most cases, comes after the submission has already happened.",
+      "items": [
+        {
+          "title": "The licence sits with the institution",
+          "body": "Schools buy Turnitin as an institutional licence and switch its AI writing indicator on or off for their courses. Access follows the licence, not the individual: if your school has it, your instructor uses it; if it doesn't, no one at your school runs this check."
+        },
+        {
+          "title": "What that means for you",
+          "body": "You cannot preview the exact score Turnitin would produce. What you can do is run an independent check on the same question — which sentences in your draft read as AI-written — and revise before you submit. That is the job of the rest of this page."
+        }
+      ]
+    },
+    {
+      "id": "how-it-runs-at-schools",
+      "title": "How the Turnitin AI detector runs at schools",
+      "body": "The tool people mean by the 'Turnitin AI detector' is Turnitin's own AI writing indicator, built on Turnitin's in-house model. It is not a public third-party tool that schools plug in, and it is not something you can run yourself. When a school enables it, the check happens on submissions inside the learning management system: a student submits, and the indicator is generated for the instructor alongside the rest of the report. If your school uses a different platform or has the indicator switched off, that is a licensing and configuration choice — not a setting you control from your side."
+    },
+    {
+      "id": "what-the-teacher-sees",
+      "title": "What Turnitin's check looks at, and what your teacher sees",
+      "body": "The check runs on the text of the submission and produces an AI-writing percentage plus the passages the model flags. The report goes to the instructor, not to you. Your teacher reads the percentage and the flagged passages and decides what, if anything, they mean for your work. Two consequences follow from that arrangement: the flagged passages you eventually hear about may not match your own sense of the draft, and there is no preview step where you could contest or fix a flag before it lands. That is exactly the gap a self-check on your own fills — imperfectly, but before the fact rather than after.",
+      "items": [
+        {
+          "title": "A percentage and flagged passages, not a verdict",
+          "body": "What reaches the instructor is a score and a set of highlighted passages. It is information for an investigation, not a finding that you cheated — that distinction matters on your side of the desk too, and the section below takes it up for every detector, not just Turnitin's."
+        }
+      ]
+    },
+    {
+      "id": "three-step-self-check",
+      "title": "A three-step self-check you can run before submitting",
+      "body": "You cannot replicate Turnitin's score, but you can do the useful part of the job yourself: find the lines of your draft that read as AI-written and fix them. It takes three steps and no Turnitin account."
+    },
+    {
+      "id": "do-it-here",
+      "title": "Run the check on this site",
+      "body": "When you're ready to try, the [free AI detector](/free-ai-detector/) carries the tool itself: paste your draft there and it scores the text in your browser, with no sign-up, no upload, unlimited checks, an overall percentage and per-sentence highlighting. Nothing is sent to a server — the text never leaves your device — so an unfinished draft stays yours. [The students' guide](/ai-detector-for-students/) covers how to work a score like this into your revision routine, and [the about page](/about/) explains how the site makes its money and what it will never claim."
+    },
+    {
+      "id": "read-scores-honestly",
+      "title": "Read every score — including Turnitin's — honestly",
+      "body": "Any AI detector, Turnitin's included, can flag writing that a human wrote. Non-native phrasing, formulaic English, heavily structured academic prose: these are the patterns detectors are tuned to catch, and humans produce them too. A percentage is a probability to investigate, never a verdict on you. That honesty applies to the tool on this site as much as to Turnitin's — treat it as a second opinion that shows you which sentences might raise a question, not as proof of anything. And to say it plainly: nothing on this site helps bypass detection, and that is not what a self-check is for. The honest use is this: find the lines that could be misread, make them more yours, and submit work you can stand behind in any conversation about it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use Turnitin's AI check for free myself?",
+      "answer": "No. There is no free Turnitin AI detector for students — the check exists only inside an institutional licence and runs for instructors on submissions. Pages advertising a 'Turnitin free AI detector' are offering something else, usually their own tool under a misleading name."
+    },
+    {
+      "question": "Does Turnitin scan drafts, or only final submissions?",
+      "answer": "Turnitin's AI writing indicator is generated on submissions made through the LMS as your school configures it. Whether drafts can be submitted at all before the final one is a setting your instructor controls, and the report goes to them either way — so a draft submission is not a self-check you can read yourself."
+    },
+    {
+      "question": "Are the similarity score and the AI detection score the same thing?",
+      "answer": "No. The similarity score compares your text against existing sources to find matching material; the AI writing indicator estimates how much of the text reads as AI-written. A draft can score low on one and high on the other, and they answer different questions about the same submission."
+    },
+    {
+      "question": "What if my own check flags sentences I wrote myself?",
+      "answer": "Don't panic and don't ignore it. Detectors flag patterns, not facts about authorship, and human writing trips them regularly. Look at why the sentence was flagged — often it is generic phrasing or an even, formulaic rhythm — and rewrite it to be more specific and more distinctly yours. A flag on your own words is a prompt to revise, not evidence against you."
+    }
+  ]
+}
