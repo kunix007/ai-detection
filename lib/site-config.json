@@ -284,6 +284,17 @@
       "navLabel": "Turnitin AI Detector",
       "lastModified": "2026-12-21",
       "canonical": "/turnitin-ai-detector/"
+    },
+    {
+      "path": "/canvas-ai-detector/",
+      "contentKey": "canvas-ai-detector",
+      "role": "landing_variant",
+      "title": "Does Canvas Detect AI? Check Your Draft Before You Submit",
+      "description": "Canvas doesn't check for AI itself — schools add plugins like Turnitin. Learn what it means for your submission, then self-check your draft in your browser.",
+      "index": true,
+      "navLabel": "Canvas AI Detector",
+      "lastModified": "2026-12-22",
+      "canonical": "/canvas-ai-detector/"
     }
   ],
   "nav": [
@@ -306,6 +317,10 @@
     {
       "label": "Turnitin AI Detector",
       "href": "/turnitin-ai-detector/"
+    },
+    {
+      "label": "Canvas AI Detector",
+      "href": "/canvas-ai-detector/"
     },
     {
       "label": "For Teachers",

@@ -33,7 +33,7 @@
     {
       "id": "how-it-runs-at-schools",
       "title": "How the Turnitin AI detector runs at schools",
-      "body": "The tool people mean by the 'Turnitin AI detector' is Turnitin's own AI writing indicator, built on Turnitin's in-house model. It is not a public third-party tool that schools plug in, and it is not something you can run yourself. When a school enables it, the check happens on submissions inside the learning management system: a student submits, and the indicator is generated for the instructor alongside the rest of the report. If your school uses a different platform or has the indicator switched off, that is a licensing and configuration choice — not a setting you control from your side."
+      "body": "The tool people mean by the 'Turnitin AI detector' is Turnitin's own AI writing indicator, built on Turnitin's in-house model. It is not a public third-party tool that schools plug in, and it is not something you can run yourself. When a school enables it, the check happens on submissions inside the learning management system: a student submits, and the indicator is generated for the instructor alongside the rest of the report. If your school uses a different platform or has the indicator switched off, that is a licensing and configuration choice — not a setting you control from your side. Many schools run those submissions through Canvas; the [Canvas AI detector](/canvas-ai-detector/) page separates what the platform itself checks from what an installed integration adds."
     },
     {
       "id": "what-the-teacher-sees",
