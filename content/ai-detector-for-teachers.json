@@ -120,7 +120,7 @@
     {
       "id": "first-pass-routine-for-a-stack",
       "title": "A first-pass routine for a stack of submissions",
-      "body": "Checking a class set with an AI detector for teachers goes faster with the same shape every time. The routine below takes one submission from paste to decision in a single pass, and tells you what to do with the ones that come back uncertain.",
+      "body": "Checking a class set with an AI detector for teachers goes faster with the same shape every time. The routine below takes one submission from paste to decision in a single pass, and tells you what to do with the ones that come back uncertain. If your course lives in Canvas, the [Canvas AI detector](/canvas-ai-detector/) page shows what the platform checks on its side before a submission reaches you.",
       "items": [
         {
           "title": "One threshold for the whole stack",

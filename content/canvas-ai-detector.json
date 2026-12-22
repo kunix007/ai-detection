@@ -1,0 +1,80 @@
+{
+  "title": "Does Canvas Detect AI? Check Your Draft Before You Submit",
+  "description": "Canvas doesn't check for AI itself — schools add plugins like Turnitin. Learn what it means for your submission, then self-check your draft in your browser.",
+  "h1": "Does Canvas Detect AI? What It Checks, and How to Self-Check First",
+  "heroText": "No — Canvas, the learning platform itself, has no built-in AI detection. What happens after you submit depends on what your school has plugged into it, most often Turnitin, and verified against Instructure's own documentation and each cited vendor's Canvas integration notes. That means the score a teacher sees is the first one attached to your work — unless you check it yourself first. The detector below runs in your browser: paste your draft, get an overall percentage with sentence-level flags, no sign-up, and the text never leaves your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-canvas-actually-checks",
+      "title": "Canvas itself has no AI detection",
+      "body": "Canvas is an assignment box, a speed control and a gradebook. None of those parts score text. The platform collects your submission, timestamps it and hands it to your teacher — it does not judge how the words were written. A result from any canvas ai checker only appears if your school has installed a third-party detection tool on top of Canvas, and those integrations are exactly that: optional add-ons chosen course by course. Policies vary by school and by course, so the only reliable way to know what yours uses is your syllabus or a direct question to your instructor."
+    },
+    {
+      "id": "what-schools-install",
+      "title": "What schools commonly install alongside Canvas",
+      "body": "When AI flagging shows up in Canvas, it almost always arrives through an integration. Turnitin is the most common, and it powers much of the AI flagging teachers see inside Canvas submissions; other schools pair Canvas with plugins in the GPTZero style. Each of these tools has its own score, its own thresholds and its own documented limitations. If your course uses Turnitin specifically, the page on [Turnitin's AI detector](/turnitin-ai-detector/) explains how that score is produced and why it cannot be self-checked before submission — which is precisely why a browser-side check before you submit is worth the two minutes."
+    },
+    {
+      "id": "what-teachers-see",
+      "title": "What your teacher actually sees",
+      "body": "In Canvas's grading interface, SpeedGrader, an installed detector shows up as an indicator or a percentage attached to your submission — a single number the teacher reads at a glance, not a per-sentence breakdown they can interrogate. The vendor reports behind that number are written for instructors making a judgment, grounded in the same documented limitations every detector carries. In practice this means the first detailed look your writing gets may be your own: a sentence-level check before submission tells you where a score would come from, before anyone else forms one."
+    },
+    {
+      "id": "canvas-ai-check",
+      "title": "Self-check your draft before you submit",
+      "body": "The detector embedded here is this site's own free AI detector, preset for a pre-submission pass on a Canvas assignment. Paste your draft into the box below — it stays visible and usable on a phone screen and on desktop — and run the check. You get an overall AI-probability percentage plus each sentence the model flags, with no sign-up in front of it, no character cap, and the text never leaving your device: the analysis runs entirely in your browser. It is the same tool as the [free AI detector](/free-ai-detector/) on the home page, and if you check drafts regularly across a term, the page for the [AI detector for students](/ai-detector-for-students/) covers the pre-submission routine in more depth. One short hint before you start: paste the finished draft as it will be submitted, so the score describes the text your teacher will actually receive.",
+      "items": [
+        {
+          "title": "Paste the draft",
+          "body": "Drop your finished text into the box, straight from your document."
+        },
+        {
+          "title": "Run the check",
+          "body": "The model runs in your browser; nothing is uploaded to a server."
+        },
+        {
+          "title": "Read the results",
+          "body": "One overall percentage, plus the individual sentences that carried it."
+        }
+      ]
+    },
+    {
+      "id": "read-the-score-sentence-by-sentence",
+      "title": "Read the score sentence by sentence, not just the overall percentage",
+      "body": "An overall percentage can hide more than it shows: a draft can score moderate overall because one flagged passage is pulling the number up, or read high because a single stylistic habit repeats across many sentences. The sentence-level flags are where the useful work happens — they name the exact passages worth rewriting before anyone else sees the draft, and they let you tell the difference between a draft with a problem and a draft with one weak paragraph. Keep this in mind as you read your result: a score from this detector is a second opinion, not a verdict. It estimates how much your text resembles patterns common in AI writing; it cannot determine who wrote it, and no single number should settle a judgment about your work."
+    },
+    {
+      "id": "if-your-writing-gets-flagged",
+      "title": "If your writing gets flagged wrongly",
+      "body": "Detectors flag honest work — carefully structured academic prose and writing by non-native English speakers are disproportionately mislabelled, which is why a flag should start a conversation, never end one. If it happens to you, the strongest response is evidence of how the text was written, and you likely already have it: quote your sources, keep your drafts and version history (Google Docs, Word, and Canvas's own submission records all keep this automatically), and never treat one detector score as the verdict on your integrity. The page on [AI detection false positives](/ai-detector-for-students/) goes deeper into why false flags happen and how to respond to one."
+    },
+    {
+      "id": "run-your-check",
+      "title": "Run your check before you submit",
+      "body": "The detector is on this page, set for exactly this job. Paste your draft into the box above, read the flags sentence by sentence, and revise anything that deserves it — then submit the version you can defend."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Canvas detect AI?",
+      "answer": "Not on its own. Canvas has no built-in AI detection; any AI score attached to a submission comes from a third-party tool your school has integrated with it."
+    },
+    {
+      "question": "What AI checker does Canvas use?",
+      "answer": "It depends on your school's integration — there is no single tool. Turnitin is the most common, and some schools use GPTZero-style plugins instead. Your syllabus or instructor can tell you which applies to your course."
+    },
+    {
+      "question": "Can students see the AI score?",
+      "answer": "Generally no. Detection results surface in the instructor-facing grading interface, so the first time most students encounter the score is in a conversation with their teacher — one more reason to run your own check first."
+    },
+    {
+      "question": "Does Canvas check for AI without a plugin?",
+      "answer": "No. Without an installed integration, Canvas records and delivers your submission but performs no AI analysis on it."
+    },
+    {
+      "question": "How can I check my draft before submitting it in Canvas?",
+      "answer": "Paste it into the detector at the top of this page. The check runs in your browser, needs no sign-up, and gives you an overall percentage with sentence-level flags — the same details a third-party score would react to, in your hands first."
+    }
+  ]
+}
