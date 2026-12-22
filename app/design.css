@@ -29,7 +29,7 @@
   --radius: 10px;
   --radius-sm: 8px;
   --gap: 30px;
-  --measure: 68ch;
+  --measure: 64ch;
   --edge: 1120px;
   --font-serif: var(--font-serif-loaded), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-sans-loaded), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -286,7 +286,7 @@ main {
 }
 .lede-under {
   margin-top: 22px;
-  max-width: 760px;
+  max-width: var(--measure);
 }
 
 @media (max-width: 900px) {
@@ -456,6 +456,7 @@ main {
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--ink-muted);
+  max-width: 64ch;
 }
 
 /* Code-drawn flow diagram: labelled chips in order, an anchor for a
@@ -506,6 +507,7 @@ main {
   font-size: 13.5px;
   line-height: 1.5;
   color: var(--ink-muted);
+  max-width: 64ch;
 }
 
 .text-action {
@@ -907,7 +909,7 @@ main {
   font-size: 14px;
   color: var(--ink-muted);
   margin-top: 12px;
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 .result-actions {
   display: flex;
@@ -973,12 +975,18 @@ main {
   line-height: 1.65;
   min-width: 0;
 }
-/* Prose keeps the reading measure set on .copy-stack; the 72ch cap below
-   only guards contexts (contact aside) that are not inside the stack. */
+/* Prose keeps the reading measure set on .copy-stack; the 64ch cap below
+   (~85 characters a line at body size) guards contexts (contact aside) that
+   are not inside the stack. */
 .section-body > :where(p, div),
 .section-body .fact-list,
 .section-body .section-figure {
-  max-width: 72ch;
+  max-width: 64ch;
+}
+/* Captions render smaller than the body, so a cap in the figure's font
+   would still set them ~108 characters a line; cap them in their own. */
+.section-body figcaption {
+  max-width: 64ch;
 }
 .section-body > * + * {
   margin-top: var(--space-xs);
@@ -1132,7 +1140,7 @@ main {
 
 .faq-list {
   margin: 0;
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 .faq-list > div + div {
   margin-top: 18px;
