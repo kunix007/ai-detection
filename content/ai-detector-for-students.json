@@ -8,7 +8,7 @@
     {
       "id": "check-your-draft-before-you-submit",
       "title": "Check your draft before you submit",
-      "body": "The tool on this page is this site's own free detector, set up here for a pre-submission pass. It is the same AI detector for students as at [/free-ai-detector/](/free-ai-detector/): there is no sign-up in front of it and no character cap on the draft you paste, and the file is opened in your browser, so no server ever receives it. If your school collects work through Canvas, our [Canvas AI detector](/canvas-ai-detector/) page covers what the platform itself checks on the way in, and runs this same check on your draft first.",
+      "body": "The tool on this page is this site's own free detector, set up here for a pre-submission pass. It is the same AI detector for students as at [/free-ai-detector/](/free-ai-detector/): there is no sign-up in front of it and no character cap on the draft you paste, and the file is opened in your browser, so no server ever receives it. If your school collects work through Canvas, our [canvas ai detector](/canvas-ai-detector/) page covers what the platform itself checks on the way in, and runs this same check on your draft first.",
       "flow": [
         "Paste the draft or open the file",
         "Run the check in your browser",
