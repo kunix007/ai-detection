@@ -12,6 +12,15 @@ const SAMPLE =
 
 type Mode = "text" | "both";
 
+// Why a run failed, so the error band can say so nearby and offer Retry.
+type ErrorKind = "load" | "run" | null;
+
+const MODEL_LOAD_MESSAGE =
+  "The detector couldn't finish loading just now — usually a network hiccup. Tap Retry to try again.";
+const MODEL_RUN_MESSAGE =
+  "Something went wrong while checking the text. Tap Retry to try once more — if it keeps happening, reload the page and run it again.";
+const RETRY_LABEL = "Retry";
+
 export function DraftSheet({
   t,
   mode,
@@ -36,6 +45,7 @@ export function DraftSheet({
   const [stage, setStage] = useState("");
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
+  const [errorKind, setErrorKind] = useState<ErrorKind>(null);
   const [result, setResult] = useState<DraftResult | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -82,6 +92,7 @@ export function DraftSheet({
     const trimmed = source.trim();
     if (!trimmed) {
       setError(t.emptyError);
+      setErrorKind(null);
       setResult(null);
       return;
     }
@@ -90,6 +101,7 @@ export function DraftSheet({
     abortRef.current = controller;
     setBusy(true);
     setError("");
+    setErrorKind(null);
     setResult(null);
     setOpenIndex(null);
     setProgress(0.05);
@@ -102,8 +114,23 @@ export function DraftSheet({
         track("result", { tool: toolId, overall: next.overall, sentences: next.sentences.length });
       }
     } catch (caught) {
+      // An aborted run was superseded by a newer one: the newer run owns the
+      // error band, so no stale error is shown here.
       if (!controller.signal.aborted) {
-        setError(caught instanceof Error && caught.message === "extract" ? t.extractError : t.modelError);
+        const cause = caught instanceof Error ? caught.message : "";
+        if (cause === "model-load") {
+          setError(MODEL_LOAD_MESSAGE);
+          setErrorKind("load");
+        } else if (cause === "extract" || cause === "unsupported") {
+          setError(cause === "extract" ? t.extractError : t.unsupportedError);
+          setErrorKind(null);
+        } else if (cause === "empty") {
+          setError(t.emptyError);
+          setErrorKind(null);
+        } else {
+          setError(MODEL_RUN_MESSAGE);
+          setErrorKind("run");
+        }
       }
     } finally {
       if (abortRef.current === controller) {
@@ -117,6 +144,7 @@ export function DraftSheet({
     if (!file) return;
     setFileName(file.name);
     setError("");
+    setErrorKind(null);
     setResult(null);
     setOpenIndex(null);
     readingRef.current = true;
@@ -188,6 +216,7 @@ export function DraftSheet({
           setText(event.target.value);
           setResult(null);
           setError("");
+          setErrorKind(null);
         }}
       />
       <p className="draft-hint">{t.draftHint}</p>
@@ -252,6 +281,7 @@ export function DraftSheet({
             onClick={() => {
               setText(sample);
               setError("");
+              setErrorKind(null);
               setResult(null);
             }}
           >
@@ -265,6 +295,7 @@ export function DraftSheet({
               setText("");
               setResult(null);
               setError("");
+              setErrorKind(null);
               setFileName("");
               runAfterFileRef.current = false;
             }}
@@ -303,9 +334,19 @@ export function DraftSheet({
         </div>
       ) : null}
       {error ? (
-        <p className="sheet-error" role="alert" data-tool-error>
-          {error}
-        </p>
+        <div className="sheet-error" role="alert" data-tool-error data-error-reason={errorKind ?? "other"}>
+          <span className="error-message">{error}</span>
+          {errorKind && ready ? (
+            <button
+              type="button"
+              className="error-retry"
+              data-action="retry"
+              onClick={() => void run(text)}
+            >
+              {RETRY_LABEL}
+            </button>
+          ) : null}
+        </div>
       ) : null}
       {result ? (
         <div className="result" ref={resultRef} data-tool-output={output} data-state="success">

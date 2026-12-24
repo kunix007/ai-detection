@@ -14,7 +14,7 @@ export function LegalPage({
   return (
     <>
       <SiteHeader config={config} />
-      <main className="page-main legal-page">
+      <main id="main" className="page-main legal-page">
         <header className="page-intro">
           <h1>{content.h1}</h1>
           {content.heroText ? <RichText className="lede" text={content.heroText} /> : null}

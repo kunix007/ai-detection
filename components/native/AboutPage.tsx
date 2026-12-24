@@ -11,7 +11,7 @@ export function AboutPage({ route, content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} />
-      <main className="page-main about-page">
+      <main id="main" className="page-main about-page">
         <header className="page-intro">
           <h1>{content.h1}</h1>
           {content.heroText ? (

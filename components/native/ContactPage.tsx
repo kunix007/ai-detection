@@ -41,7 +41,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} />
-      <main className="page-main contact-page">
+      <main id="main" className="page-main contact-page">
         <header className="page-intro">
           <h1>{content.h1}</h1>
           {content.heroText ? (

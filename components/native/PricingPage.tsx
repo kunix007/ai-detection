@@ -101,7 +101,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
   return (
     <>
       <SiteHeader config={config} currentPath="/pricing/" />
-      <main className="page-main pricing-page">
+      <main id="main" className="page-main pricing-page">
         <header className="page-intro">
           <h1>{content.h1}</h1>
           {content.heroText ? <RichText className="lede" text={content.heroText} /> : null}

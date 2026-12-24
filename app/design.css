@@ -306,7 +306,10 @@ main {
   color: var(--ink);
   border-radius: var(--radius);
   padding: 28px 32px;
-  max-width: 100%;
+  /* The paper is the tool's own column: a full-width sheet at 1440 turns the
+     48px primary button into a 1008px banner. 635px keeps the sheet's inner
+     measure at the designed 571px (635 − 2×32 padding). */
+  max-width: 635px;
 }
 
 .sheet-kicker {
@@ -777,6 +780,38 @@ main {
   background: #F7E4EA;
   color: var(--rose-ink);
   font-size: 15px;
+}
+
+.sheet-error {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.error-retry {
+  appearance: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rose-ink);
+  background: transparent;
+  border: 1.5px solid var(--rose-ink);
+  border-radius: var(--radius-sm);
+  padding: 5px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease;
+}
+
+.error-retry:hover {
+  background: #EFCBD8;
+}
+
+.error-retry:focus-visible {
+  outline: 2px solid var(--rose-ink);
+  outline-offset: 2px;
 }
 
 /* ---------- result: sentences with scores in the margin ---------- */
