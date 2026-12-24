@@ -17,7 +17,7 @@ export function TurnitinAiDetectorPage({ route, content, config }: NativeRoutePr
   return (
     <>
       <SiteHeader config={config} currentPath="/turnitin-ai-detector/" />
-      <main className="page-main about-page">
+      <main id="main" className="page-main about-page">
         <header className="page-intro">
           <h1>{content.h1}</h1>
           {content.heroText ? (

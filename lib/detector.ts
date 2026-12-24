@@ -76,12 +76,44 @@ async function sha256Hex(bytes: Uint8Array): Promise<string> {
 let graphBytes: Uint8Array | null = null;
 let jsonCache: Map<string, string> | null = null;
 
+// Failure causes, so the sheet can say why a run failed and offer Retry:
+// "model-load" — a model file could not be fetched (network failure, 404,
+// timeout or abort while loading); "model-run" — loading finished but
+// scoring itself (or anything else unexpected) failed. "model" is never
+// thrown any more.
+const PART_TIMEOUT_MS = 90_000;
+const RETRY_PAUSE_MS = 400;
+
+// One automatic retry per fetch on a network failure, then a typed
+// "model-load" throw. Retry-safe by construction: jsonCache only ever
+// records whole files, and graphBytes is only assigned after the joined
+// graph verifies, so a throw leaves no partial state behind and a retry
+// re-fetches from scratch.
+async function fetchRetry(url: string, signal?: AbortSignal): Promise<Response> {
+  for (let attempt = 0; ; attempt += 1) {
+    if (signal?.aborted) throw new Error("model-load");
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), PART_TIMEOUT_MS);
+    const relay = () => timeout.abort();
+    signal?.addEventListener("abort", relay, { once: true });
+    try {
+      return await nativeFetch(url, { signal: timeout.signal });
+    } catch {
+      if (signal?.aborted || attempt >= 1) throw new Error("model-load");
+      await new Promise((pause) => setTimeout(pause, RETRY_PAUSE_MS));
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", relay);
+    }
+  }
+}
+
 async function loadJson(name: string, signal?: AbortSignal): Promise<string> {
   if (!jsonCache) jsonCache = new Map();
   const cached = jsonCache.get(name);
   if (cached) return cached;
-  const response = await nativeFetch(`${MODEL_ROOT}/${MODEL_ID}/${name}`, { signal });
-  if (!response.ok) throw new Error("model");
+  const response = await fetchRetry(`${MODEL_ROOT}/${MODEL_ID}/${name}`, signal);
+  if (!response.ok) throw new Error("model-load");
   const text = await response.text();
   jsonCache.set(name, text);
   return text;
@@ -93,8 +125,8 @@ async function loadGraph(signal?: AbortSignal, onFraction?: (fraction: number) =
   let total = 0;
   for (let index = 0; index < PART_COUNT; index += 1) {
     const name = `model_quantized.onnx.part${String(index + 1).padStart(2, "0")}`;
-    const response = await nativeFetch(`${MODEL_ROOT}/${MODEL_ID}/onnx/${name}`, { signal });
-    if (!response.ok) throw new Error("model");
+    const response = await fetchRetry(`${MODEL_ROOT}/${MODEL_ID}/onnx/${name}`, signal);
+    if (!response.ok) throw new Error("model-load");
     const buffer = new Uint8Array(await response.arrayBuffer());
     parts.push(buffer);
     total += buffer.byteLength;
@@ -107,7 +139,7 @@ async function loadGraph(signal?: AbortSignal, onFraction?: (fraction: number) =
     offset += part.byteLength;
   }
   const digest = await sha256Hex(joined);
-  if (digest !== GRAPH_SHA256) throw new Error("model");
+  if (digest !== GRAPH_SHA256) throw new Error("model-run");
   graphBytes = joined;
   return joined;
 }

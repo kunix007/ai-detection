@@ -42802,12 +42802,32 @@ async function sha256Hex(bytes) {
 }
 var graphBytes = null;
 var jsonCache = null;
+var PART_TIMEOUT_MS = 9e4;
+var RETRY_PAUSE_MS = 400;
+async function fetchRetry(url, signal) {
+  for (let attempt = 0; ; attempt += 1) {
+    if (signal?.aborted) throw new Error("model-load");
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), PART_TIMEOUT_MS);
+    const relay = () => timeout.abort();
+    signal?.addEventListener("abort", relay, { once: true });
+    try {
+      return await nativeFetch(url, { signal: timeout.signal });
+    } catch {
+      if (signal?.aborted || attempt >= 1) throw new Error("model-load");
+      await new Promise((pause) => setTimeout(pause, RETRY_PAUSE_MS));
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", relay);
+    }
+  }
+}
 async function loadJson(name, signal) {
   if (!jsonCache) jsonCache = /* @__PURE__ */ new Map();
   const cached = jsonCache.get(name);
   if (cached) return cached;
-  const response = await nativeFetch(`${MODEL_ROOT}/${MODEL_ID}/${name}`, { signal });
-  if (!response.ok) throw new Error("model");
+  const response = await fetchRetry(`${MODEL_ROOT}/${MODEL_ID}/${name}`, signal);
+  if (!response.ok) throw new Error("model-load");
   const text = await response.text();
   jsonCache.set(name, text);
   return text;
@@ -42818,8 +42838,8 @@ async function loadGraph(signal, onFraction) {
   let total = 0;
   for (let index = 0; index < PART_COUNT; index += 1) {
     const name = `model_quantized.onnx.part${String(index + 1).padStart(2, "0")}`;
-    const response = await nativeFetch(`${MODEL_ROOT}/${MODEL_ID}/onnx/${name}`, { signal });
-    if (!response.ok) throw new Error("model");
+    const response = await fetchRetry(`${MODEL_ROOT}/${MODEL_ID}/onnx/${name}`, signal);
+    if (!response.ok) throw new Error("model-load");
     const buffer = new Uint8Array(await response.arrayBuffer());
     parts.push(buffer);
     total += buffer.byteLength;
@@ -42832,7 +42852,7 @@ async function loadGraph(signal, onFraction) {
     offset += part.byteLength;
   }
   const digest = await sha256Hex(joined);
-  if (digest !== GRAPH_SHA256) throw new Error("model");
+  if (digest !== GRAPH_SHA256) throw new Error("model-run");
   graphBytes = joined;
   return joined;
 }
