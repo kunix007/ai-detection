@@ -146,22 +146,6 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "AI Detection plans",
-        "description": "Plans for the AI Detection checker: a free in-browser scan, Pro with saved documents, PDF exports and batch scans, and Studio at higher limits.",
-        "brand": {
-          "@type": "Brand",
-          "name": "AI Detection"
-        },
-        "offers": {
-          "@type": "AggregateOffer",
-          "lowPrice": "0",
-          "highPrice": "199",
-          "priceCurrency": "USD",
-          "offerCount": "4"
-        }
-      },
-      {
         "@type": "FAQPage",
         "mainEntity": [
           {
