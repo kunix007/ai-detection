@@ -1505,13 +1505,6 @@
   "footerNote": "AI Detection is an independent site run by its owner. Scores are estimates to guide your own editing; they are not proof of authorship and not affiliated with any detector company.",
   "attribution": false,
   "contactEmail": "hello@aidetection.dev",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-QWH4KT5ETM",
     "clarity": "zukk43swiy",
@@ -1521,5 +1514,12 @@
       "domain": "aidetection.dev"
     }
   },
-  "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
+  "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

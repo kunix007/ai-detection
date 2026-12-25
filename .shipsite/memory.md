@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-25 · Google OAuth client rotation resolved 2026-12-25: the owner re-saved GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (new client, redirect URIs https://aidetection.dev/api/auth/google/callback + preview workers.dev callback); sign (from run_3d2d318e-5da)
 - 2026-12-25 · 2026-12-25 · The owner asked for a Google sign-in entry in the site header (orq_rpvkfsn1a7, orq_rssa23z1af); this supersedes the earlier free-first no-sign-in note. AccountArea renders in .header-bar (after nav, before m — why: Owner's explicit chat request 2026-12-25: 首页增加 Google 登录入口; AccountArea turns into the live "Sign in" link automatically once the platform binds the unified bridge pair. (from run_396621cf-98d)
 - 2026-12-11 · 首页分数写在右侧 68px 页边，运行前页边空白、不出现任何分数或色条；主按钮占满纸宽，是纸上唯一的实心色块。 — why: 逐句页边分数是相对 GPTZero、Grammarly、ZeroGPT 仪表盘的唯一结构优势；上一轮渲染已按此画出，工程师不要改回大号判决或小按钮。 [seen 2×] (from run_67d8fb1f-c61-design)
 - 2026-12-09 · 首页那张工具纸（.sheet）的运行前状态只有：一行衬线小字、Text to check 文本域与提示、控制行（阈值 + Use sample text + Clear）、以及独占一行占满纸内宽（约 571px）的 48px 玫瑰红主按钮；任何示例分数、占位条、假结果都不许在运行前出现。 — why: 首屏从未被浏览器渲染过，设计师只能按测量定死几何；把主按钮做成整宽提交条既满足"同组按钮同尺寸/不占满一列"的重复原则，也让"纸上唯一的实心色块"这一签名立住。谁要改回 200px 右对齐的小按钮，先量一遍 571px 控制行里它是否孤零零悬在第二行。 (from run_43920070-4cc-design)
