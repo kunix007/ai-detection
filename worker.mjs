@@ -1,4 +1,28 @@
 import { handleApi } from "./backend/site-api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleGoogleAuth } from "./backend/google-auth.mjs";
+
+// Sign-in dispatch for /api/auth/* (worker's own, backend/google-auth.mjs):
+//   GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET set  -> the site signs visitors in
+//     directly with its own Google client (authorization code, state + nonce,
+//     the id_token checked against Google's JWKS); accounts and sessions stay
+//     in the site's D1 (same tables and cookies as the broker path).
+//   the pair absent, SHIPSITE_SIGN_IN_BROKER set -> the platform's
+//     handleShipsiteAuth broker path, unchanged.
+//   neither                                      -> an honest not-ready
+//     /api/auth/config so the header's sign-in entry stays in its disabled
+//     "coming soon" state instead of a 404.
+async function handleAuth(request, env, url) {
+  if (!url.pathname.startsWith("/api/auth/")) return null;
+  const direct = await handleGoogleAuth(request, env, url);
+  if (direct) return direct;
+  const broker = await handleShipsiteAuth(request, env, {});
+  if (broker) return broker;
+  if (url.pathname === "/api/auth/config") {
+    return new Response(JSON.stringify({ sign_in_ready: false }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+  return null;
+}
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -226,7 +250,7 @@ export default {
     const url = new URL(request.url);
     let response;
     if (url.pathname.startsWith("/api/")) {
-      response = (await handleApi(request, env, url)) ?? new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      response = (await handleAuth(request, env, url)) ?? (await handleApi(request, env, url)) ?? new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     } else if (url.pathname === `${MODEL_ROOT}/onnx/model_quantized.onnx`) {
       response = await assembledOnnx(request, env);
     } else {
