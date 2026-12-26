@@ -39,7 +39,9 @@ export function FreeAiDetectorPage({ route, config, content }: { route: Route; c
         <div className="page-inner">
           <p className="ss-hint">
             Writing an essay right now? The same detector has a step-by-step student walkthrough:{" "}
-            <Link href="/ai-detector-for-students/">check your draft before you submit</Link>.
+            <Link href="/ai-detector-for-students/">check your draft before you submit</Link>. And if the
+            question is ChatGPT specifically, the same engine runs framed for that:{" "}
+            <Link href="/chatgpt-detector/">check text for ChatGPT-style writing</Link>.
           </p>
         </div>
         {lastModified ? (
