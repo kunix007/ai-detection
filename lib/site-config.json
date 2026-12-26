@@ -295,6 +295,17 @@
       "navLabel": "Canvas AI Detector",
       "lastModified": "2026-12-22",
       "canonical": "/canvas-ai-detector/"
+    },
+    {
+      "path": "/chatgpt-detector/",
+      "contentKey": "chatgpt-detector",
+      "role": "tool_variant",
+      "title": "ChatGPT Detector — Check ChatGPT-Style Text, Free & No Sign-Up",
+      "description": "Paste text and check it for ChatGPT-style writing right in your browser. Overall percentage plus sentence-level flags, free, no sign-up, text never leaves your device.",
+      "index": true,
+      "navLabel": "ChatGPT Detector",
+      "lastModified": "2026-12-26",
+      "canonical": "/chatgpt-detector/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
     {
       "label": "Canvas AI Detector",
       "href": "/canvas-ai-detector/"
+    },
+    {
+      "label": "ChatGPT Detector",
+      "href": "/chatgpt-detector/"
     },
     {
       "label": "For Teachers",
@@ -1505,6 +1520,13 @@
   "footerNote": "AI Detection is an independent site run by its owner. Scores are estimates to guide your own editing; they are not proof of authorship and not affiliated with any detector company.",
   "attribution": false,
   "contactEmail": "hello@aidetection.dev",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "ga4": "G-QWH4KT5ETM",
     "clarity": "zukk43swiy",
@@ -1514,12 +1536,5 @@
       "domain": "aidetection.dev"
     }
   },
-  "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  }
+  "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
 }

@@ -17,6 +17,7 @@ import { RefundPage } from "./RefundPage";
 import { TermsPage } from "./TermsPage";
 import { TurnitinAiDetectorPage } from "./TurnitinAiDetectorPage";
 import { CanvasAiDetectorPage } from "./CanvasAiDetectorPage";
+import { ChatGptDetectorPage } from "./ChatGptDetectorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/ai-detector-for-students/": AiDetectorForStudentsPage,
   "/canvas-ai-detector/": CanvasAiDetectorPage,
+  "/chatgpt-detector/": ChatGptDetectorPage,
   "/about/": AboutPage,
   "/ai-detector-for-teachers/": AiDetectorForTeachersPage,
   "/contact/": ContactPage,
