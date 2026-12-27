@@ -37,11 +37,9 @@ export function FreeAiDetectorPage({ route, config, content }: { route: Route; c
         </section>
         <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} figures={figures} />
         <div className="page-inner">
-          <p className="ss-hint">
-            Writing an essay right now? The same detector has a step-by-step student walkthrough:{" "}
-            <Link href="/ai-detector-for-students/">check your draft before you submit</Link>. And if the
-            question is ChatGPT specifically, the same engine runs framed for that:{" "}
-            <Link href="/chatgpt-detector/">check text for ChatGPT-style writing</Link>.
+          <p className="back-to-tool">
+            The sheet above is the whole check: paste your draft in, and the scores appear beside each sentence.{" "}
+            <Link className="closing-action" href="#draft-check">{t.checkNeedText}</Link>
           </p>
         </div>
         {lastModified ? (
