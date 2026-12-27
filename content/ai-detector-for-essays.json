@@ -1,0 +1,110 @@
+{
+  "title": "AI Detector for Essays: Check Student Essays for AI, Free",
+  "description": "How to check an essay for AI writing free, in your browser: run the essay through the detector, read the score and flagged sentences, and avoid essay false positives.",
+  "h1": "AI Detector for Essays",
+  "heroText": "You can check any essay for AI writing for free, in your browser: paste the text into the [free AI detector](/free-ai-detector/), and it returns an overall AI-probability score plus the exact sentences that read as machine-written — no sign-up, no upload, no character limit, and the essay never leaves your device. This page walks you through the check step by step, shows what a result looks like on a real essay, and explains how to read it responsibly, because an essay score is easy to over-interpret in both directions.",
+  "ctas": [
+    {
+      "label": "Check your essay free",
+      "href": "/free-ai-detector/",
+      "primary": true
+    },
+    {
+      "label": "Guidance for teachers",
+      "href": "/ai-detector-for-teachers/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-essays",
+      "title": "Why essays are the most common AI-detection check",
+      "body": "The essay is still the default written assignment at every level of school, and it is the format generative AI handles most convincingly — fluent, structured, on-length prose produced in seconds. That combination is why essays are the text most often run through an AI detector, and the check happens from two sides of the same desk. Teachers screen submissions before grading, looking for drafts that may deserve a conversation rather than a mark. Students self-check their own drafts before submitting, wanting to know which sentences could be misread as machine-written and fixing them while there is still time. Both sides are really asking the same question — which parts of this essay read as AI — and both are better served by a sentence-level answer than by a single number."
+    },
+    {
+      "id": "how-to-check",
+      "title": "How to check an essay for AI, step by step",
+      "body": "The check itself takes one paste and one click, on the [free AI detector](/free-ai-detector/). These are the steps the live tool performs — nothing here requires an account, a payment, or an upload of your essay to a server.",
+      "items": [
+        {
+          "title": "1. Open the detector and paste the essay",
+          "body": "Copy the full text of the essay from your document and paste it into the detector's input box. There is no character limit, so a full essay goes in as one piece; for very long documents you can also run it in sections. Copy plain text rather than a screenshot or a scan — the check runs on the words themselves."
+        },
+        {
+          "title": "2. Run the check",
+          "body": "Start the detection. The model runs entirely in your browser: the text is analysed on your device and is never sent anywhere, so an unfinished draft stays yours and nothing about the check is stored."
+        },
+        {
+          "title": "3. Read the score and the highlighted sentences together",
+          "body": "You get two things back. First, an overall percentage — the tool's estimate of how much of the essay reads as AI-written. Second, sentence-level highlighting, which shows you exactly which sentences carried that estimate. The highlighting is the part that makes the check useful: it turns a vague worry about a whole essay into a short list of specific lines you can actually look at."
+        },
+        {
+          "title": "A worked example",
+          "body": "Take a typical five-paragraph essay. You paste the whole thing, run the check, and get a moderate overall percentage rather than a near-total one. Reading the highlights, you see the same few spots most essays produce: a thesis sentence built from generic phrasing, a topic sentence that could open any essay on the topic, and a concluding line that restates the introduction in polished but empty terms. The evidence paragraphs — the ones with your specific examples and citations — come back unflagged. That is the shape of a useful result: it tells you the essay largely reads as yours, and it names the handful of sentences worth rewriting before submission."
+        }
+      ]
+    },
+    {
+      "id": "fix-common-mistakes",
+      "title": "Two common mistakes that skew an essay check",
+      "body": "Most confusing results come from what went into the box, not from the tool. Check these before you read anything into a score.",
+      "items": [
+        {
+          "title": "Quoted material isn't your prose",
+          "body": "Block quotes and cited passages are written in someone else's voice — often a formal, polished one. If they get flagged, that says nothing about your writing. When a quote dominates a result, either run the essay without the quotes or read the flags with that in mind."
+        },
+        {
+          "title": "Paste the version you'll actually submit",
+          "body": "An early draft and the final essay are different texts, and detectors score whichever one you give them. Check the current version; if you revise the flagged sentences, run the check again on the revision rather than trusting the old result."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-score",
+      "title": "Read the score as a probability, not a verdict",
+      "body": "The percentage the detector returns is a probability estimate — an answer to \"how much of this text reads as AI-written\" — and nothing more. It is not a finding that anyone cheated, and it should never be treated as proof of misconduct on its own. The honest way to read a result is with the flagged sentences beside it: ask what the flagged lines actually contain, whether they are genuinely yours, and whether the phrasing is generic enough to be worth revising. A high score on an essay a human wrote is possible, and a low score is not a certificate of originality either. Treat the whole result as one signal among several — your knowledge of how the essay was written, drafts and notes, and a direct conversation if the question ever comes up — never as the last word."
+    },
+    {
+      "id": "essay-false-positives",
+      "title": "Why formal essays get falsely flagged — and how to reduce it",
+      "body": "Essays are unusually prone to false positives, for a structural reason: the conventions of academic writing — a clear thesis, parallel topic sentences, even paragraph rhythm, formal register with no contractions — overlap with the patterns detectors associate with machine text. A diligent student following composition-class rules can produce prose that looks statistically similar to AI output, and the detector has no way to tell diligent from generated on style alone. A few habits reduce the risk of misjudging a student's own work:",
+      "items": [
+        {
+          "title": "Judge sentences, not the essay",
+          "body": "Work from the flagged sentences rather than the headline number. Three flagged lines out of fifty tell you something specific; a bare percentage tells you almost nothing. The full walkthrough of why flags happen and how to respond is on the [false positives](/about/#honest-limits) page."
+        },
+        {
+          "title": "Rewrite generic phrasing into specific claims",
+          "body": "Flagged sentences in human essays usually share a trait: they could appear in anyone's essay on the topic. Replacing a generic sentence with your particular example, argument or evidence makes the writing more yours — and less likely to be misread."
+        },
+        {
+          "title": "Understand what the score is made of",
+          "body": "If you want to know what the percentage actually measures and where its limits come from, the [methodology](/about/#how-detection-works) page explains how the score is calculated."
+        }
+      ]
+    },
+    {
+      "id": "who-this-serves",
+      "title": "Who this page is for",
+      "body": "Two readers land here, and each has a deeper guide on this site. If you are a student doing a last self-check before submitting, the [students' guide](/ai-detector-for-students/) covers how to work a check like this into your revision — what to do with a flag, and what not to worry about. If you are a teacher triaging a stack of essays before grading, the [teachers' guide](/ai-detector-for-teachers/) covers how to use sentence-level results as a starting point for conversations rather than accusations, and where detection belongs in an academic-integrity process — and where it does not."
+    },
+    {
+      "id": "run-your-essay",
+      "title": "Run your essay through the free detector",
+      "body": "When you're ready, the [free AI detector](/free-ai-detector/) carries the tool itself: paste your essay, run the check, and read the overall percentage with its sentence-level highlighting. Two limits, stated plainly: the score is an estimate with error possible in both directions, so a flag is a prompt to look closer and a clean result is reassurance rather than proof — and no free check promises to be instant; you may wait a moment while the model runs on your device. What you get is the same thing either side of the desk needs: not a judgement, but a specific, honest second opinion on which sentences could raise a question."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will a clean result here guarantee other detectors agree?",
+      "answer": "No. Different detectors run different models, and the same essay can score differently across tools. A low score here means this tool found little that reads as AI-written; it does not predict what any other tool, including an institutional one, will report."
+    },
+    {
+      "question": "Can I check a PDF or DOCX file directly?",
+      "answer": "The check runs on pasted text. Open the document, select and copy the essay's text, and paste it into the detector — formatting doesn't matter, only the words."
+    },
+    {
+      "question": "Does the site offer a rewriting tool to make essays undetectable?",
+      "answer": "No. This site does not offer AI \"humanizing\" or any tool for bypassing detection. The purpose of a check is to find sentences that could be misread and make your own writing more clearly yours — not to disguise machine-written text."
+    }
+  ]
+}
