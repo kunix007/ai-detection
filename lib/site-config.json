@@ -306,6 +306,17 @@
       "navLabel": "ChatGPT Detector",
       "lastModified": "2026-12-26",
       "canonical": "/chatgpt-detector/"
+    },
+    {
+      "path": "/ai-detector-for-essays/",
+      "contentKey": "ai-detector-for-essays",
+      "role": "guide",
+      "title": "AI Detector for Essays: Check Student Essays for AI, Free",
+      "description": "How to check an essay for AI writing free, in your browser: run the essay through the detector, read the score and flagged sentences, and avoid essay false positives.",
+      "index": true,
+      "navLabel": "For Essays",
+      "lastModified": "2026-12-27",
+      "canonical": "/ai-detector-for-essays/"
     }
   ],
   "nav": [
@@ -340,6 +351,10 @@
     {
       "label": "For Teachers",
       "href": "/ai-detector-for-teachers/"
+    },
+    {
+      "label": "For Essays",
+      "href": "/ai-detector-for-essays/"
     },
     {
       "label": "About",
@@ -1484,6 +1499,10 @@
         {
           "label": "Free AI Detector",
           "href": "/free-ai-detector/"
+        },
+        {
+          "label": "AI Detector for Essays",
+          "href": "/ai-detector-for-essays/"
         },
         {
           "label": "Pricing",
