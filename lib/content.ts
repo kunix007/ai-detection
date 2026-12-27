@@ -75,6 +75,8 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  /** A one-line hint under the H1, before the lede (guide pages). */
+  heroHint?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];

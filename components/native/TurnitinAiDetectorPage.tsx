@@ -20,6 +20,7 @@ export function TurnitinAiDetectorPage({ route, content, config }: NativeRoutePr
       <main id="main" className="page-main about-page">
         <header className="page-intro">
           <h1>{content.h1}</h1>
+          {content.heroHint ? <p className="ss-hint">{content.heroHint}</p> : null}
           {content.heroText ? (
             <RichText as="p" className="lede" text={content.heroText} />
           ) : null}
