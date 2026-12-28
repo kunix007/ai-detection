@@ -28,7 +28,7 @@
     {
       "id": "what-the-score-means",
       "title": "What the score means — and what it never means",
-      "body": "The detector reads statistical writing habits that are typical of ChatGPT output. It does not fingerprint ChatGPT model versions, and it cannot tell you who or what wrote a text. No accuracy percentage is claimed anywhere on this page, and no detector — this one included — is 100% accurate. Treat every score as a second opinion: a starting point for your own judgment, never proof of misconduct.",
+      "body": "The detector reads statistical writing habits that are typical of ChatGPT output. It does not fingerprint ChatGPT model versions, and it cannot tell you who or what wrote a text. It also needs room to read: a passage under about 40 words gives the statistics too little to go on, so scores on short snippets swing widely — check a paragraph or a full draft, not a single line. Treat every score as a second opinion: a starting point for your own judgment, never proof of misconduct.",
       "items": [
         {
           "title": "A probability, not a verdict",
