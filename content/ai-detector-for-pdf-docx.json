@@ -43,7 +43,7 @@
     {
       "id": "text-extraction",
       "title": "What the detector can actually read",
-      "body": "The detector reads the text layer your PDF already contains — the selectable, copyable text sitting inside the file. That layer is what it checks, sentence by sentence. A scanned or image-only PDF has no text layer: it's a picture of a page, and there is nothing for the detector to read. Rather than fail silently or hand you a meaningless score, the page tells you plainly that the document can't be checked here. If that's your situation, copy the text out of the source document and paste it into the tool instead.",
+      "body": "The detector reads the text layer your PDF already contains — the selectable, copyable text sitting inside the file. That layer is what it checks, sentence by sentence. To tell which kind of PDF you have before you upload it, open the file and try to drag across a line: a line that highlights letter by letter carries a real text layer, while a cursor that draws a box over the whole page means the page is a picture.",
       "items": [
         {
           "title": "Why the file stays intact",

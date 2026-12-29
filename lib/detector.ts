@@ -229,6 +229,23 @@ async function classifier(signal?: AbortSignal, onFraction?: (fraction: number) 
   return classifierPromise;
 }
 
+// One automatic retry around the flaky stages of a run — the classifier load
+// (pipeline(...) can fail once while the ORT wasm backend settles) and a
+// single sentence's inference. Abort and input errors are never retried;
+// classifier() is retry-safe by construction: it resets classifierPromise on
+// a throw, and graphBytes/jsonCache only hold verified whole files.
+async function withRetry<T>(run: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (signal?.aborted || message === "aborted" || message === "empty") throw error;
+    await new Promise((pause) => setTimeout(pause, RETRY_PAUSE_MS));
+    if (signal?.aborted) throw error;
+    return await run();
+  }
+}
+
 function machinePercent(rows: Array<{ label: string; score: number }>): number {
   const machine = rows.find((row) => /fake|chatgpt|ai|machine|label_1|^1$/i.test(row.label));
   const human = rows.find((row) => /real|human|label_0|^0$/i.test(row.label));
@@ -251,9 +268,10 @@ export async function checkDraft(
   const trimmed = text.trim();
   if (!trimmed) throw new Error("empty");
   onProgress?.({ stage: "load", fraction: 0.02, detail: "load" });
-  const scoreText = await classifier(signal, (fraction) => {
-    onProgress?.({ stage: "load", fraction: 0.05 + fraction * 0.55, detail: "load" });
-  });
+  const scoreText = await withRetry(() =>
+    classifier(signal, (fraction) => {
+      onProgress?.({ stage: "load", fraction: 0.05 + fraction * 0.55, detail: "load" });
+    }), signal);
   if (signal?.aborted) throw new Error("aborted");
   onProgress?.({ stage: "split", fraction: 0.64, detail: "split" });
   const sentences = splitSentences(trimmed);
@@ -261,7 +279,10 @@ export async function checkDraft(
   const scored: ScoredSentence[] = [];
   for (let index = 0; index < units.length; index += 1) {
     if (signal?.aborted) throw new Error("aborted");
-    const rows = await scoreText(units[index].slice(0, 1200), { top_k: 2 });
+    const rows = await withRetry(
+      () => scoreText(units[index].slice(0, 1200), { top_k: 2 }),
+      signal,
+    );
     const score = machinePercent(Array.isArray(rows) ? rows : [rows]);
     scored.push({ text: units[index], score, verdict: verdictFor(score, threshold) });
     onProgress?.({
