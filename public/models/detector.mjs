@@ -42927,6 +42927,17 @@ async function classifier(signal, onFraction) {
   }
   return classifierPromise;
 }
+async function withRetry(run, signal) {
+  try {
+    return await run();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (signal?.aborted || message === "aborted" || message === "empty") throw error;
+    await new Promise((pause) => setTimeout(pause, RETRY_PAUSE_MS));
+    if (signal?.aborted) throw error;
+    return await run();
+  }
+}
 function machinePercent(rows) {
   const machine = rows.find((row) => /fake|chatgpt|ai|machine|label_1|^1$/i.test(row.label));
   const human = rows.find((row) => /real|human|label_0|^0$/i.test(row.label));
@@ -42943,9 +42954,9 @@ async function checkDraft(text, threshold, onProgress, signal) {
   const trimmed = text.trim();
   if (!trimmed) throw new Error("empty");
   onProgress?.({ stage: "load", fraction: 0.02, detail: "load" });
-  const scoreText = await classifier(signal, (fraction) => {
+  const scoreText = await withRetry(() => classifier(signal, (fraction) => {
     onProgress?.({ stage: "load", fraction: 0.05 + fraction * 0.55, detail: "load" });
-  });
+  }), signal);
   if (signal?.aborted) throw new Error("aborted");
   onProgress?.({ stage: "split", fraction: 0.64, detail: "split" });
   const sentences = splitSentences(trimmed);
@@ -42953,7 +42964,10 @@ async function checkDraft(text, threshold, onProgress, signal) {
   const scored = [];
   for (let index = 0; index < units.length; index += 1) {
     if (signal?.aborted) throw new Error("aborted");
-    const rows = await scoreText(units[index].slice(0, 1200), { top_k: 2 });
+    const rows = await withRetry(
+      () => scoreText(units[index].slice(0, 1200), { top_k: 2 }),
+      signal
+    );
     const score = machinePercent(Array.isArray(rows) ? rows : [rows]);
     scored.push({ text: units[index], score, verdict: verdictFor(score, threshold) });
     onProgress?.({
