@@ -1,5 +1,6 @@
 import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
+import Link from "next/link";
 import { formatLastUpdated, formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DraftSheet } from "./DraftSheet";
@@ -34,6 +35,12 @@ export function AiDetectorForStudentsPage({ route, config, content }: { route: R
           </div>
         </section>
         <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} figures={figures} />
+        <div className="page-inner">
+          <p className="ss-hint">
+            Your draft already saved as a PDF or DOCX?{" "}
+            <Link href="/ai-detector-for-pdf-docx/">check the exported file itself</Link> instead of pasting it back in.
+          </p>
+        </div>
         {lastModified ? (
           <div className="page-inner">
             <p className="ss-hint">

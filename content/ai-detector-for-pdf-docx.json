@@ -1,0 +1,111 @@
+{
+  "title": "AI Detector for PDF — Check a PDF Document, Free",
+  "description": "Upload a PDF or DOCX and check it for AI-style writing in your browser. Overall score plus sentence-level flags, free, no sign-up, text never uploaded.",
+  "h1": "AI Detector for PDF: Check a PDF Document for AI-Style Writing",
+  "heroText": "Upload a PDF or DOCX below and get an overall AI-probability percentage plus sentence-by-sentence flags for AI-style writing — in your browser, free, with no sign-up. The text is extracted and checked on your device; the file is never uploaded to a server.",
+  "ctas": [
+    {
+      "label": "Prefer to paste? Use the free AI detector",
+      "href": "/free-ai-detector/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "detector",
+      "title": "The check runs right here",
+      "body": "This is the same browser detection engine as our [free AI detector](/free-ai-detector/), preset so the upload control is front and center: choose a PDF or DOCX and the page does the rest. If you'd rather not pick a file, pasting text into the box works too — both routes end at the same result. In a few seconds you get an overall percentage for the document and highlighting on the individual sentences that read most like AI writing.",
+      "items": [
+        {
+          "title": "Built for saved documents",
+          "body": "This variant exists because your text often lives in a file by the time you want to check it — an exported draft, a downloaded submission. Here the document is the starting point, not something you have to open, copy, and paste."
+        }
+      ]
+    },
+    {
+      "id": "upload-flow",
+      "title": "From file to score, step by step",
+      "body": "The flow is three steps, and none of them asks for an account or a payment. Choose or drop your PDF, DOCX, or TXT into the control above. The page extracts the text locally, then the same overall AI-probability percentage and sentence-level highlighting you'd get from a paste appear underneath. That's the whole run — no character limit, no sign-up standing between you and the result.",
+      "items": [
+        {
+          "title": "1. Choose or drop your file",
+          "body": "Pick the document with the file control, or drag it onto the upload area. The tool handles the whole document in one run."
+        },
+        {
+          "title": "2. Text is extracted on your device",
+          "body": "The page pulls the text out of the file in your browser before any analysis begins — nothing is sent anywhere."
+        },
+        {
+          "title": "3. Read the result",
+          "body": "An overall percentage for the whole document, plus each sentence marked so you can see exactly which lines carried the score."
+        }
+      ]
+    },
+    {
+      "id": "text-extraction",
+      "title": "What the detector can actually read",
+      "body": "The detector reads the text layer your PDF already contains — the selectable, copyable text sitting inside the file. That layer is what it checks, sentence by sentence. A scanned or image-only PDF has no text layer: it's a picture of a page, and there is nothing for the detector to read. Rather than fail silently or hand you a meaningless score, the page tells you plainly that the document can't be checked here. If that's your situation, copy the text out of the source document and paste it into the tool instead.",
+      "items": [
+        {
+          "title": "Why the file stays intact",
+          "body": "Extraction only reads from the file — your original document is not modified, converted, or stored."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your file never leaves your device",
+      "body": "Both halves of the run — text extraction and detection — happen in your browser, on the same engine as the free tool. There is no server step where the file's text could land, so the document is not uploaded, stored, or logged anywhere. As with every page on this site, the claim is testable: load the page, disconnect from the network, and run a check. If it still completes, the analysis really did happen on your device.",
+      "items": [
+        {
+          "title": "Why that matters for a draft",
+          "body": "An unsubmitted thesis chapter or a colleague's unpublished manuscript shouldn't have to travel to a stranger's server just to get checked. Here it doesn't."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the score is — and what it must never be",
+      "body": "The percentage is a probability estimate, not proof of anything. False positives happen with genuinely human writing: formulaic academic prose, heavily structured essays, and non-native phrasing can all flag. A score alone must never be treated as evidence of misconduct — not for a student, not for anyone. Results on non-English documents are also outside what the tool is built for, so don't lean on a score for text it wasn't designed to read. The [students' guide](/ai-detector-for-students/) explains false positives and the full before-you-submit workflow in detail.",
+      "items": [
+        {
+          "title": "A second opinion, not a verdict",
+          "body": "If a decision affects a person's record or grade, this score is the beginning of an inquiry — a conversation, other evidence, the person's actual work — never its conclusion."
+        }
+      ]
+    },
+    {
+      "id": "who-its-for",
+      "title": "Who this page is for",
+      "body": "Two situations fit this tool. Students running a final pre-submission check: your draft is finished and exported as a PDF or DOCX, and you want to see which sentences look AI-ish before anyone else reads it — the [essay detector](/ai-detector-for-essays/) covers the same check from the writing side. Teachers screening submissions: drop in a document before reading it closely and use the sentence flags to decide where to look first — the [teachers' guide](/ai-detector-for-teachers/) walks through that workflow and what a flag does and doesn't justify.",
+      "items": [
+        {
+          "title": "Before anyone acts on a flag",
+          "body": "Whatever your role, read the false-positive explanation before treating a highlighted sentence as a finding. The score describes patterns, not authorship."
+        }
+      ]
+    },
+    {
+      "id": "try-it-yourself",
+      "title": "Check your document now",
+      "body": "The tool is at the top of this page. Choose or drop your PDF or DOCX, let the page extract the text on your device, and read the overall percentage and sentence flags a few seconds later. If your text is still in a document or a chat window rather than a file, paste it straight into the box — same engine, same result, same privacy."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does it work with scanned PDFs?",
+      "answer": "No. A scanned or image-only PDF is a picture of a page with no text layer, and the detector reads the text layer. The page will tell you plainly when a document can't be checked rather than returning a meaningless score — copy the text out of the source and paste it instead."
+    },
+    {
+      "question": "What file types are supported?",
+      "answer": "PDF, DOCX, and plain-text TXT files. Other formats aren't supported here — export to one of those three, or paste the text directly."
+    },
+    {
+      "question": "Is my file uploaded anywhere?",
+      "answer": "No. Extraction and detection both run in your browser, so the file's text never leaves your device. You can verify it: load the page, disconnect from the network, and the check will still complete."
+    },
+    {
+      "question": "What does a high percentage mean — and what does it not mean?",
+      "answer": "A high percentage means the document carries statistical writing habits common in AI output, and the sentence flags show where they concentrate. It does not mean the text was written by AI, and it is not evidence of misconduct — human writing flags regularly, so treat the score as a second opinion to investigate, never as a verdict."
+    }
+  ]
+}

@@ -49,7 +49,10 @@
       "contentKey": "free-ai-detector",
       "title": "Free AI Detector - No Sign-Up · No Upload · Runs in Your Browser",
       "description": "Check in your browser whether text was written by AI: no sign-up, no file uploads, results on the spot. Built for students checking their own drafts and teachers doing a first pass.",
-      "keywords": ["free ai detector", "best ai detector"],
+      "keywords": [
+        "free ai detector",
+        "best ai detector"
+      ],
       "index": true,
       "canonical": "/free-ai-detector/",
       "navLabel": "Free AI Detector",
@@ -318,6 +321,17 @@
       "navLabel": "For Essays",
       "lastModified": "2026-12-27",
       "canonical": "/ai-detector-for-essays/"
+    },
+    {
+      "path": "/ai-detector-for-pdf-docx/",
+      "contentKey": "ai-detector-for-pdf-docx",
+      "role": "tool_variant",
+      "title": "AI Detector for PDF — Check a PDF Document, Free",
+      "description": "Upload a PDF or DOCX and check it for AI-style writing in your browser. Overall score plus sentence-level flags, free, no sign-up, text never uploaded.",
+      "index": true,
+      "navLabel": "PDF & DOCX Detector",
+      "lastModified": "2026-12-29",
+      "canonical": "/ai-detector-for-pdf-docx/"
     }
   ],
   "nav": [
@@ -348,6 +362,10 @@
     {
       "label": "ChatGPT Detector",
       "href": "/chatgpt-detector/"
+    },
+    {
+      "label": "PDF & DOCX Detector",
+      "href": "/ai-detector-for-pdf-docx/"
     },
     {
       "label": "For Teachers",
@@ -1504,6 +1522,10 @@
         {
           "label": "AI Detector for Essays",
           "href": "/ai-detector-for-essays/"
+        },
+        {
+          "label": "AI Detector for PDF & DOCX",
+          "href": "/ai-detector-for-pdf-docx/"
         },
         {
           "label": "Pricing",

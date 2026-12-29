@@ -19,6 +19,7 @@ import { TurnitinAiDetectorPage } from "./TurnitinAiDetectorPage";
 import { CanvasAiDetectorPage } from "./CanvasAiDetectorPage";
 import { ChatGptDetectorPage } from "./ChatGptDetectorPage";
 import { AiDetectorForEssaysPage } from "./AiDetectorForEssaysPage";
+import { AiDetectorForPdfDocxPage } from "./AiDetectorForPdfDocxPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/ai-detector-for-essays/": AiDetectorForEssaysPage,
   "/canvas-ai-detector/": CanvasAiDetectorPage,
   "/chatgpt-detector/": ChatGptDetectorPage,
+  "/ai-detector-for-pdf-docx/": AiDetectorForPdfDocxPage,
   "/about/": AboutPage,
   "/ai-detector-for-teachers/": AiDetectorForTeachersPage,
   "/contact/": ContactPage,

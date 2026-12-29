@@ -1,5 +1,6 @@
 import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
+import Link from "next/link";
 import { formatLastUpdated, formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DraftSheet } from "./DraftSheet";
@@ -26,6 +27,12 @@ export function AiDetectorForTeachersPage({ route, config, content }: { route: R
           </div>
         </section>
         <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} figures={{}} />
+        <div className="page-inner">
+          <p className="ss-hint">
+            Screening a saved PDF or DOCX submission?{" "}
+            <Link href="/ai-detector-for-pdf-docx/">check the document itself</Link> before you read it closely.
+          </p>
+        </div>
         {lastModified ? (
           <div className="page-inner">
             <p className="ss-hint">
