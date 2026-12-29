@@ -37,6 +37,12 @@ export function FreeAiDetectorPage({ route, config, content }: { route: Route; c
         </section>
         <PageSections content={content} toolHref="#draft-check" toolLabel={t.checkAgain} figures={figures} />
         <div className="page-inner">
+          <p className="ss-hint">
+            Starting from a saved file rather than text on your clipboard?{" "}
+            <Link href="/ai-detector-for-pdf-docx/">the PDF &amp; DOCX detector</Link> runs the same check on the document itself.
+          </p>
+        </div>
+        <div className="page-inner">
           <p className="back-to-tool">
             The sheet above is the whole check: paste your draft in, and the scores appear beside each sentence.{" "}
             <Link className="closing-action" href="#draft-check">{t.checkNeedText}</Link>

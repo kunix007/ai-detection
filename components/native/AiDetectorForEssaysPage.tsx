@@ -1,4 +1,5 @@
 import type { NativeRouteProps } from "./registry";
+import Link from "next/link";
 import { formatLastUpdated, formatMessage, uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PageSections } from "./PageSections";
@@ -32,6 +33,12 @@ export function AiDetectorForEssaysPage({ route, content, config }: NativeRouteP
           ) : null}
         </header>
         <PageSections content={content} />
+        <div className="page-inner">
+          <p className="ss-hint">
+            Handing in a PDF or DOCX rather than pasted text?{" "}
+            <Link href="/ai-detector-for-pdf-docx/">check the exported document itself</Link> on the file detector page.
+          </p>
+        </div>
         {route.lastModified ? (
           <p className="ss-hint">
             <time dateTime={route.lastModified}>
