@@ -58,6 +58,7 @@ function Card({
   note,
   strike,
   featured,
+  offerId,
   footer,
 }: {
   name: string;
@@ -65,10 +66,19 @@ function Card({
   note?: string;
   strike?: string;
   featured?: boolean;
+  offerId?: string;
   footer: React.ReactNode;
 }) {
+  const offer = offerId
+    ? {
+        "data-shipsite-paywall": "",
+        "data-shipsite-moment": "page",
+        "data-shipsite-reason": "feature",
+        "data-shipsite-offer": offerId,
+      }
+    : {};
   return (
-    <article className={featured ? "plan plan--featured" : "plan"}>
+    <article className={featured ? "plan plan--featured" : "plan"} {...offer}>
       <h2 className="plan-name">{name}</h2>
       <p className="plan-price">
         <span className="plan-amount">{price}</span>
@@ -145,6 +155,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 strike="$9.95/mo"
                 note="Recommended: first month, then $9.95/mo"
                 featured
+                offerId="pro"
                 footer={<p className="plan-state">On sale soon</p>}
               />
             ) : (
@@ -154,6 +165,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 strike="$9.95/mo"
                 note="Recommended: billed $99 once a year"
                 featured
+                offerId="pro-annual"
                 footer={<p className="plan-state">On sale soon</p>}
               />
             )}
@@ -161,6 +173,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
               <Card
                 name="Studio"
                 price="$19.95/mo"
+                offerId="studio"
                 footer={<p className="plan-state">On sale soon</p>}
               />
             ) : (
@@ -169,6 +182,7 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                 price="$16.58/mo"
                 strike="$19.95/mo"
                 note="billed $199 once a year"
+                offerId="studio-annual"
                 footer={<p className="plan-state">On sale soon</p>}
               />
             )}

@@ -5,6 +5,8 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { SiteEvents } from "../SiteEvents";
+import { OfferEvents } from "./OfferEvents";
 
 function isCurrent(pathname: string, href: string) {
   const normalized = href.length > 1 ? href.replace(/\/$/, "") : href;
@@ -19,6 +21,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 
   return (
     <header className="site-header">
+      <SiteEvents />
+      <OfferEvents />
       <a className="skip-link" href="#main">
         {t.skipToTool}
       </a>
