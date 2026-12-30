@@ -8,10 +8,11 @@ const MOMENTS = new Set(["limit", "export", "page", "result"]);
 const REASONS = new Set(["once", "price", "quality", "feature", "privacy"]);
 const TOKEN = /^[\w.-]{1,40}$/;
 
+type WallToken = { readonly token: string };
 type FunnelState = {
-  wallToken?: (props: Record<string, string>) => object | null;
-  ownWalls?: WeakSet<object>;
-  noteOwn?: (wall: object) => void;
+  wallToken?: (props: Record<string, string>) => WallToken | null;
+  ownWalls?: { add: (wall: WallToken) => void };
+  noteOwn?: (wall: WallToken) => void;
 };
 
 function funnel(): FunnelState | undefined {
