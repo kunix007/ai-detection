@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-30 · 首页分数只在结果态写在纸右侧 68px 页边；运行前页边空白，主按钮占满纸宽且是唯一实心色块。 — why: 这是相对仪表盘竞品的结构优势，业主记忆已写明，本轮契约沿用。 (from run_65689a65-e03-design)
 - 2026-12-25 · Google OAuth client rotation resolved 2026-12-25: the owner re-saved GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET (new client, redirect URIs https://aidetection.dev/api/auth/google/callback + preview workers.dev callback); sign (from run_3d2d318e-5da)
 - 2026-12-25 · 2026-12-25 · The owner asked for a Google sign-in entry in the site header (orq_rpvkfsn1a7, orq_rssa23z1af); this supersedes the earlier free-first no-sign-in note. AccountArea renders in .header-bar (after nav, before m — why: Owner's explicit chat request 2026-12-25: 首页增加 Google 登录入口; AccountArea turns into the live "Sign in" link automatically once the platform binds the unified bridge pair. (from run_396621cf-98d)
 - 2026-12-11 · 首页分数写在右侧 68px 页边，运行前页边空白、不出现任何分数或色条；主按钮占满纸宽，是纸上唯一的实心色块。 — why: 逐句页边分数是相对 GPTZero、Grammarly、ZeroGPT 仪表盘的唯一结构优势；上一轮渲染已按此画出，工程师不要改回大号判决或小按钮。 [seen 2×] (from run_67d8fb1f-c61-design)

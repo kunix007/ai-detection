@@ -1,14 +1,23 @@
 // First-party event record (owner-accounts.md, Events).
 // POST /api/_site/events stores one row in shipsite_events. The route answers
 // 204 for a recorded event and 4xx for a body it refuses — never 404.
-// purchase, refund, checkout_started and checkout_completed are the payment
-// handler's to write (evs_ ids); a page posting one is refused. checkout is
-// the page's own event, fired when the visitor opens checkout.
+// purchase, refund, checkout_started, checkout_completed and the other
+// payment outcomes are the payment handler's to write (evs_ ids); a page
+// posting one is refused. checkout is the page's own event, fired when the
+// visitor opens checkout.
 
 const NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const EVENT_ID_RE = /^evt_[0-9a-f]{16}$/;
 const SID_RE = /^[0-9a-f]{16}$/;
-const PAYMENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const PAYMENT_NAMES = new Set([
+  "purchase",
+  "refund",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+  "checkout_error",
+]);
 const MAX_BODY = 4096;
 const RATE_LIMIT = 60;
 const RATE_WINDOW_MS = 60_000;
@@ -73,6 +82,30 @@ function eventId() {
 
 import { ensureSchema } from "./schema.mjs";
 
+/** Server-only payment events (checkout_started, checkout_completed, purchase, refund).
+ * id is evs_ + 16 lower hex. Never retag an existing row. */
+export async function recordServerEvent(env, name, props) {
+  if (!env.DB) return null;
+  if (!PAYMENT_NAMES.has(name)) return null;
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const id = "evs_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const occurredAt = new Date().toISOString();
+  const body = {};
+  for (const [key, raw] of Object.entries(props && typeof props === "object" ? props : {}).slice(0, 12)) {
+    if (!/^[a-z][a-z0-9_]{0,31}$/.test(key)) continue;
+    const cleaned = shortValue(raw);
+    if (cleaned !== undefined) body[key] = cleaned;
+  }
+  await ensureSchema(env.DB);
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+  )
+    .bind(id, name, "", JSON.stringify(body), occurredAt, "")
+    .run();
+  return id;
+}
+
 export async function handleEvents(request, env) {
   if (request.method !== "POST") {
     return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
@@ -93,9 +126,11 @@ export async function handleEvents(request, env) {
   const path = typeof body.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 200) : "";
   const props = cleanProps(body.props);
   // Aggregate measurement: a page never sends a visit id, and one that does is dropped.
+  // The row id is always the server's. A page-supplied id is ignored so history is never retagged.
   const sid = "";
   void SID_RE;
-  const id = typeof body.id === "string" && EVENT_ID_RE.test(body.id) ? body.id : eventId();
+  void EVENT_ID_RE;
+  const id = eventId();
   const occurredAt = new Date().toISOString();
   const cutoff = new Date(Date.now() - RETAIN_MS).toISOString();
   try {

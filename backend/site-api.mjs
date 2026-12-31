@@ -4,6 +4,7 @@
 import { TIERS } from "./plans.mjs";
 import { handleEvents } from "./events.mjs";
 import { ensureSchema } from "./schema.mjs";
+import { handlePayCheckout, handlePayStatus, handlePayWebhook } from "./pay.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
@@ -120,17 +121,7 @@ function handlePlans() {
 }
 
 function handleStatus(env) {
-  const test = Boolean(env.PAYMENT_TEST_PRIVATE_KEY && env.PAYMENT_TEST_MERCHANT_ID);
-  const live = Boolean(env.PAYMENT_PRIVATE_KEY && env.PAYMENT_MERCHANT_ID);
-  const preview = String(env.SHIPSITE_ENVIRONMENT ?? "") === "preview" || !live;
-  const bound = preview ? test : live;
-  return json({
-    keysBound: bound,
-    mode: preview ? "test" : "live",
-    project: env.SHIPSITE_PROJECT_ID ?? null,
-    products: TIERS.plans.map((plan) => plan.id),
-    salesOpen: false,
-  });
+  return handlePayStatus(env);
 }
 
 export async function handleApi(request, env, url) {
@@ -138,6 +129,8 @@ export async function handleApi(request, env, url) {
   if (path === "/api/contact" || path === "/api/_site/contact") return handleContact(request, env);
   if (path === "/api/pay/plans" || path === "/api/pay/plan") return handlePlans();
   if (path === "/api/pay/status") return handleStatus(env);
+  if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
+  if (path === "/api/pay/webhook") return handlePayWebhook(request, env);
   if (path === "/api/_site/events") return handleEvents(request, env);
   if (path === "/api/_site/results") return handleResultsCount(request, env);
   return null;
