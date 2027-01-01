@@ -35,7 +35,7 @@ export function SectionContent({ section, figure }: { section: PageSection; figu
       {section.items?.length ? (
         <ul className="fact-list">
           {section.items.map((item) => (
-            <li key={item.title}>
+            <li key={item.title} id={item.anchor}>
               <h3>{item.title}</h3>
               <RichText text={item.body} />
             </li>
