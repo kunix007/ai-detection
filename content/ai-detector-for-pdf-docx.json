@@ -31,6 +31,7 @@
           "body": "Pick the document with the file control, or drag it onto the upload area. The tool handles the whole document in one run."
         },
         {
+          "anchor": "text-extraction",
           "title": "2. Text is extracted on your device",
           "body": "The page pulls the text out of the file in your browser before any analysis begins — nothing is sent anywhere."
         },
