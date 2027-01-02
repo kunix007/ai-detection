@@ -269,9 +269,7 @@ export function DraftSheet({
         {formatMessage(t.characterCount, { count: text.length })} · {formatMessage(t.sentenceCount, { count: splitSentences(text).length })}
       </p>
       {!fileFirst ? fileRow : null}
-      <details className="sheet-options">
-        <summary>{t.optionsToggle}</summary>
-        <div className="control-row">
+      <div className="control-row">
           <label className="threshold" htmlFor="draft-threshold">
             {t.thresholdLabel}
             <input
@@ -317,8 +315,7 @@ export function DraftSheet({
           <p className="sheet-options-note">
             <a href="#limits">{t.methodLink}</a>
           </p>
-        </div>
-      </details>
+      </div>
       <p className="sheet-credit" data-shipsite-example-credit>
         {t.sampleCredit}
       </p>
@@ -333,6 +330,7 @@ export function DraftSheet({
         data-action="check"
         data-jtbd-action={laneTool}
         aria-busy={working}
+        aria-disabled={ready || working ? undefined : true}
         onClick={start}
       >
         {reading ? t.fileReading : busy ? t.stopCheck : ready ? t.checkReady : fileFirst ? t.filePrimary : t.checkNeedText}

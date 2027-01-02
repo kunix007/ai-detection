@@ -41,6 +41,7 @@
   --gap: 30px;
   --measure: 64ch;
   --edge: 1120px;
+  --edge-pad: max(var(--ss-gutter, 16px), (100% - var(--ss-feature, 1120px)) / 2);
   --font-serif: var(--font-serif-loaded), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-sans-loaded), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -148,9 +149,7 @@ img {
 }
 
 .header-bar {
-  max-width: var(--edge);
-  margin: 0 auto;
-  padding: 12px 24px;
+  padding: 12px var(--edge-pad);
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -237,7 +236,7 @@ img {
     display: flex;
     flex-direction: column;
     border-top: 1px solid rgba(242, 241, 234, 0.2);
-    padding: 6px 18px 14px;
+    padding: 6px var(--edge-pad) 14px;
   }
   .header-drawer a {
     display: flex;
@@ -255,7 +254,7 @@ img {
     color: var(--rose-bright);
   }
   .header-bar {
-    padding: 10px 18px;
+    padding: 10px var(--edge-pad);
     gap: 16px;
   }
 }
@@ -293,9 +292,9 @@ main {
 }
 
 .page-inner {
-  max-width: var(--edge);
-  margin: 0 auto;
-  padding: 0 24px;
+  /* pass-through: the frame already puts main's children on the one content
+     column, so this wrapper adds no gutter of its own */
+  padding: 0;
 }
 
 /* first screen: headline, the sentence under it, the sheet */
@@ -583,40 +582,30 @@ main {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.sheet-options {
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
   margin-top: 8px;
 }
-.sheet-options summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  color: var(--rose-ink);
-  font: inherit;
-  font-size: 15px;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  cursor: pointer;
-  list-style: none;
-}
-.sheet-options summary::-webkit-details-marker {
-  display: none;
-}
-.sheet-options summary::before {
-  content: "▸";
-  margin-right: 8px;
-}
-.sheet-options[open] summary::before {
-  content: "▾";
-}
-.sheet-options[open] summary {
-  margin-bottom: 8px;
-}
-.sheet-options .control-row {
-  margin-top: 0;
-}
 .sheet-options-note {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: 14px;
+}
+/* Pre-hydration failure band (chunk script) — visible error, retry in place */
+.chunk-error-band {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border: 1.5px solid var(--rose-ink);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+}
+.chunk-error-band p {
+  margin: 0 0 8px;
+  max-width: 62ch;
 }
 .btn-outline {
   display: inline-flex;
@@ -773,9 +762,9 @@ main {
   outline: 2px solid var(--on-accent);
   outline-offset: 2px;
 }
-/* not ready: same shape and hue, a quieter fill — and still pressable, because
-   the press answers by pointing at the empty sheet (no aria-disabled, no
-   disabled: QA's harness and screen readers both need the press to land) */
+/* not ready: same shape and hue, a quieter fill — still pressable: the press
+   answers by pointing at the empty sheet (aria-disabled only marks the state;
+   it does not block clicks, so QA's harness and screen readers both land) */
 .sheet .primary.is-muted {
   background: #9C4A5C;
   color: var(--on-accent);
@@ -1012,7 +1001,9 @@ main {
 .copy-band {
   background: var(--paper);
   color: var(--ink);
-  padding: 46px 0 56px;
+  /* full-bleed paper band; text stays on the one content column */
+  grid-column: 1 / -1;
+  padding: 46px var(--edge-pad) 56px;
   margin-top: 40px;
 }
 /* links and headings inside paper contexts: sheet ink, not the desk's warm
@@ -1029,10 +1020,10 @@ main {
   display: grid;
   gap: 34px;
   /* One reading measure for every block on the page — prose, headings,
-     tables and step grids alike — centred in the container, so the right
-     edge never jumps from block to block and no half column is left empty. */
+     tables and step grids alike — left-anchored on the content column, so
+     header, tool, sections and footer all read from one shared edge. */
   max-width: var(--measure);
-  margin-inline: auto;
+  margin-inline: 0;
 }
 .copy-section {
   display: grid;
@@ -1267,7 +1258,7 @@ main {
 
 @media (max-width: 860px) {
   .copy-band {
-    padding: 34px 0 42px;
+    padding: 34px var(--edge-pad) 42px;
     margin-top: 28px;
   }
   .copy-section {
@@ -1282,14 +1273,10 @@ main {
 
 /* ---------- inner page head (pricing, contact, legal) ---------- */
 .page-main {
-  max-width: var(--edge);
-  margin: 0 auto;
-  padding: 40px 24px 20px;
-  width: 100%;
+  padding: 40px 0 20px;
 }
 .page-intro {
-  max-width: var(--measure);
-  margin-inline: auto;
+  max-width: 72ch;
   padding-bottom: 12px;
 }
 .page-intro h1 {
@@ -1597,9 +1584,7 @@ main {
   padding: 40px 0 26px;
 }
 .footer-inner {
-  max-width: var(--edge);
-  margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--edge-pad);
   display: grid;
   grid-template-columns: 1.3fr repeat(3, minmax(0, 0.75fr));
   gap: 30px;
@@ -1641,9 +1626,8 @@ main {
   text-decoration-thickness: 2px;
 }
 .footer-base {
-  max-width: var(--edge);
-  margin: 26px auto 0;
-  padding: 18px 24px 0;
+  margin: 26px 0 0;
+  padding: 18px var(--edge-pad) 0;
   display: flex;
   flex-wrap: wrap;
   gap: 6px 22px;
@@ -1672,7 +1656,7 @@ main {
     grid-column: 1 / -1;
   }
   .footer-base {
-    padding: 16px 18px 0;
+    padding: 16px var(--edge-pad) 0;
   }
 }
 
@@ -1708,11 +1692,6 @@ main {
 @media (max-width: 760px) {
   body {
     font-size: 16.5px;
-  }
-  .page-inner,
-  .page-main {
-    padding-left: 18px;
-    padding-right: 18px;
   }
   .page-main {
     padding-top: 28px;
@@ -1778,7 +1757,7 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .copy-band {
-    padding: 28px 0 34px;
+    padding: 28px var(--edge-pad) 34px;
   }
 }
 

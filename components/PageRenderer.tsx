@@ -11,8 +11,49 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// One recovery reload when a hashed chunk from the page's deploy is gone, only
+// before the visitor touches the tool; after that, keep their text and files
+// and show a visible error in the tool instead.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{
+var K="shipsite-chunk-reload:"+location.pathname;
+var I="shipsite-interacted:"+location.pathname;
+var R="shipsite-chunk-restore:"+location.pathname;
+["pointerdown","keydown","input","change","paste","drop"].forEach(function(t){addEventListener(t,function(){try{sessionStorage.setItem(I,"1")}catch(e){}},true)});
+function acted(){try{return !!sessionStorage.getItem(I)}catch(e){return false}}
+function said(){try{return !!sessionStorage.getItem(K)}catch(e){return false}}
+function keepText(){
+  var out=[];var tas=document.querySelectorAll("textarea");
+  for(var i=0;i<tas.length;i++){if(tas[i].value)out.push(tas[i].value)}
+  try{if(out.length)sessionStorage.setItem(R,out.join("\\u2028"))}catch(e){}
+}
+function band(){
+  var host=document.querySelector(".sheet")||document.querySelector("[data-tool]")||document.getElementById("main")||document.body;
+  if(!host||host.querySelector(".chunk-error-band"))return;
+  var b=document.createElement("div");b.className="chunk-error-band";b.setAttribute("role","alert");
+  var p=document.createElement("p");
+  p.textContent="The page could not finish loading its checker, so the tool is not working right now. Your text is still here. Reload to load the checker, then run it again.";
+  var btn=document.createElement("button");btn.type="button";btn.className="btn-outline";btn.textContent="Reload the checker";
+  btn.addEventListener("click",function(){keepText();try{sessionStorage.removeItem(K)}catch(e){}location.reload()});
+  b.appendChild(p);b.appendChild(btn);
+  host.insertBefore(b,host.firstChild);
+}
+function fail(){
+  if(!acted()&&!said()){try{sessionStorage.setItem(K,"1")}catch(e){}location.reload();return}
+  band();
+}
+addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)fail()},true);
+addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))fail()});
+try{
+  var saved=sessionStorage.getItem(R);
+  if(saved){sessionStorage.removeItem(R);
+    var n=0;var iv=setInterval(function(){
+      var ta=document.querySelector(".sheet textarea,[data-tool] textarea");
+      if(ta&&!ta.value){ta.value=saved;ta.dispatchEvent(new Event("input",{bubbles:true}));clearInterval(iv);return}
+      if(++n>40){clearInterval(iv)}
+    },250);
+  }
+}catch(e){}
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
