@@ -365,7 +365,11 @@ async function handleMe(request, env) {
     } catch { /* identity table optional */ }
     let plan = "free", subscription = false;
     try {
-      const ent = await env.DB.prepare("SELECT tier FROM shipsite_plans WHERE client_ref=? AND status='active' ORDER BY current_period_end DESC LIMIT 1").bind(row.id).first();
+      let ent = await env.DB.prepare("SELECT tier FROM shipsite_plans WHERE client_ref=? AND status='active' ORDER BY current_period_end DESC LIMIT 1").bind(row.id).first();
+      if (!ent && row.user_sub) {
+        // A grant outlives its session: find the buyer's active plan by identity too.
+        ent = await env.DB.prepare("SELECT tier FROM shipsite_plans WHERE user_sub=? AND status='active' ORDER BY current_period_end DESC LIMIT 1").bind(row.user_sub).first();
+      }
       if (ent && ent.tier) { plan = String(ent.tier); subscription = true; }
     } catch { /* plan table optional */ }
     return json({ signedIn: true, user: { email: row.user_email, name, picture }, plan, subscription }, 200);

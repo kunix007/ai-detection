@@ -9,21 +9,32 @@ import { PageFaq, SectionContent } from "./PageSections";
 import { RichText } from "./RichText";
 
 /**
- * The pricing page: Free, Pro, Studio — monthly and yearly cards behind one
- * toggle, the contract's own numbers ($9.95/$99/$19.95/$199, Pro $1 first
- * month). Sales are not open yet, so the paid call-to-action buttons render in
- * their pending state (aria-disabled, no checkout link anywhere) until the
- * owner opens sales.
+ * The pricing page: Free, Pro, Teams — monthly and yearly sheets behind one
+ * toggle, on the contract's own numbers ($9.95/$99 and $19.95/$199 at the 17%
+ * annual rate; the yearly sheet strikes the twelve-month monthly total, the
+ * only strike the contract allows). Sales are open (lib/site-config.json,
+ * publicSalesAllowed), so every paid sheet's call to action is its own
+ * checkout link for that tier: monthly and annual alike.
  */
 
 type PlanCopy = { title: string; body: string };
 
+type PageCta = { id?: string; action?: string; product?: string; label?: string };
+
+/** The contract's tier ids (backend/plans.mjs): checkout charges these. */
+const TIER: Record<string, string> = {
+  pro: "pro",
+  teams: "teams",
+  "pro-yearly": "pro-annual",
+  "teams-yearly": "teams-annual",
+};
+
 /**
  * Split a plan's approved body copy into scannable fragments without changing
  * a word: at sentence ends, then at "; " and ": ", and at a comma when the
- * next fragment starts a number (so "100 saved documents, 50 PDF downloads a
- * month" reads as one fact per line). Long plan paragraphs otherwise stack
- * into a wall of 30-word items.
+ * next fragment starts a number (so "50 PDF report exports a month, batch up
+ * to 10 documents" reads as one fact per line). Long plan paragraphs otherwise
+ * stack into a wall of 30-word items.
  */
 function planFacts(body: string): string[] {
   const sentences = body.split(/(?<=[.!?])\s+/);
@@ -43,13 +54,27 @@ function planCopyById(content: PageContent): Record<string, PlanCopy> {
   const items = plans?.items ?? [];
   const byTitle: Record<string, PlanCopy> = {};
   for (const item of items) {
-    if (item.title.startsWith("Free —")) byTitle.free = { title: item.title, body: item.body };
-    else if (item.title.startsWith("Pro —")) byTitle.pro = { title: item.title, body: item.body };
-    else if (item.title.startsWith("Pro yearly")) byTitle.proAnnual = { title: item.title, body: item.body };
-    else if (item.title.startsWith("Studio —")) byTitle.studio = { title: item.title, body: item.body };
-    else if (item.title.startsWith("Studio yearly")) byTitle.studioAnnual = { title: item.title, body: item.body };
+    if (item.title.startsWith("Pro —")) byTitle.pro = { title: item.title, body: item.body };
+    else if (item.title.startsWith("Teams —")) byTitle.teams = { title: item.title, body: item.body };
   }
   return byTitle;
+}
+
+function CheckoutLink({ tier, label, featured }: { tier: string; label: string; featured?: boolean }) {
+  return (
+    <a
+      className={featured ? "plan-cta plan-cta--featured" : "plan-cta"}
+      href={`/api/pay/checkout?plan=${tier}`}
+      rel="nofollow"
+      data-shipsite-checkout=""
+      data-product={tier}
+      data-shipsite-cta=""
+      data-shipsite-moment="page"
+      data-shipsite-offer={tier}
+    >
+      {label}
+    </a>
+  );
 }
 
 function Card({
@@ -95,13 +120,12 @@ export function PricingPage({ content, config }: { content: PageContent; config:
   const t = uiStringsFor(config.language);
   const lastModified = config.routes.find((route) => normalizeRoutePath(route.path) === "/pricing")?.lastModified;
   const copy = planCopyById(content);
-  const detailCopy = [
-    copy.free,
-    billing === "month" ? copy.pro : copy.proAnnual,
-    billing === "month" ? copy.studio : copy.studioAnnual,
-  ];
-  const comparison = content.sections.find((section) => section.id === "comparison");
-  const rest = content.sections.filter((section) => section.id !== "plans" && section.id !== "comparison");
+  const detailCopy = [copy.pro, copy.teams];
+  const ctas = (content as { ctas?: PageCta[] }).ctas ?? [];
+  const ctaLabel = (id: string, fallback: string) =>
+    ctas.find((c) => c.id === id)?.label ?? fallback;
+  const comparison = content.sections.find((section) => section.id === "compare");
+  const rest = content.sections.filter((section) => section.id !== "plans" && section.id !== "compare");
   // A table whose rows carry a leading row label (one more cell than columns)
   // gets an empty corner header and row headers, so values line up under the columns.
   const table = comparison?.table;
@@ -115,7 +139,6 @@ export function PricingPage({ content, config }: { content: PageContent; config:
         <header className="page-intro">
           <h1>{content.h1}</h1>
           {content.heroText ? <RichText className="lede" text={content.heroText} /> : null}
-          <p className="plan-note">Plans go on sale soon. The checker itself is free and stays free.</p>
         </header>
 
         <section className="plans" aria-label="The plans" id="plans">
@@ -151,39 +174,57 @@ export function PricingPage({ content, config }: { content: PageContent; config:
             {billing === "month" ? (
               <Card
                 name="Pro"
-                price="$1"
-                strike="$9.95/mo"
-                note="Recommended: first month, then $9.95/mo"
+                price="$9.95/mo"
+                note="Recommended"
                 featured
                 offerId="pro"
-                footer={<p className="plan-state">On sale soon</p>}
+                footer={
+                  <CheckoutLink
+                    tier={TIER.pro}
+                    label={ctaLabel("get-pro", "Get Pro — $9.95/mo")}
+                    featured
+                  />
+                }
               />
             ) : (
               <Card
                 name="Pro yearly"
                 price="$8.25/mo"
-                strike="$9.95/mo"
-                note="Recommended: billed $99 once a year"
+                strike="$119.40"
+                note="billed $99 once a year"
                 featured
                 offerId="pro-annual"
-                footer={<p className="plan-state">On sale soon</p>}
+                footer={
+                  <CheckoutLink
+                    tier={TIER["pro-yearly"]}
+                    label={ctaLabel("get-pro-yearly", "Get Pro — yearly")}
+                    featured
+                  />
+                }
               />
             )}
             {billing === "month" ? (
               <Card
-                name="Studio"
+                name="Teams"
                 price="$19.95/mo"
-                offerId="studio"
-                footer={<p className="plan-state">On sale soon</p>}
+                offerId="teams"
+                footer={
+                  <CheckoutLink tier={TIER.teams} label={ctaLabel("get-teams", "Get Teams — $19.95/mo")} />
+                }
               />
             ) : (
               <Card
-                name="Studio yearly"
+                name="Teams yearly"
                 price="$16.58/mo"
-                strike="$19.95/mo"
+                strike="$239.40"
                 note="billed $199 once a year"
-                offerId="studio-annual"
-                footer={<p className="plan-state">On sale soon</p>}
+                offerId="teams-annual"
+                footer={
+                  <CheckoutLink
+                    tier={TIER["teams-yearly"]}
+                    label={ctaLabel("get-teams-yearly", "Get Teams — yearly")}
+                  />
+                }
               />
             )}
           </div>
@@ -213,44 +254,42 @@ export function PricingPage({ content, config }: { content: PageContent; config:
                   <div className="section-body">
                     {comparison.body ? <RichText text={comparison.body} /> : null}
                     {comparison.table ? (
-                      <>
-                        <div className="table-scroll">
-                          <table>
-                            {comparison.table.caption ? <caption>{comparison.table.caption}</caption> : null}
-                            <thead>
-                              <tr>
-                                {rowLabel ? (
-                                  <th scope="col">
-                                    <span className="visually-hidden">Feature</span>
-                                  </th>
-                                ) : null}
-                                {comparison.table.columns.map((column) => (
-                                  <th key={column} scope="col">
-                                    {column}
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {comparison.table.rows.map((row) => (
-                                <tr key={row.cells.join("|")}>
-                                  {row.cells.map((cell, index) =>
-                                    rowLabel && index === 0 ? (
-                                      <th key={cell} scope="row">
-                                        {cell}
-                                      </th>
-                                    ) : (
-                                      <td key={`${index}-${cell}`}>
-                                        <RichText as="span" text={cell} />
-                                      </td>
-                                    ),
-                                  )}
-                                </tr>
+                      <div className="table-scroll">
+                        <table>
+                          {comparison.table.caption ? <caption>{comparison.table.caption}</caption> : null}
+                          <thead>
+                            <tr>
+                              {rowLabel ? (
+                                <th scope="col">
+                                  <span className="visually-hidden">Feature</span>
+                                </th>
+                              ) : null}
+                              {comparison.table.columns.map((column) => (
+                                <th key={column} scope="col">
+                                  {column}
+                                </th>
                               ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      </>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {comparison.table.rows.map((row) => (
+                              <tr key={row.cells.join("|")}>
+                                {row.cells.map((cell, index) =>
+                                  rowLabel && index === 0 ? (
+                                    <th key={cell} scope="row">
+                                      {cell}
+                                    </th>
+                                  ) : (
+                                    <td key={`${index}-${cell}`}>
+                                      <RichText as="span" text={cell} />
+                                    </td>
+                                  ),
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     ) : null}
                   </div>
                 </section>

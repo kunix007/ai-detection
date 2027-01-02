@@ -1,7 +1,8 @@
 // Generated from the approved pricing contract (.shipsite/plan/pricing.md): the plans the pages sell.
-// 2026-12-12: regenerated for the new contract (Pro $9.95 with a $1 first month,
-// Studio $19.95; annual $99/$199 at the 17% rate) — replaces the stale
-// Pro-$9.99/Team-$19.99 table left over from the previous plan.
+// 2027-01-02: regenerated for the renamed contract — Teams replaces Studio at the same
+// $19.95/month, annual $99/$199 at the 17% rate, and the $1 first-month entry offer is gone
+// (this contract has no entry offer). Quotas are the contract's own: report exports per month,
+// batch files per scan, history days, seats.
 export const TIERS = {
   "project": "prj_a9d29b75-4db",
   "plans": [
@@ -13,9 +14,10 @@ export const TIERS = {
       "most_popular": false,
       "limits": {
         "scans_per_month": "no cap",
-        "saved_documents": 0,
-        "pdf_export_downloads_per_month": 0,
-        "batch_files_per_scan": 1
+        "report_exports_per_month": 0,
+        "batch_files_per_scan": 1,
+        "history_days": 0,
+        "seats": 1
       },
       "entitlements": [
         "Paste text or upload a PDF, DOCX or TXT file and get an overall AI-probability score with every flagged sentence highlighted",
@@ -32,23 +34,18 @@ export const TIERS = {
       "most_popular": true,
       "limits": {
         "scans_per_month": "no cap",
-        "saved_documents": 100,
-        "pdf_export_downloads_per_month": 50,
-        "batch_files_per_scan": 5,
-        "share_links": true
+        "report_exports_per_month": 50,
+        "batch_files_per_scan": 10,
+        "history_days": 90,
+        "seats": 1
       },
       "entitlements": [
-        "Your whole semester, saved: every scan is stored and re-openable in one click",
-        "Download the flagged-up PDF report to hand in beside your draft",
-        "Check up to 5 files in one go and share a read-only report link",
+        "90 days of history: every check stays saved and re-openable",
+        "Export the flagged-up PDF report to hand in beside your draft",
+        "Check up to 10 files in one batch scan",
         "Everything in Free: on-device detection, no character cap"
       ],
-      "checkout": "enabled",
-      "intro_offer": {
-        "kind": "first_period_price",
-        "price_usd": 1,
-        "label": "$1 for your first month — new customers only, then $9.95/mo, cancel anytime"
-      }
+      "checkout": "enabled"
     },
     {
       "id": "pro-annual",
@@ -59,63 +56,75 @@ export const TIERS = {
       "most_popular": false,
       "limits": {
         "scans_per_month": "no cap",
-        "saved_documents": 100,
-        "pdf_export_downloads_per_month": 50,
-        "batch_files_per_scan": 5,
-        "share_links": true
+        "report_exports_per_month": 50,
+        "batch_files_per_scan": 10,
+        "history_days": 90,
+        "seats": 1
       },
       "entitlements": [
-        "Your whole semester, saved: every scan is stored and re-openable in one click",
-        "Download the flagged-up PDF report to hand in beside your draft",
-        "Check up to 5 files in one go and share a read-only report link",
+        "90 days of history: every check stays saved and re-openable",
+        "Export the flagged-up PDF report to hand in beside your draft",
+        "Check up to 10 files in one batch scan",
         "Everything in Free: on-device detection, no character cap"
       ],
       "checkout": "enabled"
     },
     {
-      "id": "studio",
-      "name": "Studio",
+      "id": "teams",
+      "name": "Teams",
       "billing_period": "month",
       "price_usd": 19.95,
       "most_popular": false,
       "limits": {
         "scans_per_month": "no cap",
-        "saved_documents": 1000,
-        "pdf_export_downloads_per_month": "no cap",
-        "batch_files_per_scan": 25,
-        "share_links": true,
-        "side_by_side_comparison": true
+        "report_exports_per_month": 300,
+        "batch_files_per_scan": 50,
+        "history_days": 365,
+        "seats": 5
       },
       "entitlements": [
-        "Grade a whole class in one sitting: check up to 25 files at once",
-        "1,000 stored scans and PDF report downloads whenever you need them",
-        "Compare two documents side by side and share read-only report links",
+        "Five seats: a department checks together",
+        "300 report exports a month",
+        "Up to 50 files in one batch scan",
+        "A full year of history, saved and re-openable",
         "Everything in Pro and Free included"
       ],
       "checkout": "enabled"
     },
     {
-      "id": "studio-annual",
-      "name": "Studio",
+      "id": "teams-annual",
+      "name": "Teams",
       "billing_period": "year",
-      "annual_of": "studio",
+      "annual_of": "teams",
       "price_usd": 199,
       "most_popular": false,
       "limits": {
         "scans_per_month": "no cap",
-        "saved_documents": 1000,
-        "pdf_export_downloads_per_month": "no cap",
-        "batch_files_per_scan": 25,
-        "share_links": true,
-        "side_by_side_comparison": true
+        "report_exports_per_month": 300,
+        "batch_files_per_scan": 50,
+        "history_days": 365,
+        "seats": 5
       },
       "entitlements": [
-        "Grade a whole class in one sitting: check up to 25 files at once",
-        "1,000 stored scans and PDF report downloads whenever you need them",
-        "Compare two documents side by side and share read-only report links",
+        "Five seats: a department checks together",
+        "300 report exports a month",
+        "Up to 50 files in one batch scan",
+        "A full year of history, saved and re-openable",
         "Everything in Pro and Free included"
       ],
       "checkout": "enabled"
     }
   ]
 };
+
+// The contract names no release_authority pause and site config sets publicSalesAllowed true:
+// sales are open. Flip this (and the config) together if the owner pauses sales again.
+export const SALES_OPEN = true;
+
+export function tierById(id) {
+  return TIERS.plans.find((plan) => plan.id === id) || null;
+}
+
+export function paidTiers() {
+  return TIERS.plans.filter((plan) => plan.checkout === "enabled");
+}

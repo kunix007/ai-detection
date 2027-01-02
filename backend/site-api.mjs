@@ -1,10 +1,17 @@
 // The site's own API, mounted by worker.mjs ahead of the static assets.
 // Only what the pages call: the contact form's store and the plans the page sells.
 
-import { TIERS } from "./plans.mjs";
 import { handleEvents } from "./events.mjs";
 import { ensureSchema } from "./schema.mjs";
-import { handlePayCheckout, handlePayStatus, handlePayWebhook } from "./pay.mjs";
+import {
+  handlePayCheckout,
+  handlePayPortal,
+  handlePayReturn,
+  handlePayStatus,
+  handlePayWebhook,
+  handlePlans as handlePayPlans,
+  handleHistory,
+} from "./pay.mjs";
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 
@@ -112,14 +119,6 @@ async function handleResultsCount(request, env) {
   }
 }
 
-function handlePlans() {
-  return json({
-    project: TIERS.project,
-    currency: "usd",
-    plans: TIERS.plans,
-  });
-}
-
 function handleStatus(env) {
   return handlePayStatus(env);
 }
@@ -127,10 +126,13 @@ function handleStatus(env) {
 export async function handleApi(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (path === "/api/contact" || path === "/api/_site/contact") return handleContact(request, env);
-  if (path === "/api/pay/plans" || path === "/api/pay/plan") return handlePlans();
+  if (path === "/api/pay/plans" || path === "/api/pay/plan") return handlePayPlans(request, env);
   if (path === "/api/pay/status") return handleStatus(env);
-  if (path === "/api/pay/checkout") return handlePayCheckout(request, env);
+  if (path === "/api/pay/checkout") return handlePayCheckout(request, env, url);
+  if (path === "/api/pay/return") return handlePayReturn(request, env, url);
+  if (path === "/api/pay/portal") return handlePayPortal(request, env, url);
   if (path === "/api/pay/webhook") return handlePayWebhook(request, env);
+  if (path === "/api/history" || path.startsWith("/api/history/")) return handleHistory(request, env, url);
   if (path === "/api/_site/events") return handleEvents(request, env);
   if (path === "/api/_site/results") return handleResultsCount(request, env);
   return null;
