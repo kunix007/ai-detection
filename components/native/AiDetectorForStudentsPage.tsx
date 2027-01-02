@@ -28,7 +28,7 @@ export function AiDetectorForStudentsPage({ route, config, content }: { route: R
             <DraftSheet
               t={t}
               mode="both"
-              toolId="file-score"
+              placeholder={t.draftPlaceholderStudents}
               salesOpen={config.publicSalesAllowed === true}
             />
             <RichText className="lede lede-under" text={content.heroText} />

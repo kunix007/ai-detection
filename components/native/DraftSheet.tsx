@@ -24,14 +24,17 @@ const RETRY_LABEL = "Retry";
 export function DraftSheet({
   t,
   mode,
-  toolId,
+  placeholder,
   sample = SAMPLE,
+  fileFirst = false,
   salesOpen = false,
 }: {
   t: UiStrings;
   mode: Mode;
-  toolId: string;
+  placeholder?: string;
   sample?: string;
+  /** /ai-detector-for-pdf-docx/: the file drop is the first control, and a chosen file extracts and scores in one action. */
+  fileFirst?: boolean;
   salesOpen?: boolean;
 }) {
   const [text, setText] = useState("");
@@ -51,6 +54,8 @@ export function DraftSheet({
   const readingRef = useRef(false);
   const runAfterFileRef = useRef(false);
   const ready = text.trim().length > 0;
+  // The sheet serves both declared tools: a paste scores with score-pasted-text, a chosen file with score-file.
+  const laneTool = fileName ? "score-file" : "score-pasted-text";
   const shortPassage = ready && text.trim().split(/\s+/).length < 40;
   const working = busy || reading;
   // The entry offer of the pricing contract; while the site launches free (no checkout) the cards render nothing.
@@ -103,12 +108,12 @@ export function DraftSheet({
     setOpenIndex(null);
     setProgress(0.05);
     setStage(t.stageSplit);
-    track("tool_start", { tool: toolId, from: fileName ? "file" : "paste" });
+    track("tool_start", { tool: laneTool, from: fileName ? "file" : "paste" });
     try {
       const next = await checkDraft(trimmed, threshold, onProgress, controller.signal);
       if (!controller.signal.aborted) {
         setResult(next);
-        track("result", { tool: toolId, overall: next.overall, sentences: next.sentences.length });
+        track("result", { tool: laneTool, overall: next.overall, sentences: next.sentences.length });
       }
     } catch (caught) {
       // An aborted run was superseded by a newer one: the newer run owns the
@@ -140,6 +145,7 @@ export function DraftSheet({
   async function onFile(file: File | undefined) {
     if (!file) return;
     setFileName(file.name);
+    if (fileFirst) runAfterFileRef.current = true;
     setError("");
     setErrorKind(null);
     setResult(null);
@@ -178,7 +184,12 @@ export function DraftSheet({
       return;
     }
     if (!ready) {
-      document.getElementById(`${toolId}-text`)?.focus();
+      if (fileFirst && fileRef.current) {
+        // Nothing extracted yet: the primary control opens the file picker.
+        fileRef.current.click();
+        return;
+      }
+      document.getElementById("draft-text")?.focus();
       setError(t.emptyError);
       return;
     }
@@ -197,37 +208,14 @@ export function DraftSheet({
 
   const state = working ? "working" : error ? "error" : result ? "success" : "idle";
 
-  const body = (
-    <>
-      <p className="sheet-kicker">{t.privacyLine}</p>
-      <p className="draft-label" id={`${toolId}-text-label`}>
-        {t.draftLabel}
-      </p>
-      <textarea
-        id={`${toolId}-text`}
-        aria-labelledby={`${toolId}-text-label`}
-        data-tool-input="text"
-        value={text}
-        placeholder={t.draftPlaceholder}
-        onChange={(event) => {
-          setText(event.target.value);
-          setResult(null);
-          setError("");
-          setErrorKind(null);
-        }}
-      />
-      <p className="draft-hint">{t.draftHint}</p>
-      <p className="draft-count" aria-live="polite">
-        {formatMessage(t.characterCount, { count: text.length })} · {formatMessage(t.sentenceCount, { count: splitSentences(text).length })}
-      </p>
-      {mode === "both" ? (
-        <div className="file-row">
+  const fileRow = (
+    <div className="file-row">
           <svg className="file-icon" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
             <path d="M6 3h6l4 4v10H6z" fill="none" stroke="currentColor" strokeWidth="1.5" />
             <path d="M12 3v4h4" fill="none" stroke="currentColor" strokeWidth="1.5" />
           </svg>
           <label className="file-button">
-            {t.fileLabel}
+            {fileFirst ? t.fileLabelFirst : t.fileLabel}
             <span className="file-choose" aria-hidden="true">{t.fileChoose}</span>
             <input
               ref={fileRef}
@@ -253,28 +241,55 @@ export function DraftSheet({
           ) : null}
           {reading ? <span className="file-name">{t.fileReading}</span> : null}
           {fileName && !reading ? <span className="file-name">{formatMessage(t.fileChosen, { name: fileName })}</span> : null}
-        </div>
-      ) : null}
+    </div>
+  );
+
+  const body = (
+    <>
+      <p className="sheet-kicker">{t.privacyLine}</p>
+      {fileFirst ? fileRow : null}
+      <p className="draft-label" id="draft-text-label">
+        {t.draftLabel}
+      </p>
+      <textarea
+        id="draft-text"
+        aria-labelledby="draft-text-label"
+        data-tool-input="text"
+        value={text}
+        placeholder={placeholder ?? t.draftPlaceholder}
+        onChange={(event) => {
+          setText(event.target.value);
+          setResult(null);
+          setError("");
+          setErrorKind(null);
+        }}
+      />
+      <p className="draft-hint">{t.draftHint}</p>
+      <p className="draft-count" aria-live="polite">
+        {formatMessage(t.characterCount, { count: text.length })} · {formatMessage(t.sentenceCount, { count: splitSentences(text).length })}
+      </p>
+      {!fileFirst ? fileRow : null}
       <details className="sheet-options">
         <summary>{t.optionsToggle}</summary>
         <div className="control-row">
-          <label className="threshold" htmlFor={`${toolId}-threshold`}>
+          <label className="threshold" htmlFor="draft-threshold">
             {t.thresholdLabel}
             <input
-              id={`${toolId}-threshold`}
+              id="draft-threshold"
               type="range"
               min={50}
               max={90}
               value={threshold}
               onChange={(event) => setThreshold(Number(event.target.value))}
             />
-            <output htmlFor={`${toolId}-threshold`}>{formatMessage(t.thresholdValue, { value: threshold })}</output>
+            <output htmlFor="draft-threshold">{formatMessage(t.thresholdValue, { value: threshold })}</output>
           </label>
           <button
             type="button"
             className="text-action"
             data-action="sample"
             data-shipsite-example="sample-text"
+            data-shipsite-sample="sample-text"
             onClick={() => {
               setText(sample);
               setError("");
@@ -316,11 +331,11 @@ export function DraftSheet({
         type="button"
         className={ready || working ? "primary" : "primary is-muted"}
         data-action="check"
-        data-jtbd-action={toolId}
+        data-jtbd-action={laneTool}
         aria-busy={working}
         onClick={start}
       >
-        {reading ? t.fileReading : busy ? t.stopCheck : ready ? t.checkReady : t.checkNeedText}
+        {reading ? t.fileReading : busy ? t.stopCheck : ready ? t.checkReady : fileFirst ? t.filePrimary : t.checkNeedText}
       </button>
       {working ? (
         <div className="progress-block">
@@ -391,8 +406,8 @@ export function DraftSheet({
   return (
     <div
       className="sheet"
-      data-tool={toolId}
-      data-capability={toolId}
+      data-tool="score-pasted-text"
+      data-capability="score-file score-pasted-text"
       data-operation="tool-spec"
       data-instrument="draft-sheet"
       data-state={state}

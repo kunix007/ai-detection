@@ -29,7 +29,6 @@ export function FreeAiDetectorPage({ route, config, content }: { route: Route; c
             <DraftSheet
               t={t}
               mode="both"
-              toolId="file-score"
               salesOpen={config.publicSalesAllowed === true}
             />
             <RichText className="lede lede-under" text={content.heroText} />

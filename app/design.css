@@ -30,6 +30,10 @@
   --accent-press: #6E152E;
   --rose-ink: #B4234A;
   --rose-bright: #E88FB0;
+  /* The Turnitin guide's report schematic: the one blue the drawing uses,
+     light band for the highlight, deep for the score chip and flag edge. */
+  --report-blue: #2F5E96;
+  --report-blue-band: #C3DCF2;
   --on-accent: #FFFFFF;
   --radius: 10px;
   --radius-control: 8px;
@@ -275,9 +279,10 @@ img {
   color: var(--desk-ink);
 }
 @media (max-width: 480px) {
-  /* the drawer carries the account on narrow phones so the bar still fits */
+  /* the drawer carries the account on narrow phones so the bar still fits.
+     !important beats any inline display the account component may set. */
   .header-account {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -1857,4 +1862,20 @@ main {
   border-left: 3px solid var(--accent);
   font-size: 14.5px;
   color: var(--rose-ink);
+}
+/* The Turnitin guide's schematic of the report — the picture of the work,
+   sized to the reading column so the drawing stays legible on a phone. */
+.report-figure {
+  margin: 22px 0 0;
+  max-width: 640px;
+}
+.report-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.report-figure figcaption {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
 }

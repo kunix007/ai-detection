@@ -35,7 +35,6 @@ export function HomePage({ config, content }: { config: SiteConfig; content: Pag
             <DraftSheet
               t={t}
               mode="both"
-              toolId="paste-score"
               salesOpen={config.publicSalesAllowed === true}
             />
             <RichText className="lede lede-under" text={content.heroText} />

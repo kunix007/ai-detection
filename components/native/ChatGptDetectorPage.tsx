@@ -14,6 +14,11 @@ import { RichText } from "./RichText";
  * engine framed for ChatGPT-style text. No new tool, no sign-in, no upload,
  * no price.
  */
+// A ChatGPT-shaped sample we wrote for visitors to try the sheet with
+// (our own text, released with the page): hedged, evenly paced, list-minded.
+const CHATGPT_SAMPLE =
+  "Certainly! Here is an overview of the topic. First, it is important to note that context shapes every conclusion. Furthermore, several key factors contribute to the outcome, and each has been weighed carefully in turn. Additionally, it is worth mentioning that individual circumstances vary. In summary, a balanced approach is recommended, and further research will continue to shed light on this evolving area.";
+
 export function ChatGptDetectorPage({ route, config, content }: { route: Route; config: SiteConfig; content: PageContent }) {
   const t = uiStringsFor(config.language);
   const lastModified = route.lastModified;
@@ -27,7 +32,8 @@ export function ChatGptDetectorPage({ route, config, content }: { route: Route; 
             <DraftSheet
               t={t}
               mode="both"
-              toolId="file-score"
+              placeholder={t.draftPlaceholderChatgpt}
+              sample={CHATGPT_SAMPLE}
               salesOpen={config.publicSalesAllowed === true}
             />
             <RichText className="lede lede-under" text={content.heroText} />

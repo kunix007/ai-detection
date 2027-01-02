@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { PageContent, PageSection } from "../../lib/content";
 import { RichText } from "./RichText";
 
@@ -5,7 +6,7 @@ import { RichText } from "./RichText";
 export type SectionFigure = { src: string; alt: string; caption: string };
 
 /** A section's own content: body prose, steps, items and the comparison table. */
-export function SectionContent({ section, figure }: { section: PageSection; figure?: SectionFigure }) {
+export function SectionContent({ section, figure, media }: { section: PageSection; figure?: SectionFigure; media?: ReactNode }) {
   const flowFigure = section.flow?.length ? (
     <figure className="section-flow">
       <ol>
@@ -94,16 +95,17 @@ export function SectionContent({ section, figure }: { section: PageSection; figu
           <figcaption>{figure.caption}</figcaption>
         </figure>
       ) : null}
+      {media}
     </div>
   );
 }
 
 /** One frozen section, anchored as #<section id>. */
-export function CopySection({ section, figure }: { section: PageSection; figure?: SectionFigure }) {
+export function CopySection({ section, figure, media }: { section: PageSection; figure?: SectionFigure; media?: ReactNode }) {
   return (
     <section className="copy-section" id={section.id}>
       <h2>{section.title}</h2>
-      <SectionContent section={section} figure={figure} />
+      <SectionContent section={section} figure={figure} media={media} />
     </section>
   );
 }
@@ -132,18 +134,20 @@ export function PageSections({
   toolHref,
   toolLabel,
   figures,
+  media,
 }: {
   content: PageContent;
   toolHref?: string;
   toolLabel?: string;
   figures?: Record<string, SectionFigure>;
+  media?: Record<string, ReactNode>;
 }) {
   return (
     <section className="copy-band" aria-label={content.h1}>
       <div className="page-inner">
         <div className="copy-stack">
           {content.sections.map((section) => (
-            <CopySection key={section.id} section={section} figure={figures?.[section.id]} />
+            <CopySection key={section.id} section={section} figure={figures?.[section.id]} media={media?.[section.id]} />
           ))}
           <PageFaq content={content} />
           {toolHref && toolLabel ? (

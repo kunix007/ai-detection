@@ -28,7 +28,7 @@ export function AiDetectorForPdfDocxPage({ route, config, content }: { route: Ro
             <DraftSheet
               t={t}
               mode="both"
-              toolId="file-score"
+              fileFirst
               salesOpen={config.publicSalesAllowed === true}
             />
             <RichText className="lede lede-under" text={content.heroText} />
