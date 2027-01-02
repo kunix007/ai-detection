@@ -1,154 +1,285 @@
 {
-  "title": "AI Detector for Teachers — No Upload, False-Flag Evidence",
-  "description": "Check student work for AI writing without uploading it: the detector runs on your device, with sentence-level flags, false-positive evidence and honest limits.",
-  "h1": "AI Detector for Teachers: Check Submissions Without Uploading Them",
-  "heroText": "This AI detector for teachers is set up for one job: a first pass on student submissions. Paste the text or open a PDF, DOCX or TXT file, and get an overall AI-probability percentage plus the individual sentences flagged. The submission never leaves your device, and this page carries the tool itself, not a description of one that lives somewhere else.",
+  "title": "AI Detector for Teachers — Review Student Writing | AI Detection",
+  "description": "Paste a suspicious passage into a free AI detector for teachers. It runs in your browser, scores the text and flags the sentences that read as AI writing.",
+  "h1": "AI Detector for Teachers",
+  "heroText": "Paste a passage from a student submission below. This free AI detector for teachers gives you an overall percentage and flags each sentence that reads as AI-generated text. It runs in your browser, so the writing never leaves your device and no sign-up is needed.",
   "ctas": [
     {
-      "label": "Check a submission",
-      "href": "/ai-detector-for-teachers/",
+      "label": "Check a student passage now",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "check-a-submission-right-here",
-      "title": "Check a submission right here",
-      "body": "The tool is on this page, not behind a link. It is this site's own free AI detector for teachers — the same engine as the [free AI detector](/free-ai-detector/) — arranged here for grading: paste the submission or open a PDF, DOCX or TXT, adjust the sensitivity threshold, and read the sentence-level highlights. There is no sign-up in front of it, and this page adds no paywall, price or upgrade offer of its own. What the paid tier adds, stated once and plainly: batch document queues, a document library with history, shareable report links, and annotated DOCX and PDF export. None of that stands between you and a free run above.",
+      "id": "direct-answer",
+      "title": "What this page gives you",
+      "body": "An ai detector for teachers is most useful at the moment a submission looks unlike the student's other work: the vocabulary jumps, the sentences all run the same length, the voice you know is gone. This page is built for that moment. Paste the passage into the tool above, get one overall percentage and the individual sentences behind it, and work through the routine below before you say anything to the student or anyone else.",
       "items": [
         {
-          "title": "Paste or open the file",
-          "body": "Paste the full submission into the box, or read a PDF, DOCX or TXT file straight in. There is no character cap on what you check."
+          "title": "What it checks",
+          "body": "Pasted text, scored on your device. The file or passage never leaves your browser, so a draft that later turns out fine has not been sent anywhere."
         },
         {
-          "title": "Set the threshold",
-          "body": "The sensitivity dial decides how eager the detector is: a stricter setting flags more sentences, a looser one fewer. You can move it between runs."
+          "title": "What it shows",
+          "body": "One overall AI-probability percentage for the passage, plus each sentence the model flags, so you can see which parts drove the score."
         },
         {
-          "title": "Read the two results",
-          "body": "One run gives an overall AI-probability percentage for the whole text, plus each sentence the model flags, highlighted in place."
+          "title": "What it costs",
+          "body": "Nothing. The browser check is free with no account. Paid plans exist for report exports and batch scanning, which most classroom checks never need."
         },
         {
-          "title": "No account anywhere",
-          "body": "Nothing to create, log into or confirm before or after a run. The check works the first time you land here."
+          "title": "What it is not",
+          "body": "It is not a plagiarism checker and not proof. It reads stylistic patterns and reports a probability; the decision about a student's work is yours, made on more than one number."
         }
       ]
     },
     {
-      "id": "what-the-flags-mean",
-      "title": "What the flags mean on a draft you did not write",
-      "body": "Reading someone else's writing is a different act from reading your own: you cannot check a flag against drafts only the author has. So read the two results for what they are — a first-pass signal about the text, not a verdict about the writer.",
-      "items": [
+      "id": "routine",
+      "title": "A checking routine that holds up",
+      "body": "A score on its own settles nothing, and acting on one alone is how false positives turn into unfair accusations. This routine takes about ten minutes per passage and produces something you can defend in a meeting with the student, a parent or an integrity committee. It is the part of using an ai detector for teachers that no tool does for you.",
+      "steps": [
         {
-          "title": "The overall percentage",
-          "body": "How closely the whole submission reads like AI output, computed from patterns in the wording. It is an estimate with real uncertainty, which is why it never appears here standing alone."
+          "title": "1. Paste a single passage, not the whole paper",
+          "body": "Pick 150–400 words: the section that sounds least like the student. A long document mixes voices; a focused passage gives a cleaner signal. For a full file, the [PDF & DOCX page](/ai-detector-for-pdf-docx/) explains how to check one in the browser without uploading it."
         },
         {
-          "title": "The per-sentence flags",
-          "body": "Where the resemblance is strongest. A highlighted sentence says: this phrasing resembles patterns common in AI text — a reason to look at it, not a finding about how it was produced."
+          "title": "2. Read the overall percentage together with the sentence flags",
+          "body": "A high overall percentage with only scattered flags often means the student ran a draft through a rewriting tool. A moderate percentage with several consecutive flagged sentences is the pattern AI-generated text usually leaves. The difference matters more than the headline number."
         },
         {
-          "title": "First pass, not final word",
-          "body": "The flags narrow where your attention should go. What settles the question is everything a detector cannot see: drafts, notes, version history and the student's own account of the process."
+          "title": "3. Compare against writing you can attribute",
+          "body": "Open an in-class sample, a discussion post or an earlier assignment by the same student. Ask plainly: does this passage share the sentence rhythm, the characteristic errors, the vocabulary of the work you know is theirs? A sudden shift is evidence; a consistent voice is reassurance."
+        },
+        {
+          "title": "4. Record what you did before you talk",
+          "body": "Note the date, the passage, the score and the flagged sentences, and keep the comparison sample. Screenshots of the tool's output plus your own comparison notes give a conversation a factual basis. Many schools require documented observations before an [academic integrity](/ai-detector-for-essays/) process starts; the SUNY Erie [library guide on AI detectors](https://sunyerie.libguides.com/artificial-intelligence/ai-content-detectors) makes the same point to instructors."
+        },
+        {
+          "title": "5. Treat the score as a question, not a verdict",
+          "body": "Go in asking, not accusing. Ask the student to walk you through the passage, explain a choice or outline the argument from memory. A student who wrote it can usually do this easily; a student who submitted AI-generated text often cannot. Whatever the outcome, the detector's role ended at step 2."
         }
       ]
     },
     {
-      "id": "human-writing-gets-flagged",
-      "title": "The evidence: detectors flag human writing",
-      "body": "This page leads with that evidence rather than burying it, because it changes what a flag is worth. Published work documents how often an AI detector for teachers mislabels ordinary human writing, and the prose most at risk is the simplest and most formulaic — short declarative sentences, template transitions, thesis-led structure. Vanderbilt's Center for Teaching advised faculty not to rely on Turnitin's AI score for exactly this reason, citing its false-positive risk ([Vanderbilt CTL, 2023](https://cft.vanderbilt.edu/2023/08/16/turnitin-ai-detector/)).",
+      "id": "in-the-classroom",
+      "title": "Telling your class how you check",
+      "body": "Students accept checking far better when it is announced, explained and applied to everyone. A one-paragraph statement in the syllabus, repeated once at assignment launch, removes the surprise that turns a routine check into a conflict, and it tells students exactly how an ai detector for teachers fits into your grading. It also does more to deter AI-generated text than any tool, because the deterrence is the expectation, not the score.",
       "items": [
         {
-          "title": "Why simple prose flags",
-          "body": "A detector looks for predictability in the wording. Writing that is clear, plain and structurally conventional — the kind composition courses teach and reward — is exactly the kind that can resemble AI output without any AI involved."
+          "title": "Say what you run",
+          "body": "Name the tool and what it shows: an overall percentage and flagged sentences, scored in the browser, nothing uploaded. Students can run the same free check on their own drafts before submitting — see the [student version](/ai-detector-for-students/) of this tool."
         },
         {
-          "title": "What this does to a flag's weight",
-          "body": "A flag on plain, disciplined prose carries little evidentiary weight on its own. If the flagged sentences are the most formulaic ones in the paper, the honest reading is that the detector found a writing habit, not a machine."
+          "title": "Say what a score does",
+          "body": "State plainly that a score starts a conversation, never an accusation on its own. This is also your protection: it commits you to the routine above rather than to a single number."
+        },
+        {
+          "title": "Say what honest help looks like",
+          "body": "Point students to drafting stages you can observe: an outline, a rough draft, an in-class paragraph. Detection is a backstop; visible process is the real safeguard."
+        },
+        {
+          "title": "Apply it the same way every time",
+          "body": "Decide in advance which submissions get checked — every paper, papers above a length threshold, or the ones that trip your own reading. Whatever you choose, apply it uniformly. Selective checking, driven by a hunch about a particular student, is the pattern that reads as bias when a parent asks why their child was singled out."
+        },
+        {
+          "title": "Know when not to check at all",
+          "body": "Work produced in front of you — a timed in-class essay, a discussion post written during a live session — does not need a detector, because you already observed the writing happen. Running the tool on it wastes your time and signals distrust without adding information. Reserve the check for take-home work where the process was invisible."
         }
       ]
     },
     {
-      "id": "second-language-writers",
-      "title": "Second-language writers get flagged more",
-      "body": "There is a published finding on top of the general false-positive problem: [Liang et al., 2023](https://arxiv.org/abs/2304.02819) tested seven popular GPT detectors and found that essays by non-native English writers were mislabelled as AI far more often than native-speaker essays. Stanford HAI covered the same study for what it means in classrooms ([Stanford HAI, 2023](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers/)). Careful, conventional phrasing — the safest English a second-language writer can produce — is precisely what the pattern-matching rewards with a flag.",
-      "items": [
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "One passage, scored, compared and resolved. The numbers below follow the tool's actual output shape; run the passage yourself to see the same breakdown.",
+      "steps": [
         {
-          "title": "How this changes the weigh-up",
-          "body": "Before acting on any flag, ask whether the writer's first language is not English. If it is, the flag means less than it would for anyone else on your roster, and the published bias gives you a concrete reason to lower its weight rather than a vague hesitation."
+          "title": "The input",
+          "body": "A 310-word results section from an essay on local housing policy, submitted by a student whose earlier discussion posts run short, informal sentences and who has turned in work on time all term."
         },
         {
-          "title": "The practical rule",
-          "body": "A flag on a second-language writer's work is a starting point for conversation, and a known-biased signal is never the opening accusation. Treat it the way you would treat any instrument with a documented error rate in one direction."
+          "title": "The score",
+          "body": "Overall percentage: 83%. Sentence flags: 6 of 11 sentences marked, and the flagged ones are consecutive through the middle of the passage, where the vocabulary shifts from \"lots of people can't afford a place\" to \"housing affordability pressures intensify across demographic segments\"."
+        },
+        {
+          "title": "The comparison",
+          "body": "The in-class writing sample uses contractions, one long sentence at most per paragraph and a first-person voice throughout. The flagged middle section shares none of these."
+        },
+        {
+          "title": "The conversation",
+          "body": "Asked to outline the argument, the student summarised the introduction accurately but could not explain the flagged section's own examples. The outcome — a resubmission under supervision — came from the comparison and the walkthrough, with the score as the reason the conversation happened."
         }
       ]
     },
     {
-      "id": "when-a-flag-should-decide",
-      "title": "When a flag should decide, and when it should not",
-      "body": "A flagged result is a prompt for a conversation — never proof of cheating on its own. That is this site's position, not a disclaimer appended to it: detection here is built as a second opinion within your academic integrity process, the same way a spell-checker's squiggle is a prompt to look, not a ruling on the writer.",
+      "id": "when-a-grade-needs-more",
+      "title": "When a grade or a hearing needs more",
+      "body": "The browser check is a screening step. When a consequence follows — a failed assignment, an integrity hearing, a parent conference — schools and publishers often want a named commercial report or a document-comparison check. These are the services teachers most often turn to, with what they charged when this page's research read their pricing pages.",
       "items": [
         {
-          "title": "What a flag should decide",
-          "body": "Whether you look closer. Read the flagged sentences against the causes above — formulaic structure, plain prose, second-language phrasing — and against drafts or notes if you have them. If the flags survive that, you have earned the conversation."
+          "title": "Turnitin and Canvas at your school",
+          "body": "For the institutional detector many schools license, see the [Turnitin AI detector](/turnitin-ai-detector/) guide: what its similarity and AI scores actually report, and the false-positive history districts have had with it. If your school uses an LMS, the [Canvas AI detector](/canvas-ai-detector/) page covers where those scores appear and what they omit."
         },
         {
-          "title": "What a flag should never decide",
-          "body": "A grade, an integrity charge, or an accusation. No score on this page is evidence of cheating, and a result you cannot explain to the student in one sentence is not a result to act on."
+          "title": "Choosing between them",
+          "body": "A commercial report is worth its cost when a hearing needs a third-party document with the checker's name on it. For everything short of that — weekly grading, a suspicious paragraph, a conversation with a student — the free browser check does the job."
+        }
+      ],
+      "table": {
+        "caption": "Paid detection services teachers commonly use (read 2026-12-30)",
+        "columns": [
+          "Service",
+          "What the free or entry tier gives",
+          "Entry paid plan"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Originality.ai",
+              "Free tier: 10,000 words (100 one-time credits), sentence-level precision, AI and plagiarism checks in one plan",
+              "Credit-based; 1 credit = 100 words"
+            ],
+            "status": "working",
+            "recordKey": "originality-pricing",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://originality.ai/pricing"
+          },
+          {
+            "cells": [
+              "Copyleaks",
+              "No free scan on the pricing page; 1,200 credits on Personal, scans from inside Google Docs, browser extension, Shared Data Hub of user-submitted documents",
+              "Personal: $13.99/month"
+            ],
+            "status": "working",
+            "recordKey": "copyleaks-pricing",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://copyleaks.com/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What the score cannot tell you",
+      "body": "Every AI detection tool, commercial or free, reports probabilities from writing patterns, not authorship, and an ai detector for teachers inherits every one of these limits. Knowing where that breaks decides how much weight the number can carry.",
+      "items": [
+        {
+          "title": "False positives are real",
+          "body": "Non-native writers, formulaic academic registers and heavily edited templates all score higher than their authors deserve. Wikipedia's [overview of AI content detection](https://en.wikipedia.org/wiki/AI_content_detection) documents the false-positive problem across detectors, including the shutdown of a detector at a major university after bias against non-native English writers. Never act on a single score."
         },
         {
-          "title": "One move that helps the conversation",
-          "body": "You can invite the student to run their own draft through the detector before you meet, on the [page built for students](/ai-detector-for-students/) — it puts the same tool, with the same honest limits, in their hands. For essay submissions specifically, our [AI detector for essays](/ai-detector-for-essays/) guide walks the check on a paper step by step."
+          "title": "Short passages are noisier",
+          "body": "Below roughly 100 words the model has little rhythm to read and the percentage swings. The routine's step 1 exists for this reason: pick a passage long enough to mean something."
+        },
+        {
+          "title": "Lightly edited AI text scores lower",
+          "body": "A student who rewrites an AI draft's sentences by hand reduces the flag rate without changing who produced the core of it. A low score is not a certificate of human authorship; that is why step 3 compares the student's own writing."
+        },
+        {
+          "title": "It reads style, not sources",
+          "body": "Copied sources, unquoted material and fabricated citations pass through untouched. A quotation with a made-up page number looks exactly like a real one to the model. A plagiarism checker answers that question; this tool answers a different one. Some paid plans bundle both — the comparison above shows which."
+        },
+        {
+          "title": "English, modern models",
+          "body": "The on-device classifier is trained on English text from current large language models. Writing in other languages, or from older generators, sits outside what it was built to read."
+        },
+        {
+          "title": "It stays on your device",
+          "body": "That is a privacy advantage, and it is also a scope statement: no database of prior submissions is compared, so the tool cannot tell you whether a passage appeared somewhere before."
         }
       ]
     },
     {
-      "id": "no-upload",
-      "title": "No upload: the text stays on your device",
-      "body": "This AI detector for teachers runs in your browser, not on a server. That matters for student work specifically: submissions include unsubmitted drafts and the writing of minors, schools carry real privacy expectations about both, and pasting a student's words to a stranger's server is not a decision a first-pass tool should force on you.",
+      "id": "records",
+      "title": "Keeping records that survive review",
+      "body": "If a case does go to a committee, the file that matters was built during the routine, not after. The strongest thing an ai detector for teachers can put in that file is a report that pairs the score with the flagged sentences, so the committee sees the reading, not just the number.",
       "items": [
         {
-          "title": "Why it is verifiable, not a marketing line",
-          "body": "You can test the claim instead of trusting it: load this page, disconnect from the network, and run a check. It still completes, because nothing is sent anywhere — the model and the analysis both live on your machine."
+          "title": "Keep four things together",
+          "body": "The passage itself (copy the text before you paste it anywhere), the tool output with its date, your comparison sample with a note on where it came from, and your notes from the conversation with the student."
         },
         {
-          "title": "What this means for your records",
-          "body": "What you paste is not stored, logged or retained by anyone. The result exists on your screen for as long as your session, and the submission exists nowhere else."
+          "title": "What committees reject",
+          "body": "A score with nothing around it. A report that shows the overall percentage and the sentence flags, filed with comparison notes, reads as an observation. The same score pasted into an email with the word \"caught\" reads as an accusation, and committees side with process."
+        },
+        {
+          "title": "One caution on retention",
+          "body": "Because the browser check stores nothing on any server, the only record of the output is the one you make. Screenshot or export before you clear the page; Pro's saved report exports and 90-day history exist for exactly this."
         }
       ]
     },
     {
-      "id": "first-pass-routine-for-a-stack",
-      "title": "A first-pass routine for a stack of submissions",
-      "body": "Checking a class set with an AI detector for teachers goes faster with the same shape every time. The routine below takes one submission from paste to decision in a single pass, and tells you what to do with the ones that come back uncertain. If your course lives in Canvas, the [canvas ai detector](/canvas-ai-detector/) page shows what the platform checks on its side before a submission reaches you.",
-      "items": [
-        {
-          "title": "One threshold for the whole stack",
-          "body": "Pick a threshold before you start and keep it for every submission, so the results are comparable across the class. If the same kind of plain, formulaic prose keeps flagging, raise the threshold a step rather than doubting each result one at a time."
-        },
-        {
-          "title": "Run and read only what is flagged",
-          "body": "Paste or open each submission in the detector above, then go straight to the highlights. The overall percentage sorts the stack; the flagged sentences are the only ones that need reading today."
-        },
-        {
-          "title": "Park the uncertain ones",
-          "body": "A mid-range percentage, or a flag you can explain by the causes above, goes in the conversation pile, not the gradebook. The routine's honest output is three piles — nothing to do, worth a look, worth a conversation — and the third pile is the biggest one for a reason you have now read the evidence for."
-        }
-      ]
+      "id": "free-vs-paid-for-teachers",
+      "title": "What the paid plan adds, in one place",
+      "body": "The browser check needs no account and has no quota that interrupts a normal grading session, which is most of what an ai detector for teachers gets asked to do. Pro, at $9.95 a month, adds saved report exports (50 a month), batch scanning of up to 10 files per scan and 90 days of scan history — the features that matter once you are checking whole class sets each week rather than one suspicious passage. Teams, at $19.95 a month, raises those to 300 exports, 50 files per batch and a full year of history across 5 seats for a department. Full details and yearly pricing sit on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "closing",
+      "title": "Check the passage now",
+      "body": "The tool is at the top of this page. Paste the passage, read the overall percentage with its sentence flags, and work the routine. The [free detector](/free-ai-detector/) and the [homepage](/) carry the same check without the classroom framing."
     }
   ],
   "faq": [
     {
-      "question": "Does this check for plagiarism too?",
-      "answer": "No. The detector identifies writing that resembles AI-generated text; it does not compare text against published sources or other students' work, and it is not a plagiarism or similarity checker."
+      "question": "Is this AI detector for teachers really free?",
+      "answer": "Yes. The browser check has no account, no sign-up and no quota tied to it: paste a passage and get the overall percentage and sentence flags at no cost. The paid Pro and Teams plans exist for report exports, batch file scanning and scan history, which a single classroom check does not need."
     },
     {
-      "question": "Can it read handwritten or photographed work?",
-      "answer": "No. The detector works on typed text only — pasted text, or a PDF, DOCX or TXT file. Photographs of handwritten pages have nothing for it to read; you would need to transcribe the text first."
+      "question": "Is the student's text uploaded anywhere?",
+      "answer": "No. Scoring runs on your device in the browser. The passage you paste never reaches a server, so a draft that turns out to be innocent has not been stored or sent anywhere — which is also why you should copy the text into your own records first, since the tool keeps nothing."
     },
     {
-      "question": "Is this detector affiliated with my school, Turnitin or GPTZero?",
-      "answer": "No. This is an independent free AI detector for teachers, built and hosted here, with no relationship to any school, district or commercial detection service."
+      "question": "Can I use this instead of Turnitin?",
+      "answer": "No, and it is not trying to be Turnitin. Turnitin compares submissions against its database of papers and web content; this tool reads writing style on your device and reports a probability. If your school licenses Turnitin, its AI score is worth reading with its known limits — the Turnitin guide on this site covers them."
+    },
+    {
+      "question": "What should I do when a student scores above 80%?",
+      "answer": "Nothing yet. Run the routine above: check the sentence flags, compare against writing you know is the student's, record what you did, then ask the student to walk you through the passage. Most conversations end there. A score alone, however high, is not a basis for an academic integrity charge."
+    },
+    {
+      "question": "Does it also catch plagiarism?",
+      "answer": "No. It reads stylistic patterns that distinguish AI-generated text from human writing; copied sources and unquoted material are invisible to it. If the concern is copied text rather than generated text, you need a plagiarism checker — some commercial plans bundle both checks in one report."
+    },
+    {
+      "question": "Can I check a whole document instead of a pasted passage?",
+      "answer": "Yes. The tool also extracts the text of a PDF, DOCX or TXT file in your browser and scores it with the same classifier, and the file never leaves your device. For grading a full class set in one go, Pro's batch scanning of up to 10 files per scan is the practical path."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI Detector for Teachers",
+        "description": "How teachers can screen student writing for AI-generated text with a free browser-based detector, and the routine that turns a score into a fair decision.",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Detection",
+          "url": "https://aidetection.dev/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Detection",
+          "url": "https://aidetection.dev/"
+        },
+        "mainEntityOfPage": "https://aidetection.dev/ai-detector-for-teachers/",
+        "about": {
+          "@type": "Thing",
+          "name": "AI detector for teachers"
+        }
+      }
+    ]
+  }
 }

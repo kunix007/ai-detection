@@ -1,471 +1,654 @@
 {
-  "title": "AI Detection — Check Text for AI, Free & No Sign-Up",
-  "description": "Check text for AI writing free in your browser. Paste or upload a PDF or DOCX for an overall percentage and sentence-level highlights. Nothing leaves your device.",
+  "title": "AI Detection: Free AI Detector — No Sign-Up, Runs in Your Browser",
+  "description": "Check text for AI writing free, right in your browser. Paste text or drop a file and get an overall score plus each flagged sentence. Nothing is uploaded.",
   "brandName": "AI Detection",
-  "domain": "ai-detection.shipsite-preview.dev",
+  "domain": "aidetection.dev",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "AI Detection — Check Text for AI, Free & No Sign-Up",
-      "description": "Paste text or upload a PDF, DOCX or TXT and get an overall AI-probability score with every flagged sentence highlighted. Runs in your browser, free, no sign-up.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "AI Detection",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "22df58a5a41c66f30218cb2cbe299c8dca01460e19ba1b1361a06d39a47e4a78",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:54b52f47a7e95581e8e09937225eabcb1a8fd88ba7ac96c9cc8d24d23e195373",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/free-ai-detector/",
-      "contentKey": "free-ai-detector",
-      "title": "Free AI Detector - No Sign-Up · No Upload · Runs in Your Browser",
-      "description": "Check in your browser whether text was written by AI: no sign-up, no file uploads, results on the spot. Built for students checking their own drafts and teachers doing a first pass.",
-      "keywords": [
-        "free ai detector",
-        "best ai detector"
-      ],
-      "index": true,
-      "canonical": "/free-ai-detector/",
-      "navLabel": "Free AI Detector",
-      "role": "tool",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/free-ai-detector/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "19117bdfb2eeae51afe22a7fda3306939dbf4dbdc133aa36308f9f258c25a3d8",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:b62d4cffcd126218c9e0182ffd17bd62d5d33442cc1bafbb559b44523917b5df",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-13"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "AI Detector Pricing — Free Plan and Paid Plans | AI Detection",
-      "description": "AI Detection plans compared: a free in-browser checker, Pro with an intro first month, and Studio for high-volume saved documents, PDF exports and batch scans. Cancel anytime.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "63326c2362e6ed73f4906755dd06665743a392e5701bdc169c9f6f1ff9cdf439",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:e41ac749a65cbc42b909336c610894880f45c335af85356f026749c41de49f8d",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact AI Detection — Send a Message | AI Detection",
-      "description": "Write to AI Detection about a result that looks wrong, a billing question, a privacy request or a missing feature. The owner reads every message from the form.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "7f638545e41f4ec1197096d460739d20af60851c692f2c0173f76024481fcaaa",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:a76219969e685966538961bb5871412367b5823f4473b192e85d88755affe92e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy | AI Detection",
-      "description": "How AI Detection handles your data: text and files stay on your device, accounts and contact messages are stored only where the service needs them.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "1619c6b383dca7cc781a13b06103fef6bca84bda7f0bface4b9823ddd6571d3f",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:81d4bd7a7cc58cd50682126265b2b4391f044974d187ebdc6fe4bb29f2b711a3",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service | AI Detection",
-      "description": "The terms for using AI Detection: what the service provides, what scores mean, subscriptions and cancellation, and acceptable use.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "0a0a3f44b7fa6aaabf6e92fbe302916ecbc8af641c8341e0f3fd72e9f14901df",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:578fe656e1b5c9aa856fe9007d95d9f7184ac0186b557025d95cd5140e36be38",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "AI Detection Cookie Policy — What We Store and Why",
-      "description": "Which cookies AI Detection uses for sign-in and checkout, why the AI detector itself needs none of your text, and how to control cookies in your browser.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "0690d423a4d4dcb8759b08ef5f30116124c7bf663ae3e4316294308cf9344fc3",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4bfe370cfb2dd984de9b63a31a8990ed61c844c9324aae059d516f679d64f34e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "AI Detection Refunds and Cancellation",
-      "description": "How to cancel an AI Detection plan, what cancelling stops, and how to ask for a refund through the contact form with the details we need.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refunds",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "958d3057fc68efb90ea2fe1a666098d71e8f263441300c17b4b01b1007f46840",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:53352ff94162e48a92613b0f3e12779908f63967c5ba69681254ba504ee115e9",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/ai-detector-for-students/",
-      "contentKey": "ai-detector-for-students",
-      "role": "landing_variant",
-      "title": "AI Detector for Students: Check Your Draft Before Submit",
-      "description": "An AI detector for students to run before you submit: sentence-level flags, honest false-positive guidance, no sign-up, and your text never leaves your browser.",
-      "index": true,
-      "navLabel": "For Students",
-      "lastModified": "2026-12-16",
-      "canonical": "/ai-detector-for-students/"
-    },
-    {
-      "path": "/ai-detector-for-teachers/",
-      "contentKey": "ai-detector-for-teachers",
-      "role": "landing_variant",
-      "title": "AI Detector for Teachers — No Upload, False-Flag Evidence",
-      "description": "Check student work for AI writing without uploading it: the detector runs on your device, with sentence-level flags, false-positive evidence and honest limits.",
-      "index": true,
-      "navLabel": "For Teachers",
-      "lastModified": "2026-12-17",
-      "canonical": "/ai-detector-for-teachers/"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "role": "about",
-      "title": "About AI Detection — What This Detector Does and Its Limits",
-      "description": "What our free AI detector does, who it's for, how AI detection works in plain words, and the honest limits: false positives and accuracy.",
-      "index": true,
-      "navLabel": "About",
-      "lastModified": "2026-12-19",
-      "canonical": "/about/"
-    },
-    {
-      "path": "/turnitin-ai-detector/",
-      "contentKey": "turnitin-ai-detector",
-      "role": "guide",
-      "title": "Turnitin AI Detector: Why You Can't Self-Check & What to Do",
-      "description": "Turnitin has no public self-check entry. Learn how its AI detection runs at schools, and run a free browser-based sentence-level check before you submit.",
-      "index": true,
-      "navLabel": "Turnitin AI Detector",
-      "lastModified": "2026-12-21",
-      "canonical": "/turnitin-ai-detector/"
-    },
-    {
-      "path": "/canvas-ai-detector/",
-      "contentKey": "canvas-ai-detector",
-      "role": "landing_variant",
-      "title": "Does Canvas Detect AI? Check Your Draft Before You Submit",
-      "description": "Canvas doesn't check for AI itself — schools add plugins like Turnitin. Learn what it means for your submission, then self-check your draft in your browser.",
-      "index": true,
-      "navLabel": "Canvas AI Detector",
-      "lastModified": "2026-12-22",
-      "canonical": "/canvas-ai-detector/"
-    },
-    {
-      "path": "/chatgpt-detector/",
-      "contentKey": "chatgpt-detector",
-      "role": "tool_variant",
-      "title": "ChatGPT Detector — Check ChatGPT-Style Text, Free & No Sign-Up",
-      "description": "Paste text and check it for ChatGPT-style writing right in your browser. Overall percentage plus sentence-level flags, free, no sign-up, text never leaves your device.",
-      "index": true,
-      "navLabel": "ChatGPT Detector",
-      "lastModified": "2026-12-26",
-      "canonical": "/chatgpt-detector/"
-    },
-    {
-      "path": "/ai-detector-for-essays/",
-      "contentKey": "ai-detector-for-essays",
-      "role": "guide",
-      "title": "AI Detector for Essays: Check Student Essays for AI, Free",
-      "description": "How to check an essay for AI writing free, in your browser: run the essay through the detector, read the score and flagged sentences, and avoid essay false positives.",
-      "index": true,
-      "navLabel": "For Essays",
-      "lastModified": "2026-12-27",
-      "canonical": "/ai-detector-for-essays/"
-    },
-    {
-      "path": "/ai-detector-for-pdf-docx/",
-      "contentKey": "ai-detector-for-pdf-docx",
-      "role": "tool_variant",
-      "title": "AI Detector for PDF — Check a PDF Document, Free",
-      "description": "Upload a PDF or DOCX and check it for AI-style writing in your browser. Overall score plus sentence-level flags, free, no sign-up, text never uploaded.",
-      "index": true,
-      "navLabel": "PDF & DOCX Detector",
-      "lastModified": "2026-12-29",
-      "canonical": "/ai-detector-for-pdf-docx/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Detection: Free AI Detector — No Sign-Up, Runs in Your Browser",
+    "description": "Check any text or file for AI writing free. AI Detection scores your paste on your own device and flags the exact sentences, with no sign-up and nothing uploaded.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "AI Detector",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "84e5847d5705fcaa5bdf0a4e49248e9a22882afe7856aa23fc58039c20b7ebc4",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:e7fc9590fd0aaef3384600dfa9769ce5988766d0e5930c86726986b87cca4799",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/free-ai-detector/",
+    "contentKey": "free-ai-detector",
+    "title": "Free AI Detector — Check Text for AI Writing | AI Detection",
+    "description": "A free AI detector that scores pasted text or a PDF, DOCX or TXT file on your own device. One overall percentage plus each flagged sentence. No sign-up, nothing uploaded.",
+    "index": true,
+    "canonical": "/free-ai-detector/",
+    "navLabel": "Free AI Detector",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0bcfb568348e46e1171dcb7c66f64186b97b7c208f0f984fee410fbde3c81bf0",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/chatgpt-detector/",
+    "contentKey": "chatgpt-detector",
+    "title": "ChatGPT Detector — Check Text for ChatGPT Writing | AI Detection",
+    "description": "Paste suspected ChatGPT output and get an overall AI percentage plus each flagged sentence. The check runs on your own device and never uploads your text.",
+    "index": true,
+    "canonical": "/chatgpt-detector/",
+    "navLabel": "ChatGPT Detector",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:9cf297abd43d8e3f313be22fc0a4a814c2b50b32eec4b36b13becd6dae05ae34",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/turnitin-ai-detector/",
+    "contentKey": "turnitin-ai-detector",
+    "title": "Turnitin AI Detector: How It Works and What It Misses | AI Detection",
+    "description": "Turnitin's AI detector explained: how scores are calculated, what the blue flags mean, its false-positive rate, and a free browser check you can run yourself.",
+    "index": true,
+    "canonical": "/turnitin-ai-detector/",
+    "navLabel": "Turnitin AI Detector",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:ffb6e2d6b278e4c18404b44198052acf6a3dc94e741788a37b9ff888e85b2986",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/ai-detector-for-students/",
+    "contentKey": "ai-detector-for-students",
+    "title": "AI Detector for Students — Check Before You Submit | AI Detection",
+    "description": "Paste your draft into AI Detection's free browser checker. No sign-up, no upload, an overall AI-probability score and every flagged sentence before you submit.",
+    "index": true,
+    "canonical": "/ai-detector-for-students/",
+    "navLabel": "For Students",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2a32ba9f4495b5c5be1feedffe5c6e7570a5bbb9df1c024bcde70254d26bda66",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/ai-detector-for-teachers/",
+    "contentKey": "ai-detector-for-teachers",
+    "title": "AI Detector for Teachers — Review Student Writing | AI Detection",
+    "description": "Paste a suspicious passage into a free AI detector for teachers. It runs in your browser, scores the text and flags the sentences that read as AI writing.",
+    "index": true,
+    "canonical": "/ai-detector-for-teachers/",
+    "navLabel": "For Teachers",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d1c21c2f40d233d2775880e19298037e3a6f2042f32ca4c94f32fa8c37731f3b",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/ai-detector-for-essays/",
+    "contentKey": "ai-detector-for-essays",
+    "title": "AI Detection: AI Detector for Essays — Free Essay AI Check",
+    "description": "Check an essay for AI writing free, in your browser, no sign-up. One overall percentage, every flagged sentence shown, the draft never leaves your device.",
+    "index": true,
+    "canonical": "/ai-detector-for-essays/",
+    "navLabel": "For Essays",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:9c77876e93068fbed2305b5826873e53fb7b36c5aaa2c6092fe2a21b0409867d",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/ai-detector-for-pdf-docx/",
+    "contentKey": "ai-detector-for-pdf-docx",
+    "title": "Check a File in Your Browser | AI Detection",
+    "description": "Check a PDF, DOCX or TXT file for AI-written text without uploading it. The file is extracted and scored on your device, and you get one percentage plus flagged sentences.",
+    "index": true,
+    "canonical": "/ai-detector-for-pdf-docx/",
+    "navLabel": "PDF & DOCX",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:09661fae77098851789f872f6b81fb971237dc7bbe785f30e3da0db6bda2bc03",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/canvas-ai-detector/",
+    "contentKey": "canvas-ai-detector",
+    "title": "Canvas AI Detector: What It Reports and What It Misses | AI Detection",
+    "description": "How Canvas reports AI writing through Turnitin, who sees the percentage, what highlighted sentences mean, and why scores are wrong often enough to check twice.",
+    "index": true,
+    "canonical": "/canvas-ai-detector/",
+    "navLabel": "Canvas AI Detector",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2bf6835157ba57fe1f05255b51ad0a7f9a4f531b2402a927aa2630e729687761",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Plans & Pricing — Free Checker, Pro Reports, Teams | AI Detection",
+    "description": "AI Detection pricing: the browser checker stays free, Pro adds report exports and batch file scans at $9.95/month, and Teams covers five people at $19.95/month.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "cd26596975f96ce656a202949944d9e2be8026d7c2f3f760f27f8b136353f04a",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:f5ef1664a2bbf9264d5c7c1a8db9b35ccb2ae5e6109c060f8afabf8c9ffffcd0",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About AI Detection — How Our Free Checker Works",
+    "description": "Who runs AI Detection, how the free checker scores text on your own device, and what it deliberately does not do. No sign-up, nothing uploaded.",
+    "index": true,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:15fa00d491832aa69d4cc4c6d6c8fea14ef78b3e20a35f49b371c05d553c1b92",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact the AI Detection Team",
+    "description": "Write to the owner of AI Detection about a wrong result, a missing feature, a billing question or your privacy. Tell us the input you used and what you expected.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "579ea87e5c7d482aa8d271049d1975d4795a3ffdebb098e8d1f9ddcb4f17864d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6d6e8890808cc70728de5e1104db40c19262b3a9d44f02ea915a4a0627883106",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | AI Detection",
+    "description": "What AI Detection collects: nothing from the text you check, because the scan runs on your device. Messages you send and billing records are handled as described here.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e8f24c2499097337b9620ad559236b4f86471509bd10592bec00abfd911603f0",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use | AI Detection",
+    "description": "The terms for using AI Detection: what the checker's scores mean, what the site is not responsible for, and the rules that apply to paid plans.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:fbf0cbda4780192fe31db574859ef51fb9d351741a5d4fb001d928dc7d6dabc9",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | AI Detection",
+    "description": "AI Detection uses only the cookies the site needs to run. No advertising cookies, no cross-site tracking, and no cookies set by the free checker itself.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8731be800f9d65cea31c9be5dd48b7b83fb0bb4b705f3027979e52f5eafb8e0c",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund & Cancellation Policy | AI Detection",
+    "description": "How to cancel an AI Detection plan, when access ends, and how to request a refund through our contact form.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0779369d442f71d9f6c16f1798b99a8fa60935252120ec3ade4bd6e5f3d89b68",
+    "verdict": "not_applicable",
+    "lastModified": "2027-01-02"
+  }
+],
   "nav": [
-    {
-      "label": "AI Detection",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Free AI Detector",
-      "href": "/free-ai-detector/"
-    },
-    {
-      "label": "For Students",
-      "href": "/ai-detector-for-students/"
-    },
-    {
-      "label": "Turnitin AI Detector",
-      "href": "/turnitin-ai-detector/"
-    },
-    {
-      "label": "Canvas AI Detector",
-      "href": "/canvas-ai-detector/"
-    },
-    {
-      "label": "ChatGPT Detector",
-      "href": "/chatgpt-detector/"
-    },
-    {
-      "label": "PDF & DOCX Detector",
-      "href": "/ai-detector-for-pdf-docx/"
-    },
-    {
-      "label": "For Teachers",
-      "href": "/ai-detector-for-teachers/"
-    },
-    {
-      "label": "For Essays",
-      "href": "/ai-detector-for-essays/"
-    },
-    {
-      "label": "About",
-      "href": "/about/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "AI Detector",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "For Students",
+        "href": "/ai-detector-for-students/"
+      },
+      {
+        "label": "For Teachers",
+        "href": "/ai-detector-for-teachers/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#0b2b26",
-    "surface": "#f8f7f1",
-    "text": "#f2f1ea",
-    "accent": "#c2496f",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#0b2b26",
+  "surface": "#163832",
+  "text": "#f3f1ea",
+  "accent": "#b4234a",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One pine field; every page's content lives on warm-white pap",
-    "navigationModel": "Header: mark and wordmark left, three links grouped close (F",
-    "heroComposition": "One compact serif title line on the pine field, directly abo",
-    "radiusFamily": "10px on sheets and cards, 8px on controls — a cut-paper corn",
-    "buttonGeometry": "One solid flat rose rectangle, 48px tall, full sheet width f",
-    "surfaceTreatment": "Depth by lightness only: pine ground, warm-white sheet, whit",
-    "backgroundTexture": "None — the flat pine field is the material; the only texture",
-    "dataDisplay": "Results are the visitor's own sentences with tabular-nums sc",
-    "iconLanguage": "No icon set; the only recurring mark is the margin rule — a",
-    "sectionSequence": [
-      "tool-sheet",
-      "how-it-works",
-      "what-the-score-means",
-      "limits",
-      "why-free",
-      "when-to-check",
-      "privacy",
-      "closing-action-back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "Margin scores fade-slide in sentence by sentence as each is",
-      "The working stage names itself ('Loading the checker on this",
-      "Nothing else moves; no hover lifts"
-    ],
-    "typeScale": 1.35,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1140,
-    "colors": {
-      "background": "#0b2b26",
-      "surface": "#f8f7f1",
-      "text": "#f2f1ea",
-      "accent": "#c2496f",
-      "secondary": "#3f5d55",
-      "gradient": {
-        "angle": 150,
-        "from": "#212f2f",
-        "to": "#42343c"
-      },
-      "font": "'Public Sans', system-ui, -apple-system, sans-serif",
-      "headingFont": "Besley, 'Iowan Old Style', Georgia, serif"
+  "layoutArchetype": "One pine field, one sheet for the check, reading sections un",
+  "navigationModel": "Mark and name left, Detector, Pricing, Students, Teachers gr",
+  "heroComposition": "One compact title, then the sheet filling the first screen",
+  "radiusFamily": "10px on the sheet, 8px on controls",
+  "buttonGeometry": "48px flat rectangle; only the current action is solid rose",
+  "surfaceTreatment": "Depth by lightness: pine field, warm sheet, no shadow at res",
+  "backgroundTexture": "none",
+  "dataDisplay": "Sentences in a reading column, percentages in a 68px right m",
+  "iconLanguage": "No icon set. The margin rule is the only mark.",
+  "sectionSequence": [
+    "tool",
+    "meaning",
+    "score",
+    "steps",
+    "example",
+    "flags",
+    "limits",
+    "choice",
+    "audience",
+    "plans",
+    "words",
+    "close"
+  ],
+  "density": "compact",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The margin numbers fade in only when the result arrives",
+    "The progress line names the stage while the model loads"
+  ],
+  "typeScale": 1.25,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#0b2b26",
+    "surface": "#163832",
+    "text": "#f3f1ea",
+    "accent": "#b4234a",
+    "secondary": "#f7f4ec",
+    "gradient": {
+      "angle": 150,
+      "from": "#1f2a2a",
+      "to": "#3e2931"
     },
-    "variantDefaults": {
-      "hero": "One compact serif line, at most two lines, on the pine field",
-      "tool": "The warm-white sheet: field label, input well, quiet seconda",
-      "cards": "Quiet paper sheets, one lightness step from the ground, left",
-      "faq": "Questions in Besley, answers in Public Sans, grouped by spac",
-      "actions": "One closing action per page, a rose button or an underlined"
-    },
-    "aestheticDirection": "margin audit — deep pine field, warm-white sheet, rose margi",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.15,
-        "section": 1.25
-      },
-      "displayFloorBoost": 1.05,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.9,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Every sentence, scored in the margin.",
-      "lede": "Paste text or drop a PDF and see an AI percentage with each flagged sentence marked — nothing leaves your device."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "\"Atkinson Hyperlegible\", sans-serif",
+    "headingFont": "\"Source Serif 4\", Georgia, serif"
   },
+  "variantDefaults": {
+    "hero": "one compact title line, nothing between it and the tool",
+    "tool": "warm sheet, blank margin until the result, one full-width ro",
+    "actions": "one closing action, the tool verb, linking to #tool",
+    "cards": "quiet sheets, no icons"
+  },
+  "aestheticDirection": "pine sheet margin audit",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.6,
+      "distance": 0.8,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "The score sits in the margin.",
+    "lede": "Paste a draft and read each sentence's AI estimate beside it, on your own device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact title line, nothing between it and the sheet",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "warm sheet on pine: paste well, blank 68px margin, one full-",
+        "emphasis": "lead",
+        "capability": "score-pasted-text"
+      },
+      {
+        "type": "prose",
+        "source": "what-ai-detection-means"
+      },
+      {
+        "type": "prose",
+        "source": "reading-the-score"
+      },
+      {
+        "type": "steps",
+        "source": "how-the-check-works"
+      },
+      {
+        "type": "prose",
+        "source": "worked-example"
+      },
+      {
+        "type": "prose",
+        "source": "sentence-flags-in-practice"
+      },
+      {
+        "type": "prose",
+        "source": "limits"
+      },
+      {
+        "type": "prose",
+        "source": "choosing-a-detector"
+      },
+      {
+        "type": "cards",
+        "variant": "quiet sheets, no icons",
+        "source": "who-this-is-for"
+      },
+      {
+        "type": "prose",
+        "source": "free-vs-paid"
+      },
+      {
+        "type": "faq",
+        "source": "plain-words"
+      },
+      {
+        "type": "actions",
+        "variant": "one closing action, the tool verb, linking to #tool",
+        "source": "check-your-text"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
@@ -474,105 +657,22 @@
         },
         {
           "type": "hero",
-          "variant": "one compact title line on the pine field, nothing between it",
-          "emphasis": "lead"
+          "variant": "one line naming the plans, billing toggle in the same band",
+          "source": "plans"
         },
         {
-          "type": "tool",
-          "variant": "warm-white sheet; textarea, a quiet choose-file row, control",
-          "label": "Text checker",
-          "capability": "paste-score"
+          "type": "cards",
+          "variant": "three plan sheets side by side, recommended sheet in rose",
+          "source": "plans"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-the-score-means"
-                },
-                {
-                  "type": "media",
-                  "variant": "hand-with-highlighter figure, captioned",
-                  "source": "what-the-score-means"
-                }
-              ]
-            }
-          ]
+          "type": "table",
+          "source": "compare",
+          "mobilePresentation": "cards"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "when-to-check"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "two readers checking one document, captioned",
-                  "source": "when-to-check"
-                },
-                {
-                  "type": "prose",
-                  "source": "limits"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "why-free"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "privacy",
-                  "emphasis": "quiet"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "the page's one closing action, the tool's own verb, linking",
-          "source": "try-it"
+          "type": "faq",
+          "source": "compare"
         },
         {
           "type": "footer"
@@ -580,1003 +680,884 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/free-ai-detector/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "the same warm-white sheet as the home, preset for a free che",
-            "label": "Free check",
-            "capability": "file-score"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-free-means"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-runs-locally"
-                  },
-                  {
-                    "type": "media",
-                    "variant": "evening desk where the check runs locally, captioned",
-                    "source": "how-it-runs-locally"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "table",
-            "variant": "cap comparison as a quiet paper table, rows not gridlines",
-            "source": "free-caps-comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "prose",
-            "source": "limits"
-          },
-          {
-            "type": "actions",
-            "variant": "one closing action, the tool's own verb, back to the sheet a",
-            "source": "limits"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "three plan sheets side by side on the pine field: Free quiet",
-            "source": "plans",
-            "emphasis": "lead"
-          },
-          {
-            "type": "table",
-            "variant": "feature comparison grouped under small headings, recommended",
-            "source": "comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "prose",
-            "source": "trust",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "actions",
-            "variant": "one closing action to the recommended plan's checkout",
-            "source": "plans"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-to-write"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-the-site-cannot-help-with",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "on-your-device"
-          },
-          {
-            "type": "prose",
-            "source": "what-is-stored"
-          },
-          {
-            "type": "prose",
-            "source": "changes"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "the-service"
-          },
-          {
-            "type": "prose",
-            "source": "your-content"
-          },
-          {
-            "type": "prose",
-            "source": "subscriptions"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "no-cookies-needed"
-          },
-          {
-            "type": "prose",
-            "source": "cookies-we-use"
-          },
-          {
-            "type": "prose",
-            "source": "controlling-cookies"
-          },
-          {
-            "type": "prose",
-            "source": "changes"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "cancel-anytime"
-          },
-          {
-            "type": "prose",
-            "source": "asking-for-refund"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-cannot-do"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact title line on the pine field, nothing between it",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "warm-white sheet; textarea, a quiet choose-file row, control",
-            "label": "Text checker",
-            "capability": "paste-score"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-the-score-means"
-                  },
-                  {
-                    "type": "media",
-                    "variant": "hand-with-highlighter figure, captioned",
-                    "source": "what-the-score-means"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "when-to-check"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "two readers checking one document, captioned",
-                    "source": "when-to-check"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "limits"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "why-free"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "privacy",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "actions",
-            "variant": "the page's one closing action, the tool's own verb, linking",
-            "source": "try-it"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one line, then the message form"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line, nothing between it and the sheet",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "warm sheet on pine: paste well, blank 68px margin, one full-",
+          "emphasis": "lead",
+          "capability": "score-pasted-text"
+        },
+        {
+          "type": "prose",
+          "source": "what-ai-detection-means"
+        },
+        {
+          "type": "prose",
+          "source": "reading-the-score"
+        },
+        {
+          "type": "steps",
+          "source": "how-the-check-works"
+        },
+        {
+          "type": "prose",
+          "source": "worked-example"
+        },
+        {
+          "type": "prose",
+          "source": "sentence-flags-in-practice"
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "prose",
+          "source": "choosing-a-detector"
+        },
+        {
+          "type": "cards",
+          "variant": "quiet sheets, no icons",
+          "source": "who-this-is-for"
+        },
+        {
+          "type": "prose",
+          "source": "free-vs-paid"
+        },
+        {
+          "type": "faq",
+          "source": "plain-words"
+        },
+        {
+          "type": "actions",
+          "variant": "one closing action, the tool verb, linking to #tool",
+          "source": "check-your-text"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "paste-score",
-      "routes": [
-        "/"
-      ],
-      "title": "Check pasted text for AI writing",
-      "jtbd": "Score pasted text on the visitor's device with an on-device classifier and show one overall AI-probability percentage plus each flagged sentence, without sending the text to any server.",
-      "inputs": [
-        {
-          "id": "text",
-          "kind": "text",
-          "label": "Text to check",
-          "placeholder": "Paste your draft…",
-          "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "an essay or report of 150–2,000 words pasted from a document"
-          }
-        }
-      ],
-      "output": {
-        "label": "Overall AI percentage with each flagged sentence marked",
-        "description": "One overall AI-probability percentage, then the pasted text typeset sentence by sentence with each sentence's score in the right-hand margin; a short-input warning appears beside the button, never blo"
-      },
-      "acceptance": [
-        {
-          "id": "mixed-passage",
-          "given": {
-            "text": "My grandmother never measured anything when she cooked. Ultimately, culinary traditions serve as a vital bridge between generations. She said you could hear when the onions were ready."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "%"
-            },
-            {
-              "kind": "contains",
-              "value": "grandmother"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ]
-        },
-        {
-          "id": "short-warning",
-          "given": {
-            "text": "The meeting was short. Everyone agreed to wait."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "%"
-            },
-            {
-              "kind": "contains",
-              "value": "less reliable"
-            }
-          ]
-        },
-        {
-          "id": "empty-input",
-          "given": {
-            "text": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Paste some text"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The classifier (a small transformer via transformers.js, ev_077/ev_076) loads into the browser and runs on the device; the pasted text is never uploaded."
-    },
-    {
-      "id": "file-score",
-      "routes": [
-        "/free-ai-detector/"
-      ],
-      "title": "Check a document for AI writing",
-      "jtbd": "Extract the text of a visitor's PDF, DOCX or TXT file in the browser, score it with the same on-device classifier, and show one overall percentage plus each flagged sentence, with the file never leaving the device.",
-      "inputs": [
-        {
-          "id": "file",
-          "kind": "file",
-          "label": "PDF, DOCX or TXT",
-          "required": true,
-          "typical": {
-            "kind": "document",
-            "profile": "a 2–20 page text PDF, DOCX or TXT essay, under 25 MB"
-          }
-        }
-      ],
-      "output": {
-        "label": "Overall AI percentage with each flagged sentence marked",
-        "description": "The extracted text scored like pasted text: one overall percentage, sentences with margin scores, the file read locally."
-      },
-      "acceptance": [
-        {
-          "id": "invoice-txt",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "%"
-            },
-            {
-              "kind": "contains",
-              "value": "committee"
-            }
-          ],
-          "files": {
-            "file": {
-              "name": "sample.txt",
-              "mimeType": "text/plain",
-              "base64": "VGhlIGNvbW1pdHRlZSBtZXQgb24gVHVlc2RheSBhbmQgYXBwcm92ZWQgdGhlIGJ1ZGdldC4K"
-            }
-          }
-        },
-        {
-          "id": "invoice-pdf",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "%"
-            },
-            {
-              "kind": "contains",
-              "value": "INV-2026-001"
-            }
-          ],
-          "files": {
-            "file": {
-              "name": "sample-invoice.pdf",
-              "mimeType": "application/pdf",
-              "base64": "JVBERi0xLjQK"
-            }
-          }
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The file is parsed and scored entirely in the browser with the same on-device classifier; nothing is uploaded."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Score pasted text on the visitor's device with an on-device classifier and show one overall AI-probability percentage plus each flagged sentence, without sending the text to any server.",
-      "Extract the text of a visitor's PDF, DOCX or TXT file in the browser, score it with the same on-device classifier, and show one overall percentage plus each flagged sentence, with the file never leaving the device."
+  {
+    "id": "score-pasted-text",
+    "title": "Score pasted text",
+    "jtbd": "Score pasted text on the visitor's device with an on-device classifier and show one overall AI-probability percentage plus each flagged sentence, without sending the text to any server.",
+    "inputs": [
+      {
+        "id": "text",
+        "kind": "text",
+        "label": "Text to check",
+        "placeholder": "Paste at least a few sentences…",
+        "required": true,
+        "multiline": true
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
+    "output": {
+      "label": "Overall AI probability and flagged sentences",
+      "description": "One overall percentage and each sentence with its own percentage in the margin. Nothing is uploaded."
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {
+          "text": "The committee met on Tuesday. It reviewed the draft and asked for a clearer ending. The chair recorded the vote."
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "%"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The classifier runs in the browser. The pasted text is not sent to a server."
   },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "1a8a5a44bd841dcdf286487f8791db4d23491f5c00d7fbf4a769709c7b1d8848",
+  {
+    "id": "score-file",
+    "title": "Score a file",
+    "jtbd": "Extract the text of a visitor's PDF, DOCX or TXT file in the browser, score it with the same on-device classifier, and show one overall percentage plus each flagged sentence, with the file never leaving the device.",
+    "inputs": [
+      {
+        "id": "file",
+        "kind": "file",
+        "label": "PDF, DOCX or TXT",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Extracted text scored on device",
+      "description": "Extracted sentences with one overall percentage and per-sentence flags. The file stays on the device."
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "%"
+          }
+        ],
+        "files": {
+          "file": {
+            "name": "sample.txt",
+            "mimeType": "text/plain",
+            "base64": "VGhlIGNvbW1pdHRlZSBtZXQgb24gVHVlc2RheS4gSXQgcmV2aWV3ZWQgdGhlIGRyYWZ0Lg=="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Extraction and scoring stay in the browser. The file is never uploaded."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Score pasted text on the visitor's device with an on-device classifier and show one overall AI-probability percentage plus each flagged sentence, without sending the text to any server.","Extract the text of a visitor's PDF, DOCX or TXT file in the browser, score it with the same on-device classifier, and show one overall percentage plus each flagged sentence, with the file never leaving the device."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "63a686733047fc1d4fff84baa60576f2a8ad3ff4a30460ca15ab83c027fad2ee",
   "assetPlan": [
-    {
-      "path": "/images/marked-draft.png",
-      "subject": "A hand holding a highlighter marks a sentence near the margin of an open printed page",
-      "purpose": "",
-      "alt": "A hand marking a sentence in the margin of an open printed page with a highlighter",
-      "source": "https://images.pexels.com/photos/6958526/pexels-photo-6958526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/",
-      "license": "pexels-license",
-      "attribution": "kaboompics via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "what-the-score-means",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set as a captioned figure inside the paper column, flush with the sheet's left edge, its warm paper tones keyed to the sheet; a thin rose margin rule runs down",
-      "caption": "Reading a draft the way this page scores it: sentence by sentence, from the margin."
-    },
-    {
-      "path": "/images/two-readers.png",
-      "subject": "Two people sit together looking at an open folder, comparing what is in it",
-      "purpose": "",
-      "alt": "Two people sitting on a sofa reviewing an open folder together",
-      "source": "https://images.pexels.com/photos/7845230/pexels-photo-7845230.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/2-women-sitting-on-yellow-chair-7845230/",
-      "license": "pexels-license",
-      "attribution": "RDNE Stock project via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "when-to-check",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Captioned figure in the when-to-check column, cropped to a warm paper-tone band, quiet corner marks in the site's rose margin-rule motif.",
-      "caption": "The moment a check earns its keep: before the document is handed on."
-    },
-    {
-      "path": "/images/laptop-evening.png",
-      "subject": "An open laptop on a wooden desk beside a printed document, evening light on the wall",
-      "purpose": "",
-      "alt": "An open laptop and a printed document on a desk in evening light",
-      "source": "https://images.pexels.com/photos/3847603/pexels-photo-3847603.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/modern-freelance-workplace-with-laptop-on-wooden-table-3847603/",
-      "license": "pexels-license",
-      "attribution": "ready made via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/free-ai-detector/",
-      "sectionId": "how-it-runs-locally",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Captioned figure set to the column's width beside the how-it-runs-locally text, its evening light matching the deadline-evening mood of the direction.",
-      "caption": "The check runs on the machine in front of you; the page and the paper never leave the desk."
-    },
-    {
-      "path": "/images/entities/free-aidetection-home.svg",
-      "subject": "AI Detection",
-      "purpose": "",
-      "alt": "AI Detection",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-aidetection-home",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/free-zerogpt.svg",
-      "subject": "ZeroGPT",
-      "purpose": "",
-      "alt": "ZeroGPT",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-zerogpt",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/free-gptzero.svg",
-      "subject": "GPTZero",
-      "purpose": "",
-      "alt": "GPTZero",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-gptzero",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/free-originality.svg",
-      "subject": "Originality.ai",
-      "purpose": "",
-      "alt": "Originality.ai",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-originality",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/free-detectai.svg",
-      "subject": "Detect.ai",
-      "purpose": "",
-      "alt": "Detect.ai",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-detectai",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/free-copyleaks.svg",
-      "subject": "Copyleaks",
-      "purpose": "",
-      "alt": "Copyleaks",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "free-copyleaks",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/aidetection-free-tier.svg",
-      "subject": "AI Detection",
-      "purpose": "",
-      "alt": "AI Detection",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "aidetection-free-tier",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/gptzero-free-cap.svg",
-      "subject": "GPTZero",
-      "purpose": "",
-      "alt": "GPTZero",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "gptzero-free-cap",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/zerogpt-free-tool.svg",
-      "subject": "ZeroGPT",
-      "purpose": "",
-      "alt": "ZeroGPT",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "zerogpt-free-tool",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/grammarly-placement.svg",
-      "subject": "Grammarly",
-      "purpose": "",
-      "alt": "Grammarly",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "grammarly-placement",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/price-monthly.svg",
-      "subject": "Monthly price",
-      "purpose": "",
-      "alt": "Monthly price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "price-monthly",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/price-yearly.svg",
-      "subject": "Yearly price",
-      "purpose": "",
-      "alt": "Yearly price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "price-yearly",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/scans.svg",
-      "subject": "Scans per month",
-      "purpose": "",
-      "alt": "Scans per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "scans",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/saved-documents.svg",
-      "subject": "Saved documents",
-      "purpose": "",
-      "alt": "Saved documents",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "saved-documents",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pdf-exports.svg",
-      "subject": "PDF report downloads per month",
-      "purpose": "",
-      "alt": "PDF report downloads per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pdf-exports",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/batch-files.svg",
-      "subject": "Files per batch scan",
-      "purpose": "",
-      "alt": "Files per batch scan",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "batch-files",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#0B2B26;--surface:#F8F7F1;--text:#F2F1EA;--accent:#C2496F;--on-accent:#FFFFFF;--secondary:#3F5D55;--ink:#22312B;--ink-quiet:#54655E;--rose-ink:#A4285C;--line:#857F6B;--radius:10px;--accent-ink-on-sheet:var(--rose-ink);}\nhtml{background:var(--background);}\nbody{color:var(--text);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6;}\nh1,h2,h3{font-family:Besley,Georgia,serif;font-weight:600;letter-spacing:0;color:var(--text);}\n \n.ss-header.ss-lines,.ss-section.ss-lines{border-top:none;border-bottom:none;box-shadow:none;}\n.ss-lines::before,.ss-lines::after{display:none;}\n.ss-tool,.ss-section .paper,.paper{background:var(--surface);color:var(--ink);border-radius:var(--radius);}\n.ss-tool{padding:28px 32px;}\n.ss-tool .ss-field-label{color:var(--ink);}\n.ss-tool textarea{background:#FFFFFF;color:var(--ink);border:1.5px solid var(--line);border-radius:8px;font:inherit;padding:12px;min-height:150px;}\n.ss-tool textarea:hover{border:2px solid var(--secondary);}\n.ss-tool textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n.ss-drop{border:1.5px dashed var(--secondary);border-radius:8px;}\n.ss-drop:hover,.ss-drop.drag{border:2px solid var(--accent);background:#FDFCF8;}\n.ss-drop:focus-within{outline:2px solid var(--accent);outline-offset:2px;}\nbutton.ss-primary{background:var(--accent);color:var(--on-accent);height:48px;width:100%;border:0;border-radius:8px;font:600 17px/1 'Public Sans',sans-serif;cursor:pointer;}\nbutton.ss-primary:hover{background:#A93B5E;box-shadow:0 0 0 2px var(--surface);}\nbutton.ss-primary:active{background:#A4285C;transform:translateY(1px);}\nbutton.ss-primary:focus-visible{outline:2px solid var(--on-accent);outline-offset:2px;}\nbutton.ss-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed;background:var(--accent);box-shadow:none;}\n.ss-secondary{background:transparent;border:1.5px solid var(--line);color:var(--ink);height:44px;border-radius:8px;}\n.ss-secondary:hover{border-color:var(--rose-ink);background:#F0EEE4;}\n.ss-secondary:active{background:#E7E2D4;border:2px solid var(--rose-ink);}\n.ss-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n.score-margin{width:68px;min-width:68px;text-align:right;font-variant-numeric:tabular-nums;color:var(--rose-ink);font-weight:600;}\n.score-margin[data-level='human']{color:var(--secondary);}\n.result-sentence{display:flex;gap:16px;justify-content:space-between;align-items:baseline;padding:6px 0;}\n.error-band{background:#F7E4EA;color:var(--rose-ink);border-radius:8px;padding:12px 16px;font-size:15px;}\na{color:var(--text);}\n.paper a{color:var(--rose-ink);}\n.progress-track{height:8px;background:#E7E2D4;border-radius:4px;overflow:hidden;}\n.progress-fill{height:100%;background:var(--accent);transition:width .3s ease;}\n.working-stage{font-size:15px;color:var(--ink-quiet);}\n@media (prefers-reduced-motion:reduce){.progress-fill{transition:none;}*{animation:none!important;}}",
+  {
+    "path": "/images/marked-draft.png",
+    "subject": "A hand marking a printed sentence at the margin with a highlighter",
+    "purpose": "",
+    "alt": "A hand marking a sentence near the margin of a printed page with a highlighter",
+    "source": "https://images.pexels.com/photos/6958526/pexels-photo-6958526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/",
+    "license": "pexels-license",
+    "attribution": "kaboompics via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "sentence-flags-in-practice",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set flush to the reading column under the sentence-flags section, no frame, caption in quiet ink.",
+    "caption": "A mark at the margin is how a reader flags one sentence without rewriting the page."
+  },
+  {
+    "path": "/images/entities/band-0-15.svg",
+    "subject": "0–15%",
+    "purpose": "",
+    "alt": "0–15%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-0-15",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-15-40.svg",
+    "subject": "15–40%",
+    "purpose": "",
+    "alt": "15–40%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-15-40",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-40-60.svg",
+    "subject": "40–60%",
+    "purpose": "",
+    "alt": "40–60%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-40-60",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-60-plus.svg",
+    "subject": "60%+",
+    "purpose": "",
+    "alt": "60%+",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-60-plus",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/aidetection-home-row.svg",
+    "subject": "AI Detection",
+    "purpose": "",
+    "alt": "AI Detection",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "aidetection-home-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/originality-pricing-row.svg",
+    "subject": "Originality.ai",
+    "purpose": "",
+    "alt": "Originality.ai",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "originality-pricing-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/copyleaks-pricing-row.svg",
+    "subject": "Copyleaks",
+    "purpose": "",
+    "alt": "Copyleaks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "copyleaks-pricing-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/aidetection-free.svg",
+    "subject": "AI Detection",
+    "purpose": "",
+    "alt": "AI Detection",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "aidetection-free",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/originality-free.svg",
+    "subject": "Originality.ai",
+    "purpose": "",
+    "alt": "Originality.ai",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "originality-free",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/copyleaks-free.svg",
+    "subject": "Copyleaks",
+    "purpose": "",
+    "alt": "Copyleaks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "copyleaks-free",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/originality-pricing.svg",
+    "subject": "Originality.ai",
+    "purpose": "",
+    "alt": "Originality.ai",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "originality-pricing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/copyleaks-pricing.svg",
+    "subject": "Copyleaks",
+    "purpose": "",
+    "alt": "Copyleaks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "copyleaks-pricing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/aidetection-pricing.svg",
+    "subject": "AI Detection (this site)",
+    "purpose": "",
+    "alt": "AI Detection (this site)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "aidetection-pricing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/aidetection-students-row.svg",
+    "subject": "AI Detection (this site)",
+    "purpose": "",
+    "alt": "AI Detection (this site)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "aidetection-students-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/copyleaks-personal.svg",
+    "subject": "Copyleaks",
+    "purpose": "",
+    "alt": "Copyleaks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "copyleaks-personal",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/turnitin-row.svg",
+    "subject": "Turnitin AI detector",
+    "purpose": "",
+    "alt": "Turnitin AI detector",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "turnitin-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/gptzero-row.svg",
+    "subject": "GPTZero",
+    "purpose": "",
+    "alt": "GPTZero",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "gptzero-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/filecheck-aidetection.svg",
+    "subject": "Checking a file requires",
+    "purpose": "",
+    "alt": "Checking a file requires",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "filecheck-aidetection",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/filecheck-upload.svg",
+    "subject": "Where the file goes",
+    "purpose": "",
+    "alt": "Where the file goes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "filecheck-upload",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/filecheck-price.svg",
+    "subject": "Cheapest paid tier",
+    "purpose": "",
+    "alt": "Cheapest paid tier",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "filecheck-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/filecheck-quota.svg",
+    "subject": "Word allowance on that tier",
+    "purpose": "",
+    "alt": "Word allowance on that tier",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "filecheck-quota",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/canvas-overall-percentage.svg",
+    "subject": "One overall AI percentage per submission",
+    "purpose": "",
+    "alt": "One overall AI percentage per submission",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "canvas-overall-percentage",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/canvas-sentence-flags.svg",
+    "subject": "Highlighted sentences behind the score",
+    "purpose": "",
+    "alt": "Highlighted sentences behind the score",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "canvas-sentence-flags",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/canvas-error-rates.svg",
+    "subject": "Turnitin-stated error rates (<1% false positive, ~15% false negative)",
+    "purpose": "",
+    "alt": "Turnitin-stated error rates (<1% false positive, ~15% false negative)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "canvas-error-rates",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/canvas-optouts.svg",
+    "subject": "Institutional confidence in the feature",
+    "purpose": "",
+    "alt": "Institutional confidence in the feature",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "canvas-optouts",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-exports.svg",
+    "subject": "Report exports per month",
+    "purpose": "",
+    "alt": "Report exports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-exports",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-batch.svg",
+    "subject": "Files per batch scan",
+    "purpose": "",
+    "alt": "Files per batch scan",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-history.svg",
+    "subject": "History kept",
+    "purpose": "",
+    "alt": "History kept",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-history",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-seats.svg",
+    "subject": "Seats",
+    "purpose": "",
+    "alt": "Seats",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-seats",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-unauthorised-charge.svg",
+    "subject": "Duplicate or unauthorised charge",
+    "purpose": "",
+    "alt": "Duplicate or unauthorised charge",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-unauthorised-charge",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-not-as-described.svg",
+    "subject": "Paid feature not as described",
+    "purpose": "",
+    "alt": "Paid feature not as described",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-not-as-described",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/refund-early-cancel.svg",
+    "subject": "Cancelled early, period already used",
+    "purpose": "",
+    "alt": "Cancelled early, period already used",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "refund-early-cancel",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#0B2B26;--surface:#163832;--text:#F3F1EA;--accent:#B4234A;--secondary:#F7F4EC;--on-accent:#FFFFFF;--sheet:#F7F4EC;--ink:#1C1915;--radius:8px}html,body{background:var(--background);color:var(--text);font-family:\"Atkinson Hyperlegible\",sans-serif}h1,h2,h3{font-family:\"Source Serif 4\",Georgia,serif;font-weight:600}.ss-tool{background:var(--sheet);color:var(--ink)}.ss-section{color:var(--text)}.ss-primary{background:var(--accent);color:var(--on-accent);min-height:48px;border:none;border-radius:8px;font-weight:600}.ss-primary:focus-visible,a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #F3C15A;outline-offset:3px}@media (prefers-reduced-motion:reduce){*{transition:none!important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "paste-score",
-      "file-score"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Besley:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "score-pasted-text",
+    "score-file"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"],
   "ogImage": "/images/marked-draft.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Free AI Detector",
-          "href": "/free-ai-detector/"
-        },
-        {
-          "label": "AI Detector for Essays",
-          "href": "/ai-detector-for-essays/"
-        },
-        {
-          "label": "AI Detector for PDF & DOCX",
-          "href": "/ai-detector-for-pdf-docx/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        },
-        {
-          "label": "Refunds",
-          "href": "/refund/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "AI Detection is an independent site run by its owner. Scores are estimates to guide your own editing; they are not proof of authorship and not affiliated with any detector company.",
-  "attribution": false,
-  "contactEmail": "hello@aidetection.dev",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
+  {
+    "title": "Check",
+    "links": [
+      {
+        "label": "AI Detector",
+        "href": "/"
+      },
+      {
+        "label": "Free AI Detector",
+        "href": "/free-ai-detector/"
+      },
+      {
+        "label": "ChatGPT Detector",
+        "href": "/chatgpt-detector/"
+      },
+      {
+        "label": "PDF & DOCX",
+        "href": "/ai-detector-for-pdf-docx/"
+      },
+      {
+        "label": "For Essays",
+        "href": "/ai-detector-for-essays/"
+      }
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-QWH4KT5ETM",
-    "clarity": "zukk43swiy",
-    "cloudflare": "fa08b5c0104d48f69ebc25651d2745a2",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "aidetection.dev"
-    }
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "Turnitin AI Detector",
+        "href": "/turnitin-ai-detector/"
+      },
+      {
+        "label": "Canvas AI Detector",
+        "href": "/canvas-ai-detector/"
+      },
+      {
+        "label": "For Students",
+        "href": "/ai-detector-for-students/"
+      },
+      {
+        "label": "For Teachers",
+        "href": "/ai-detector-for-teachers/"
+      }
+    ]
   },
-  "googleSiteVerification": "NP1_vJ2RnB1EUxMzxu7sg2ynEGaJBvg-jHcO17IKlyo"
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI Detection is an independent site run by its owner. It is not Turnitin, Originality.ai, Copyleaks or Canvas. Scores are estimates, not proof that a person or a model wrote the text."
 }

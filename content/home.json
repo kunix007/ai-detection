@@ -1,16 +1,16 @@
 {
-  "title": "AI Detection: Check Text for AI, Free & No Sign-Up",
-  "description": "Paste text or upload a PDF, DOCX or TXT and get an overall AI-probability score with every flagged sentence highlighted. Runs in your browser, free, no sign-up.",
-  "h1": "AI Detection: check text for AI, free, no sign-up",
-  "heroText": "Paste your text or upload a PDF, DOCX or TXT file, and this AI detection tool gives you one overall AI-probability percentage plus every sentence it flags, right on the page. The check runs in your browser: your text and files never leave your device. There is no sign-up and no character cap, so you can run the check you came for now, and again tomorrow.",
+  "title": "AI Detection: Free AI Detector — No Sign-Up, Runs in Your Browser",
+  "description": "Check any text or file for AI writing free. AI Detection scores your paste on your own device and flags the exact sentences, with no sign-up and nothing uploaded.",
+  "h1": "AI Detection: Check Any Text for AI Writing in Your Browser",
+  "heroText": "Paste your text, run the check, and get one overall AI-probability percentage plus every sentence the classifier flags — right here, on your own device. This is ai detection that runs entirely on your own device: nothing is uploaded to a server, there is no account and no sign-up. You can also drop in a PDF, DOCX or TXT file and get the same read without the file ever leaving your computer. Use it free, with no stated cap on how often, before you submit or publish anything.",
   "ctas": [
     {
-      "label": "Check my text now",
-      "href": "/free-ai-detector/",
-      "primary": true
+      "label": "Check a PDF or DOCX file",
+      "href": "/ai-detector-for-pdf-docx/",
+      "primary": false
     },
     {
-      "label": "See what paid plans add",
+      "label": "See what Pro adds",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,643 +18,369 @@
   "sections": [
     {
       "id": "what-ai-detection-means",
-      "title": "What AI detection means, in one answer",
-      "body": "AI detection is software that estimates whether a piece of text was written by a person or produced by an AI language model. It reads the statistical habits of the writing — how predictable the word choices are, how evenly the rhythm holds, whether stock phrases and list-like transitions recur — and answers with an AI probability plus the individual sentences that contributed most to it.\n\nThat answer is a signal, not proof. Detectors err in both directions: formulaic writing by a person can score high, and lightly edited AI text can score low. Read the percentage as a question-raiser that points you at specific sentences, never as a verdict on its own."
+      "title": "What AI detection means",
+      "body": "AI detection is the practice of estimating whether a piece of text was written by a language model rather than a person. An [AI content detection overview](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection) describes the category as software that scores text for signs of machine generation, and that is exactly what an ai detection tool does: it reads patterns in your writing and returns a probability, not a verdict. Detectors such as GPTZero made this check mainstream by publishing a single score for a document, and most paid tools, from Turnitin's classroom version to subscription services, work the same way.",
+      "items": [
+        {
+          "title": "A probability, not a proof",
+          "body": "A score of 80% AI means the text resembles writing patterns models produce often. It does not prove who or what wrote the text, and a low score does not prove a human wrote it either."
+        },
+        {
+          "title": "What the classifier looks at",
+          "body": "Large language models tend to choose predictable words and keep a steady rhythm through a passage. Human writing is more uneven. The classifier weighs those signals per sentence and across the whole text."
+        },
+        {
+          "title": "Where it is used",
+          "body": "Schools and universities run ai detection on submitted work as part of academic integrity review, and editors and content teams check drafts before publishing them under their own name."
+        },
+        {
+          "title": "How to read a score",
+          "body": "Read any ai detection score as a range, not a fact: low scores suggest human writing, the middle range is genuinely uncertain, and a high score says the text strongly resembles machine output. The band table in the next section tells you what to do at each level, so you never have to guess what a number like 37% is asking of you."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-score",
+      "title": "Reading the score",
+      "body": "The same number means different things depending on where it falls, and acting on a score you misread is how people get hurt by these tools. Use these bands as a shared language for talking about a result, with yourself first and with a teacher, editor or client second.",
+      "table": {
+        "caption": "How to act on an overall AI-probability score",
+        "columns": [
+          "Score band",
+          "What it suggests",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "0–15%",
+              "Writing that reads as human",
+              "Submit or publish with normal care; this check gives you no reason to revise"
+            ],
+            "status": "working",
+            "recordKey": "band-0-15",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://aidetection.dev/"
+          },
+          {
+            "cells": [
+              "15–40%",
+              "Genuinely uncertain — mixed signals",
+              "Open the sentence flags and revise the lines that carried the score"
+            ],
+            "status": "working",
+            "recordKey": "band-15-40",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://aidetection.dev/"
+          },
+          {
+            "cells": [
+              "40–60%",
+              "Substantial machine-like passages",
+              "Review every flag, rewrite the flagged sentences in your own voice, then re-run the check"
+            ],
+            "status": "working",
+            "recordKey": "band-40-60",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://aidetection.dev/"
+          },
+          {
+            "cells": [
+              "60%+",
+              "Text that strongly resembles AI output",
+              "Re-examine how the draft was produced and be ready to explain your writing process"
+            ],
+            "status": "working",
+            "recordKey": "band-60-plus",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://aidetection.dev/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
+    },
+    {
+      "id": "how-the-check-works",
+      "title": "How the check works",
+      "body": "The whole check runs in your browser, on the page you are reading. Your text is scored by an on-device classifier, so nothing you paste is sent anywhere or kept anywhere. Paste text, or drop in a file, and you get the result in seconds.",
+      "items": [
+        {
+          "title": "Paste text or drop a file",
+          "body": "Type or paste into the box above, or add a PDF, DOCX or TXT file. The text is extracted from the file in your browser; the file itself never leaves your device."
+        },
+        {
+          "title": "Scored on your device",
+          "body": "The classifier runs locally, so a check works on a plane, on campus wifi, or on a phone. It runs [in your browser](/about/), not on a server that could store your draft."
+        },
+        {
+          "title": "One overall percentage",
+          "body": "You get one overall percentage for the whole passage: the probability that the text as a whole reads as AI-generated text. This is the number to quote when you want the headline answer."
+        },
+        {
+          "title": "Sentence flags with reasons",
+          "body": "Below the score, each sentence the classifier finds suspicious is flagged individually, so you can see which sentences carry the score and revise those specifically instead of guessing."
+        },
+        {
+          "title": "A limits note with every result",
+          "body": "Every result comes with a short disclosure of what the check can and cannot tell you, so the score never travels without its caveats."
+        }
+      ]
     },
     {
       "id": "worked-example",
-      "title": "A worked example you can verify in one minute",
-      "body": "The claim a detector page usually asks you to take on faith — that machine writing scores high and human writing does not — you can test right here. The tool on this page runs the classifier on your own device and draws the per-sentence flags in the margin, so the example below reproduces live.\n\nPaste the first row into the box above on its own and run the check, then clear it, paste the second row and run it again. Leave the threshold slider at its default, and compare which sentences the margin flags.",
-      "table": {
-        "caption": "Two samples, one run each",
-        "columns": [
-          "Paste this",
-          "What you should see"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "My neighbour's cat, Margaret, waits on the third stair every morning at 6:12, yowling until someone opens the back door — even on Sundays.",
-              "Plainly human-styled: a precise 6:12, a cat carrying a person's name, a complaint about Sundays. Concrete, irregular detail like this reads as human to the classifier, so the sentence should stay out of the machine band."
-            ]
-          },
-          {
-            "cells": [
-              "It is important to note that regular exercise offers numerous benefits. Additionally, a balanced diet contributes significantly to overall health. Furthermore, adequate sleep plays a crucial role in maintaining wellbeing.",
-              "Plainly machine-styled: three sentences of matching length and rhythm, list-like transitions (additionally, furthermore) and the stock hedge it is important to note. Every sentence should land in the machine band and be flagged."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "what-it-is-used-for",
-      "title": "What AI detection is used for — and what it must not decide alone",
-      "body": "Used as a first look rather than a last word, a detector saves everyone the work of reading blind. These are the jobs it is actually good for — and the one decision it must never make by itself.",
-      "items": [
+      "title": "Worked example",
+      "body": "Here is what a real check looks like from start to finish, with an illustrative input and the kind of output you will see. You can reproduce this in seconds with your own draft.",
+      "steps": [
         {
-          "title": "A self-check before submitting",
-          "body": "Run your own draft through the check and rewrite the sentences that flag before anyone else reads them. The text never leaves your device, so the last look costs you nothing but a minute."
+          "title": "Paste a mixed draft",
+          "body": "Take a 300-word draft: three paragraphs you wrote yourself and one closing paragraph drafted with an assistant. Paste the whole thing into the box above."
         },
         {
-          "title": "Triage for teachers",
-          "body": "A stack of thirty submissions cannot all get a conversation. A score sorts the pile into review-first and read-normally, so the limited time goes to the drafts whose sentences need a closer human look."
+          "title": "Read the overall score",
+          "body": "The result shows one overall percentage — in this kind of mixed draft, commonly a moderate score such as 20–40% AI probability — because most of the text is human and one part is not."
         },
         {
-          "title": "Screening drafts for editors",
-          "body": "An editor screening submissions can spot text that reads machine-written before fact-checking it, and raise the flagged passages with the writer early rather than after publication."
+          "title": "Open the sentence flags",
+          "body": "The sentence flags in the drafted paragraph light up while your own paragraphs pass unflagged. That is the useful part: the check points at the sentences that moved the score, not just at the document."
         },
         {
-          "title": "What it must not decide alone",
-          "body": "Never a misconduct case, a grade or a hiring decision. A percentage is an estimate with error in both directions, and acting on it alone punishes a person on a guess. Pair any flag with drafts, version history and a conversation with the writer; the limits section below spells out what this detector cannot do."
+          "title": "Revise and re-run",
+          "body": "Rewrite the flagged sentences in your own voice, run the check again on the [free ai detector](/free-ai-detector/) page or right here, and confirm the score dropped. Nothing about your draft was uploaded at any point."
+        },
+        {
+          "title": "If the result looks wrong",
+          "body": "Say a paragraph you wrote entirely yourself scores 70%. Re-run it alone, then sentence by sentence: the check is most reliable on passages of about 150 words or more, and in a short passage one formulaic sentence can dominate. If a single sentence carries the whole score, rewrite that sentence and read ai detection as the conversation starter it is, not as a final ruling."
         }
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four steps, one screen, nothing to install. The whole check finishes before you would have finished signing up somewhere else.",
-      "table": {
-        "caption": "From paste to decision",
-        "columns": [
-          "Step",
-          "What happens"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Paste or upload",
-              "Drop your text into the box above, or add a file: the extraction happens on your own device, so nothing leaves it."
-            ]
-          },
-          {
-            "cells": [
-              "The check runs in your browser",
-              "An on-device classifier judges how closely each sentence matches writing that AI models tend to produce: no server, so no queue."
-            ]
-          },
-          {
-            "cells": [
-              "Read the score",
-              "One overall AI-probability percentage for the whole text, plus the individual sentences that scored highest."
-            ]
-          },
-          {
-            "cells": [
-              "Decide what to change",
-              "Rewrite the sentences that stand out and check again: seconds per pass, so it fits as the last step before you submit."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "what-the-score-means",
-      "title": "What the score means",
-      "body": "The percentage is a probability, not a verdict. Read it with the flagged sentences beside it, and treat both as one signal among the others you already have about who wrote the text.\n\nFor revision, this AI detection view works as a sorting aid: compare flagged claims with your notes and draft history before deciding what to rewrite.\n\nAre you a student? Our dedicated guide on the [ai detector for students](/ai-detector-for-students/) page shows how to self-check before submitting. Teaching instead? The [ai detector for teachers](/ai-detector-for-teachers/) guide arranges the same check for grading, with the classroom limits spelled out. And if you want the method behind the score, our [about ai detection](/about/) page explains who the tool is for, how a score is reached, and where detectors go wrong.",
-      "table": {
-        "caption": "How to read the result",
-        "columns": [
-          "Part of the result",
-          "How to read it"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "The overall percentage",
-              "An estimate of how much of the text reads like AI-generated writing. A low score means the classifier found little that looks machine-written; a high score means much of it did."
-            ]
-          },
-          {
-            "cells": [
-              "Sentence-level flags",
-              "Each highlighted sentence scored high on its own. These are the parts a reviewer would want to read closely, and the parts worth rewriting if the text is yours."
-            ]
-          },
-          {
-            "cells": [
-              "False positives happen",
-              "No detector is right every time. Formulaic writing (a form letter, boilerplate instructions, heavily templated academic prose) can score high even when a person wrote every word. A false positive on genuinely human-written text is the main risk to weigh, and it is why this tool gives you the sentences, not just a number."
-            ]
-          },
-          {
-            "cells": [
-              "High scores need context",
-              "A high score on a draft a student wrote with heavy AI assistance and one on text they wrote alone mean different things. The score cannot tell you which happened; only the surrounding facts can."
-            ]
-          }
-        ]
-      }
+      "id": "sentence-flags-in-practice",
+      "title": "Working with sentence flags",
+      "body": "The overall percentage answers the headline question, but the sentence flags are where the value is, because they tell you where the risk actually sits. Read them as a map of your draft, not as an accusation, and you will usually know exactly what to fix.",
+      "items": [
+        {
+          "title": "Flags cluster where drafts were assisted",
+          "body": "When part of a document was drafted with an assistant, the flagged sentences almost always sit inside that part. If the flags match your own memory of what was machine-drafted, the score is telling you something true."
+        },
+        {
+          "title": "One flag can move a short passage a long way",
+          "body": "In a passage under 150 words, a single formulaic sentence can lift the overall percentage sharply. Length gives the classifier more signal, so judge short passages more loosely than long ones."
+        },
+        {
+          "title": "Revise the flagged sentences, not the whole text",
+          "body": "Rewrite each flagged sentence in your own phrasing and rhythm, then re-run the check. Fixing the flagged lines usually moves the score more than any amount of light editing elsewhere."
+        },
+        {
+          "title": "Keep the flags for your records",
+          "body": "If someone questions your draft weeks later, the sentence flags are the evidence that you checked and where the risk sat. The paid plan exports exactly that as a report."
+        }
+      ]
     },
     {
       "id": "limits",
-      "title": "What this detector cannot do",
-      "body": "Honest limits, stated up front, so you know what the score is worth before you rely on it.",
-      "table": {
-        "caption": "What the score cannot do",
-        "columns": [
-          "What it is not",
-          "What that means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Not proof of anything",
-              "A percentage is an estimate, and estimates carry error in both directions. A score alone should never decide a misconduct case, a grade, or a hiring decision."
-            ]
-          },
-          {
-            "cells": [
-              "Not a plagiarism checker",
-              "This tool asks whether text reads as machine-written, not whether it was copied from a source. Checking sources against a database is a different job for a different tool."
-            ]
-          },
-          {
-            "cells": [
-              "English text",
-              "The classifier is trained on English writing. Results on text in other languages are not reliable and are not what the tool is for."
-            ]
-          },
-          {
-            "cells": [
-              "Academic integrity decisions stay human",
-              "Teachers and institutions should treat any detector's output as one data point. Talk to the writer, look at drafts and version history, and weigh the score alongside real evidence before acting on academic integrity concerns."
-            ]
-          },
-          {
-            "cells": [
-              "No guarantee against future models",
-              "Detectors and generators improve in steps. A classifier trained on today's models judges today's text; scores on writing from a much newer model are less certain."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "how-detection-works",
-      "title": "What the detector reads: how it makes its guess",
-      "body": "How does AI detection work? The classifier behind the score was trained on a very large collection of writing, some produced by people and some by large language models. From that training it learned which statistical patterns separate the two, and on a check it reads your text sentence by sentence and scores each one for resemblance to machine-written English.",
-      "table": {
-        "caption": "The patterns behind the score",
-        "columns": [
-          "Pattern",
-          "What it does to the score"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Predictability",
-              "Language models tend to pick likely words, sentence after sentence. Text where every next word is easy to guess scores higher; concrete detail, surprise and irregular rhythm score lower."
-            ]
-          },
-          {
-            "cells": [
-              "Uniformity",
-              "Generated prose often holds a steady rhythm: similar sentence lengths, similar paragraph shapes. Human writing swings more, and the classifier reads that swing as a human signal."
-            ]
-          },
-          {
-            "cells": [
-              "Word choice and stock phrases",
-              "Transitions like \"moreover\" and hedges like \"it is important to note\" appear in classrooms and chatbots alike, which is exactly why formulaic writing is the hard case in the next section."
-            ]
-          },
-          {
-            "cells": [
-              "English, one sentence at a time",
-              "The model is trained on English, so the score you see is an English-language estimate, and it is given per sentence, which is why the result lists individual flags instead of one bare number."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "false-positive-cases",
-      "title": "Where it misjudges: non-native writing, formulaic English, rewrites and translation",
-      "body": "How accurate is AI detection? The honest answer is that AI detection false positives cluster in predictable kinds of writing. The most cited evidence comes from a Stanford study: GPT detectors classified more than half of TOEFL essays written by non-native speakers as AI-generated, while essays by US eighth-graders largely passed ([Liang et al., 2023](https://arxiv.org/abs/2304.02819)). Carefully structured, low-idiom English simply reads as machine-like to any detector.",
-      "table": {
-        "caption": "Writing detectors misjudge",
-        "columns": [
-          "Kind of writing",
-          "Why it reads as machine-like"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Non-native academic English",
-              "Writing courses teach a structured, hedged register that language models imitate, so the same features that earn marks also raise detector scores. This bias is measured, not anecdotal."
-            ]
-          },
-          {
-            "cells": [
-              "Formulaic writing",
-              "Cover letters, documentation, form letters and five-paragraph essays are template-shaped, and templates are what generated text looks like statistically."
-            ]
-          },
-          {
-            "cells": [
-              "Rewrites and translations",
-              "Text heavily rewritten from an AI draft, or machine-translated, lands somewhere in the middle where no detector can decide honestly."
-            ]
-          },
-          {
-            "cells": [
-              "AI detector accuracy is corpus-dependent",
-              "Accuracy figures are measured on whatever corpus the maker chose. On the kinds of writing above, published false-positive rates run high enough that no percentage should decide on its own."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "school-pilots",
-      "title": "Schools ran their own pilots: too many false flags to use it",
-      "body": "When universities measured detectors against their own students' writing, several concluded the error rate was too high to act on. Vanderbilt University switched on Turnitin's AI-writing indicator in spring 2023, then turned it off that August, citing concerns about the Turnitin false positives it produced. Other institutions issued guidance telling staff never to treat a detector score as evidence on its own. The turnitin false positive problem is not a rumour from students; it is why large institutions switched the feature off. If your question is Turnitin's own detector — how it runs at schools, and why there is no way to self-check a paper in it before you submit — our [Turnitin AI detector guide](/turnitin-ai-detector/) takes that up separately. And when a course hands work in through Canvas instead, our [canvas ai detector](/canvas-ai-detector/) page explains what the platform checks on its side, and runs this same check on a draft before it goes in.",
-      "table": {
-        "caption": "What the campus pilots measured",
-        "columns": [
-          "Question the pilots asked",
-          "What they concluded"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Are AI detectors reliable enough for a grade?",
-              "The universities that tested them concluded: not on their own. That is the same reading this site gives its own score: a prompt to look, never a verdict."
-            ]
-          },
-          {
-            "cells": [
-              "What the pilots measured",
-              "False positives concentrate in exactly the writing schools see most (non-native writers' essays and formulaic prose), so an error rate that looks small in a lab becomes a large one in a classroom."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "watched-writing-cases",
-      "title": "Flagged as AI while the teacher watched the student write",
-      "body": "The clearest false positives are the ones caught in the open. In May 2023, an instructor at Texas A&M University–Commerce ran his class's essays through ChatGPT and threatened to fail everyone it called AI-written; students cleared themselves by showing their Google Docs edit histories: the record of the writing actually happening. Cases like that one are why every recommendation on this page points at drafts and version history: the process record settles what a percentage cannot.",
+      "title": "What this check cannot do",
+      "body": "Every detector has limits, and pretending otherwise is how students get wrongly accused. These are the ones that matter before you act on a score.",
       "items": [
         {
-          "title": "What these cases have in common",
-          "body": "A score was treated as proof, and only the writing process could disprove it. Where the student had kept drafts, they won. That is the whole lesson for anyone handing in checked work."
+          "title": "False positives happen",
+          "body": "Formulaic writing — formal essays, legal text, standardized prose — can score high even when every word is yours. [False positives](/ai-detector-for-essays/) are a documented problem across the category, so treat a high score as a prompt to review, not as evidence of cheating."
+        },
+        {
+          "title": "It is not your school's detector",
+          "body": "Schools use their own tools, such as the [Turnitin AI detector](/turnitin-ai-detector/), and no two detectors score a text identically. This check estimates a risk, it does not predict your instructor's exact result."
+        },
+        {
+          "title": "Short texts are unreliable",
+          "body": "A paragraph or two carries too little signal for any classifier. Checks are meaningful on passages of roughly 150 words or more; below that, expect wide uncertainty."
+        },
+        {
+          "title": "Heavily edited AI text can read human",
+          "body": "If a model draft is rewritten substantially, the classifier may miss it, the way any pattern-based check can be missed. This tool is for self-review, not enforcement."
+        },
+        {
+          "title": "No plagiarism check",
+          "body": "This is an AI-writing check, not a [plagiarism checker](/free-ai-detector/). Copied sources are a different question with different tools, and this page does not answer it."
+        },
+        {
+          "title": "Text outside English",
+          "body": "The classifier was trained on English prose, so scores on other languages are unreliable in both directions. A polished non-English passage may read as machine-like simply because it is fluent, and machine-assisted text in another language may pass unnoticed. Check English drafts with confidence; treat a score on any other language as a guess."
+        },
+        {
+          "title": "Quoted and templated passages",
+          "body": "Long quotations, form language, boilerplate policies and highly structured passages such as lab-report methods sections share the steady, predictable rhythm the classifier reads as machine-like. If a large share of your draft is quoted or template text, expect the score to lean high on it and read the flags sentence by sentence before changing anything."
         }
       ]
     },
     {
-      "id": "what-a-false-flag-costs",
-      "title": "What one false flag can set off: grades, scholarships, visas",
-      "body": "A false positive is not an awkward mistake that fades quietly. It can enter processes with consequences that outlast the term, which is why the way you use a detector matters more than the number it prints.",
+      "id": "choosing-a-detector",
+      "title": "Free check or paid detector?",
+      "body": "Paid ai detection tools exist, and they are good tools for the people who need their specific features. If your job is a quick, private read before you submit, a free in-browser check covers it. If you need reporting, bulk scans or scan history, that is what the subscriptions charge for.",
       "table": {
-        "caption": "What one wrong flag can set off",
-        "columns": [
-          "What is at stake",
-          "Why it matters"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Grades and conduct records",
-              "A score treated as evidence can lower a grade or open an academic-integrity case that follows a student's file long after the course ends."
-            ]
-          },
-          {
-            "cells": [
-              "Scholarships",
-              "Integrity findings can put merit scholarships and financial aid at risk: money lost over what is, in the end, a statistical estimate."
-            ]
-          },
-          {
-            "cells": [
-              "Visas",
-              "For international students, a conduct finding can surface in records that immigration processes read, so a wrong flag carries a heavier cost than any grade."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "use-it-safely",
-      "title": "How to use it safely: read the flags sentence by sentence, then compare against your writing process",
-      "body": "Used as a prompt to look, the detector is genuinely useful; used as a verdict, it is dangerous. So once you finish the limits section above, do exactly what it suggests: [check a passage of your own writing with the detector at the top of this page](#draft-check), and work through the result in four moves.",
-      "table": {
-        "caption": "The four moves",
-        "columns": [
-          "Move",
-          "What you do"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Check text whose history you know",
-              "Paste a passage where you can later verify every claim against your own drafts and notes."
-            ]
-          },
-          {
-            "cells": [
-              "Read the flags sentence by sentence",
-              "For each flag, ask: is this formula, quotation or boilerplate, or a passage I cannot account for?"
-            ]
-          },
-          {
-            "cells": [
-              "Compare against your writing process",
-              "Open the drafts, outline or version history. Where a flag sits in a passage your process records cover, the record wins and the score loses."
-            ]
-          },
-          {
-            "cells": [
-              "Act only on what you can explain",
-              "Rewrite formulaic scaffolding if you want a cleaner read, and keep the process records either way. That is the whole method."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "why-free",
-      "title": "Why the check is free when others cap it",
-      "body": "Most detectors give you a taste and stop you at a character limit before you have an answer. This one doesn't have that cost problem: the classifier runs on your machine, so every check costs the site nothing and there is nothing to ration. Here is what the same free check looks like elsewhere, as shown on their own pricing pages:",
-      "items": [
-        {
-          "title": "What paying adds",
-          "body": "Paid plans add what you take away: saved scans you can reopen, flagged-up PDF reports, checking several files at once, and shareable report links. The full list is on the [pricing page](/pricing/)."
-        }
-      ],
-      "table": {
-        "caption": "Free-tier limits on competing AI detectors, from their pricing pages",
+        "caption": "What paid detectors charge, read from their own pricing pages on 30 Dec 2026",
         "columns": [
           "Detector",
-          "What the free tier gives you"
+          "Free use",
+          "Paid plans",
+          "Best suited for"
         ],
         "rows": [
           {
             "cells": [
               "AI Detection",
-              "No stated cap on checks in your browser; no account; paste text or upload PDF/DOCX/TXT"
+              "Free in-browser checks, no sign-up",
+              "Pro from $9.95/month",
+              "Students and writers self-checking before submit"
             ],
             "status": "working",
-            "recordKey": "free-aidetection-home",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "ZeroGPT",
-              "Free paste check without sign-up, capped at 15,000 characters; full reports, PDF export and batch checking sit behind paid plans"
-            ],
-            "status": "working",
-            "recordKey": "free-zerogpt",
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://www.zerogpt.com/pricing"
-          },
-          {
-            "cells": [
-              "GPTZero",
-              "Free paste check capped at 10,000 characters"
-            ],
-            "status": "working",
-            "recordKey": "free-gptzero",
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://gptzero.me/pricing"
+            "recordKey": "aidetection-home-row",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://aidetection.dev/"
           },
           {
             "cells": [
               "Originality.ai",
-              "10,000 words free, one time only"
+              "10K words one-time",
+              "Pro $14.95/month (or $12.95/month billed yearly)",
+              "Publishers and content teams auditing at scale"
             ],
             "status": "working",
-            "recordKey": "free-originality",
-            "observedAt": "2026-12-10",
+            "recordKey": "originality-pricing-row",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-30",
             "sourceUrl": "https://originality.ai/pricing"
           },
           {
             "cells": [
-              "Detect.ai",
-              "10,000 words free, one time only"
-            ],
-            "status": "working",
-            "recordKey": "free-detectai",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://detect.ai/pricing"
-          },
-          {
-            "cells": [
               "Copyleaks",
-              "A small number of free checks, then paid plans"
+              "Limited free scans",
+              "Personal $13.99–16.99/month",
+              "Institutions and teams needing plagiarism plus AI in one report"
             ],
             "status": "working",
-            "recordKey": "free-copyleaks",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://ai-content-detector.copy-leaks.com/pricing"
+            "recordKey": "copyleaks-pricing-row",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://copyleaks.com/pricing"
           }
         ],
-        "lastCheckedAt": "2026-12-10"
+        "lastCheckedAt": "2026-12-30"
       }
     },
     {
-      "id": "when-to-check",
-      "title": "When a check is worth running",
-      "body": "The tool is built around one moment: the last look before the text leaves your hands. These are the situations it fits.",
-      "table": {
-        "caption": "When a check earns its keep",
-        "columns": [
-          "Moment",
-          "What the check tells you"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Before you submit",
-              "You used AI tools to draft, outline or polish an essay, and you want to know how much of the result still reads machine-written before your instructor sees it."
-            ]
-          },
-          {
-            "cells": [
-              "After heavy editing",
-              "You rewrote an AI draft in your own words and want to confirm the rewrite actually changed how the text reads, not just its wording."
-            ]
-          },
-          {
-            "cells": [
-              "Reviewing work you commissioned",
-              "You hired a writer and want a second signal on the draft before you pay for it, beside your own read-through."
-            ]
-          },
-          {
-            "cells": [
-              "Checking your own older writing",
-              "Template-heavy writing (cover letters, documentation, application essays) sometimes patterns like generated text. A check tells you which passages could be misread, so you can loosen them up."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "privacy",
-      "title": "Your text stays yours",
-      "body": "Because the check runs in your browser, the privacy model is simple: your text and files are never uploaded, stored or seen by anyone but you. Nothing is kept after you close the tab.",
+      "id": "who-this-is-for",
+      "title": "Who this check is for",
+      "body": "The same check serves different jobs depending on which side of the submission you are on. These pages set it up for each one.",
       "items": [
         {
-          "title": "Nothing leaves your device",
-          "body": "Pasted text and uploaded files are processed on your machine and never leave it. There is no server copy, no analysis log, no dataset built from your writing. The full policy lives on the [privacy page](/privacy/), and the [cookie policy](/cookies/) explains the only cookies the site sets."
-        }
-      ],
-      "table": {
-        "caption": "The privacy model, one question per row",
-        "columns": [
-          "Question",
-          "Answer"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Where does the check run?",
-              "In your browser, on your machine."
-            ]
-          },
-          {
-            "cells": [
-              "Does a server receive my text or file?",
-              "No. Nothing is uploaded, not even a file's name."
-            ]
-          },
-          {
-            "cells": [
-              "Is anything kept after the check?",
-              "No server copy, no analysis log; nothing outlasts the tab."
-            ]
-          },
-          {
-            "cells": [
-              "Is my writing used to train anything?",
-              "No. No dataset is built from it, and no human reads it."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "try-it",
-      "title": "Run your check",
-      "body": "The checker itself lives on the tool page: paste, upload, read the score.",
-      "flow": [
-        "Open the free AI detector",
-        "Check this draft, on your device",
-        "Overall percentage + each flagged sentence"
-      ],
-      "steps": [
+          "title": "Students",
+          "body": "Run a check on your draft the night before you submit, see which sentences read as machine-written, and fix them while there is still time. Start at [the student page](/ai-detector-for-students/)."
+        },
         {
-          "title": "Start your free AI detection",
-          "body": "Open the [free AI detector](/free-ai-detector/) and run your first check now: no sign-up, no cap, nothing uploaded. If you later want saved scans and PDF reports, [the plans](/pricing/) are one click away too."
+          "title": "Teachers",
+          "body": "Review student writing before raising a concern, and see the flagged sentences that justify a closer look instead of a bare percentage. The [teacher page](/ai-detector-for-teachers/) covers that workflow."
+        },
+        {
+          "title": "Essays and coursework",
+          "body": "Formal academic prose is exactly the style most prone to over-flagging. The [essay check page](/ai-detector-for-essays/) explains how to read a score on that kind of writing."
+        },
+        {
+          "title": "ChatGPT drafts specifically",
+          "body": "If you drafted with ChatGPT and want to know what survives the rewrite, the [ChatGPT detector](/chatgpt-detector/) page walks through that case."
         }
       ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "What costs money here",
+      "body": "Ai detection here is free: checking text needs no account and has no stated cap on use — the check runs on your device, so it costs us nothing per use and costs you nothing ever. What a paid plan adds is convenience around the check: exportable reports, scanning many files in one batch, and scan history. [The plans page](/pricing/) lists prices and limits; [the about page](/about/) explains how the classifier works and who runs the site, and [contact](/contact/) reaches the owner directly if a result looks wrong."
+    },
+    {
+      "id": "plain-words",
+      "title": "The words on a result, in plain English",
+      "body": "A result uses a few short terms, and each one has a plain meaning. Here they are without the jargon, so you can explain any ai detection result to a teacher, an editor or a client who asks what the number was.",
+      "items": [
+        {
+          "title": "Overall percentage",
+          "body": "The single number for the whole passage: the probability it reads as machine-generated. It is the figure to quote first when you report a result."
+        },
+        {
+          "title": "Sentence flag",
+          "body": "A marker on one sentence that pushed the score up. The sentence is not proven machine-written; it is the part worth a second look."
+        },
+        {
+          "title": "False positive",
+          "body": "Human writing scored as AI. It happens most with formal, formulaic prose, which is why a high score should trigger review rather than a conclusion."
+        },
+        {
+          "title": "Classifier",
+          "body": "The scoring model itself. On this site it runs on your own device, which is why the check is private and costs nothing to run."
+        },
+        {
+          "title": "Probability",
+          "body": "A measure of likelihood between 0 and 100, not a count. A 20% probability does not mean 20% of the words were written by a machine."
+        }
+      ]
+    },
+    {
+      "id": "check-your-text",
+      "title": "Check your text now",
+      "body": "Scroll up, paste your draft, and read the score and the sentence flags for yourself."
     }
   ],
   "faq": [
     {
+      "question": "What does the overall percentage actually mean?",
+      "answer": "It is the classifier's estimate of the probability that the passage as a whole reads as machine-generated rather than human-written. It is not a count of AI words, and it is not proof. Read it alongside the sentence flags: a moderate score driven by one drafted paragraph means something different from the same score spread across the whole text."
+    },
+    {
+      "question": "Will this match the result my school's detector gives?",
+      "answer": "No detector predicts another one's output, including Turnitin or Canvas. Scores differ because each classifier weighs different patterns. Use this check to find and fix risky sentences before submission, not to forecast an exact score your school will show."
+    },
+    {
       "question": "Is my text uploaded or stored anywhere?",
-      "answer": "No. The classifier runs in your browser, and uploaded PDF, DOCX and TXT files are read on your own device. Your text never leaves it: there is no server copy, nothing is stored, and nothing is used to train anything. Close the tab and the text is gone."
+      "answer": "No. The classifier runs on your device inside the browser, so the text you paste or the file you drop is never sent to a server, logged, or kept. Close the tab and the draft is gone from the page."
     },
     {
-      "question": "How accurate is the score?",
-      "answer": "It is an honest probability, not a guarantee. Like every AI detector, it can flag human-written text by mistake (a false positive), especially formal or templated writing. That is why the result shows the overall percentage plus each flagged sentence, so you can judge the passages yourself instead of trusting one number."
+      "question": "Can I check a whole document instead of pasting?",
+      "answer": "Yes. Drop a PDF, DOCX or TXT file and the text is extracted and scored in your browser, the same way as pasted text, with the file never leaving your device. For the walkthrough, see the PDF and DOCX check page."
     },
     {
-      "question": "Can it check a PDF or Word document?",
-      "answer": "Yes. Upload a PDF, DOCX or TXT file and the text is extracted in your browser, then scored the same way as pasted text: one overall percentage plus flagged sentences. The file itself never leaves your device."
+      "question": "My writing is fully human but scored high. What now?",
+      "answer": "Treat the score as a signal, not a verdict. Check which sentences were flagged, look for formulaic or heavily templated passages, and revise those in your own voice, then re-run. Formal academic writing over-flags often; if a score still looks wrong, contact the site with your input and the result you expected."
     },
     {
-      "question": "What should I do if my text scores high?",
-      "answer": "Read the flagged sentences first. If the writing is yours and those passages are formulaic, rewrite them in your own voice and check again. If the score still seems wrong for text you know is human-written, treat the result as a false positive, and you can [tell us through the contact form](/contact/) what you pasted and what you expected, so it helps improve the tool."
-    },
-    {
-      "question": "Do paid plans give more accurate detection?",
-      "answer": "No, and we say so plainly: free and paid checks run the same on-device model, so the scores are identical. [View Pro pricing](/pricing/) for what a paid plan adds."
-    },
-    {
-      "question": "Does a low score prove the text is human-written?",
-      "answer": "No. A low score means the classifier found little that resembles AI writing, but detectors cannot prove authorship in either direction. Decisions about academic integrity should weigh the score alongside drafts, version history and a conversation with the writer."
-    },
-    {
-      "question": "Who runs this site?",
-      "answer": "AI Detection is an independent site run by its owner. It is not affiliated with or endorsed by any of the detectors or writing tools named on these pages, and it does not sell detection-bypass services."
+      "question": "Is the check really free with no limits?",
+      "answer": "Checking text and files in the browser is free with no stated cap on use, and needs no account. Paid plans exist only for extras the browser cannot do: exported reports, batch scans of many files, and scan history."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebSite",
-        "name": "AI Detection",
-        "url": "https://site.example/"
-      },
-      {
         "@type": "SoftwareApplication",
+        "@id": "https://aidetection.dev/#software",
         "name": "AI Detection",
+        "url": "https://aidetection.dev/",
         "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web browser",
-        "description": "On-device AI text detection: paste text or upload a PDF, DOCX or TXT file and get an overall AI-probability score with each flagged sentence highlighted. Free, no sign-up, nothing uploaded.",
+        "operatingSystem": "Any (runs in the browser)",
+        "description": "Free AI text detector that scores pasted text or a PDF, DOCX or TXT file on the visitor's own device and returns one overall AI-probability percentage plus each flagged sentence, with no sign-up and nothing uploaded.",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "USD",
+          "description": "Free in-browser AI detection; paid plans add report exports, batch scans and scan history."
         },
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is my text uploaded or stored anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The classifier runs in your browser, and uploaded PDF, DOCX and TXT files are read on your own device. Your text never leaves it: there is no server copy, nothing is stored, and nothing is used to train anything."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How accurate is the score?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It is an honest probability, not a guarantee. Like every AI detector, it can flag human-written text by mistake, especially formal or templated writing. That is why the result shows the overall percentage plus each flagged sentence."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can it check a PDF or Word document?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Upload a PDF, DOCX or TXT file and the text is extracted in your browser, then scored the same way as pasted text. The file itself never leaves your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do paid plans give more accurate detection?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Free and paid checks run the same on-device model, so the scores are identical."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does a low score prove the text is human-written?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. A low score means the classifier found little that resembles AI writing, but detectors cannot prove authorship in either direction."
-            }
-          }
+        "featureList": [
+          "Overall AI-probability percentage for pasted text",
+          "Sentence-level flags with the check running on the visitor's device",
+          "PDF, DOCX and TXT file scoring in the browser",
+          "No account or sign-up required",
+          "No text or file ever uploaded to a server"
         ]
-      }
-    ],
-    "assetCredits": [
-      {
-        "src": "/images/closed-laptop.png",
-        "credit": "cottonbro studio via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-laptop-5474290/",
-        "license": "pexels-license"
       }
     ]
   }

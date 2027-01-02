@@ -1,44 +1,45 @@
 {
-  "title": "Terms of Service | AI Detection",
-  "description": "The terms for using AI Detection: what the service provides, what scores mean, subscriptions and cancellation, and acceptable use.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover the free checker and any paid plan on AI Detection. In short: the tool gives estimates, your content stays yours, and subscriptions cancel anytime.",
+  "title": "Terms of Use | AI Detection",
+  "description": "The terms for using AI Detection: what the checker's scores mean, what the site is not responsible for, and the rules that apply to paid plans.",
+  "h1": "Terms of Use",
+  "heroText": "Using this site means accepting the terms below. They are short because the site collects little and does one job.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service provides",
-      "body": "AI Detection is an independent site, run by its owner, that checks text and documents for writing patterns typical of AI-generated content.",
+      "id": "what-the-scores-are",
+      "title": "What the scores are",
+      "body": "The checker returns a probability estimate produced by an automated classifier. It is not proof of authorship and must not be treated as an accusation. Decisions about a person's work belong to the people and institutions responsible for them.",
       "items": [
         {
-          "title": "Estimates, not proof",
-          "body": "Every score is a probability estimate. It is not a certification of authorship and must not be presented as evidence in an academic-integrity, employment or legal decision on its own."
+          "title": "No guarantee",
+          "body": "Detection tools make errors in both directions. AI-written text can score low and human text can score high, so a score alone is never a verdict."
         },
         {
-          "title": "No affiliation",
-          "body": "AI Detection is not affiliated with, endorsed by, or connected to OpenAI, Google, Grammarly, GPTZero, Turnitin or any other company named on this site. Product names belong to their owners."
+          "title": "No misconduct role",
+          "body": "The site takes no part in academic or employment misconduct proceedings and its output is not evidence in them."
         }
       ]
     },
     {
-      "id": "your-content",
-      "title": "Your content",
-      "body": "Text and files you check stay on your device. You keep all rights to anything you submit; the site claims no licence over it. What you save to a paid account stays stored until you delete it or cancel, and a saved document is removed when your account is closed."
-    },
-    {
-      "id": "subscriptions",
-      "title": "Subscriptions and billing",
-      "body": "Paid plans are billed monthly or yearly through Waffo and renew at the rate shown when you bought them unless you cancel first. You can cancel anytime and keep access to the end of the paid period. Refunds follow the refunds and cancellation page."
-    },
-    {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the tool for checking work you have a legitimate interest in checking. Do not use scores to accuse a person of misconduct without verifying through other means, and do not attempt to disrupt, overload or reverse-engineer the service."
-    },
-    {
-      "id": "liability",
-      "title": "Liability",
-      "body": "The service is provided as is. To the extent the law allows, the site is not liable for decisions made on the basis of a detector score. If any term here is unenforceable, the rest still stand."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "The checker is provided as is, free of charge, and the owner may change or discontinue it. You may check text you have the right to check; you may not use the site to break any law or another service's terms.",
+      "items": [
+        {
+          "title": "Paid plans",
+          "body": "Subscriptions are sold as described on the pricing page and governed by that page's limits. Refunds and cancellation follow the refund policy."
+        },
+        {
+          "title": "Independence",
+          "body": "AI Detection is an independent site and is not affiliated with, endorsed by or sponsored by Turnitin, Canvas, Originality.ai, Copyleaks or any other tool named in its guides."
+        }
+      ]
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://aidetection.dev/terms/"
+  }
 }

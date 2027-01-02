@@ -1,111 +1,301 @@
 {
-  "title": "ChatGPT Detector — Check ChatGPT-Style Text, Free & No Sign-Up",
-  "description": "Paste text and check it for ChatGPT-style writing right in your browser. Overall percentage plus sentence-level flags, free, no sign-up, text never leaves your device.",
-  "h1": "ChatGPT Detector: Check Text for ChatGPT-Style Writing",
-  "heroText": "Paste your text below and get an overall percentage plus sentence-by-sentence flags for writing habits typical of ChatGPT output. The check runs in your browser — no sign-up, nothing uploaded, and the text never leaves your device.",
+  "title": "ChatGPT Detector — Check Text for ChatGPT Writing | AI Detection",
+  "description": "Paste suspected ChatGPT output and get an overall AI percentage plus each flagged sentence. The check runs on your own device and never uploads your text.",
+  "h1": "ChatGPT Detector: Check Text for ChatGPT Writing",
+  "heroText": "Paste text you suspect came from ChatGPT and this page's checker gives you one overall AI-probability percentage plus every sentence it flags as likely ai generated text. The whole analysis runs in your browser with an on-device classifier: your text is never uploaded to a server. Below the checker you'll find what ChatGPT writing usually looks like, how to read a score, and where this chatgpt detector honestly stops being reliable. If you want the same check without the ChatGPT framing, the [free AI detector](/free-ai-detector/) is the same tool with no preset.",
   "ctas": [
     {
-      "label": "Try the general AI detector",
-      "href": "/free-ai-detector/"
+      "label": "Check My Text for ChatGPT Writing",
+      "href": "/chatgpt-detector/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "detector",
-      "title": "The check runs right here",
-      "body": "This is the same engine as our [free AI detector](/free-ai-detector/), framed for ChatGPT-style text. Paste your text into the box below — a live counter shows your character and word count as you go — then press the run button. In a few seconds you get an overall percentage plus highlighting on the individual sentences that read most like ChatGPT output. There is no sign-up and nothing is uploaded: the analysis happens on your device, so an unfinished draft stays yours.",
+      "id": "how-it-works",
+      "title": "How this chatgpt detector works",
+      "body": "The checker scores your text where you are, not on a server. That changes both what you get and what you can safely paste. The classifier is a small neural network that loads in your browser and reads the passage the way a linguist would: it weighs sentence rhythm, word-choice habits, connective scaffolding and the evenness of the prose, then combines those signals into one number. Because the model runs locally, the check works offline once loaded, works on any device with a modern browser, and imposes no waiting in a queue: results appear in seconds, and nothing you paste is stored, logged or sent anywhere. The same engine scores files — a PDF, DOCX or TXT document is parsed in the browser and its text is checked without the file leaving your machine. What you get back is exactly two things: an overall percentage for the whole text, and a flag on each sentence whose patterns lean machine-like. There is no account, no sign-up and no watermarking of results; the tool is the page."
+    },
+    {
+      "id": "what-chatgpt-writing-looks-like",
+      "title": "What ChatGPT writing looks like",
+      "body": "A chatgpt detector works by weighing patterns, so it helps to know the patterns it weighs. ChatGPT's default prose sits in a narrow band of style, and these are the habits that most often trigger a flag.",
       "items": [
         {
-          "title": "Paste and count",
-          "body": "Drop in any length of text, from a paragraph to a full draft. The counter updates as you type or paste, and the tool handles the whole paste in one run."
+          "title": "Even, predictable sentence length",
+          "body": "Human drafts surge and stall; ChatGPT's output keeps a steady rhythm, with many mid-length sentences of similar structure. A passage where every sentence lands near the same length reads as machine-even to the classifier."
         },
         {
-          "title": "Run and read the result",
-          "body": "One button starts the check. You see an overall percentage for the whole text and, underneath it, each sentence marked so you can see exactly which lines carried the score."
-        }
-      ]
-    },
-    {
-      "id": "what-the-score-means",
-      "title": "What the score means — and what it never means",
-      "body": "The detector reads statistical writing habits that are typical of ChatGPT output. It does not fingerprint ChatGPT model versions, and it cannot tell you who or what wrote a text. It also needs room to read: a passage under about 40 words gives the statistics too little to go on, so scores on short snippets swing widely — check a paragraph or a full draft, not a single line. Treat every score as a second opinion: a starting point for your own judgment, never proof of misconduct.",
-      "items": [
-        {
-          "title": "A probability, not a verdict",
-          "body": "A high percentage means the text carries patterns common in ChatGPT writing. That is worth investigating. It is not a finding about authorship, and no real decision should rest on it alone."
-        }
-      ]
-    },
-    {
-      "id": "what-it-looks-for",
-      "title": "What ChatGPT-style text tends to look like",
-      "body": "GPT-style output has statistical habits that are hard to see while reading but easy to measure. Word choice tends toward the predictable: given the words before it, the next word is often the most likely one. Sentence rhythm tends to stay even, with similar lengths and similar structures following one another. The classifier on this page turns those patterns into numbers — a probability score for the whole text, and a per-sentence flag where the habits concentrate. The general method is the same one described on the [free AI detector](/free-ai-detector/) page; this page simply frames the same check around ChatGPT-style writing.",
-      "items": [
-        {
-          "title": "Predictable word choice",
-          "body": "Phrases that appear where a language model would reach for the safest, most common continuation — smooth, competent, and interchangeable."
+          "title": "Signposting and balanced framing",
+          "body": "\"Firstly… Secondly… In conclusion\", \"It's important to note that\", \"plays a crucial role\" — the model leans on connective scaffolding and hedges both sides of every claim instead of committing to one."
         },
         {
-          "title": "Even sentence rhythm",
-          "body": "Sentence lengths and structures that stay level through a passage, where human writing usually varies more — a short punch after a long build, a fragment where it suits the writer."
+          "title": "Lists where prose would do",
+          "body": "ChatGPT converts almost any question into a tidy bulleted or numbered answer with a bolded lead phrase per item. Heavy, uniform list formatting in a document that should be flowing prose is a strong signal."
+        },
+        {
+          "title": "Generic evidence and vague examples",
+          "body": "Claims are supported by \"studies show\" or \"many experts argue\" without a named source, and examples stay abstract. The model fills space with plausible generality rather than a concrete, checkable fact."
+        },
+        {
+          "title": "Absent personal texture",
+          "body": "Real writing carries false starts, local references, uneven vocabulary and the occasional awkward choice. Text scrubbed of all that texture — clean, complete, and oddly frictionless — scores higher as ai generated text."
         }
       ]
     },
     {
-      "id": "free-and-private",
-      "title": "Free, no account, nothing leaves your device",
-      "body": "The check on this page is free and asks for no account. It runs entirely in your browser — there is no server step where your text could be stored, and after the page has loaded you can switch off your connection and still run a full check. That is the design on purpose: the fastest way to trust a privacy claim is to be able to test it, and you can. If you land here from the [free AI detector](/free-ai-detector/) page, you are already set up — both entries run the same tool, so you can switch between the general framing and this ChatGPT-framed one whenever it suits the question you're asking.",
+      "id": "worked-example",
+      "title": "A worked example you can reproduce",
+      "body": "Run this check yourself: paste the passage into the checker above and compare your result to what it produced when we tested the same passage. Scores can shift slightly as the classifier improves, but the shape of the result should match.",
+      "steps": [
+        {
+          "title": "Paste the suspect passage",
+          "body": "Copy the text you want to judge — say, a 300-word paragraph from a report you suspect was drafted with ChatGPT — and paste it into the checker's text box. There is no account to create and nothing to configure; the page is ready as it loads."
+        },
+        {
+          "title": "Run the check on your device",
+          "body": "Start the analysis. The classifier loads in your browser and scores the text locally: nothing leaves your machine, so a confidential draft, a client document or a student submission can be checked without it ever reaching a server."
+        },
+        {
+          "title": "Read the overall percentage",
+          "body": "The result opens with one number — an overall AI-probability percentage for the whole passage. In our test run, a paragraph copied nearly verbatim from ChatGPT scored high on this number, while a human-written news excerpt scored low. Treat the percentage as a probability, not a verdict: [how the score is built](/) explains what goes into it."
+        },
+        {
+          "title": "Inspect the sentence flags",
+          "body": "Under the overall number, each sentence is marked where the classifier saw machine-like patterns. In the ChatGPT paragraph, the flags clustered on the introduction and the summary sentences — the parts models write most uniformly. In the human excerpt, flags scattered or never appeared."
+        },
+        {
+          "title": "Judge with the flags in hand",
+          "body": "The useful output is not the headline percentage alone but the pattern of sentence flags across the text. A passage with most sentences flagged reads differently from one with two flagged sentences out of twenty. Verify your own result against the actual source before acting on it."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-score",
+      "title": "Reading a ChatGPT score in context",
+      "body": "The overall percentage answers one question: how much of this text looks like ai generated text to a chatgpt detector. It does not answer who wrote it or which tool was used, so read it alongside what the document is.",
       "items": [
         {
-          "title": "Test the privacy claim yourself",
-          "body": "Load this page, disconnect from the network, and run a check. If it still completes, the analysis really did happen on your device — which is the whole point of running it in your browser."
+          "title": "High score, long document",
+          "body": "A 90%+ score across a full report is strong evidence the bulk was machine-drafted, though someone may still have edited it. Long documents give the classifier more to weigh, so the number is more stable there than on a single sentence."
+        },
+        {
+          "title": "High score, short snippet",
+          "body": "A few sentences scored at 85% is much weaker evidence. Short texts offer little signal, and a formulaic email or boilerplate paragraph can trip a high score even when a person wrote it. Check a longer sample from the same source before concluding anything."
+        },
+        {
+          "title": "Mid-range score",
+          "body": "Scores in the middle usually mean mixed input: a human draft pasted through ChatGPT for polish, or machine text a person reworked. This is the most common real-world case and the one where sentence flags matter most, because they show which parts scored as machine work."
+        },
+        {
+          "title": "Low score",
+          "body": "A low overall percentage means the classifier found little machine-like pattern, not that the text is proven human. Heavily edited ChatGPT output, translated text and writing by a very consistent stylist can all land low on a chatgpt detector. Use the score to decide where to look, not to close the question."
         }
       ]
     },
     {
-      "id": "false-positives",
-      "title": "About false positives, honestly",
-      "body": "Human writing can flag as AI. Formulaic academic prose, heavily structured essays, non-native phrasing, even a naturally consistent style — these trip detectors regularly, and this one is no exception. The score is an estimate with error in both directions: some ChatGPT-style text scores low, and some fully human text scores high. If your own draft flags, treat the result as triage: look at the highlighted sentences, see whether they lean on generic phrasing or an even, formulaic rhythm, and rewrite them to be more specific and more distinctly yours. The [students' guide](/ai-detector-for-students/) walks through the full before-you-submit workflow.",
+      "id": "sentence-flags",
+      "title": "How to use the sentence flags",
+      "body": "The per-sentence flags are the part of the result that holds up in a conversation, because they point at places instead of labeling a whole document. They are also where a chatgpt detector is most honest: the patterns are visible, so you can check each one yourself.",
       "items": [
         {
-          "title": "What to do when your own writing flags",
-          "body": "Don't panic and don't ignore it. A flag on sentences you wrote is a prompt to revise those sentences, not evidence against you — the score describes patterns, not authorship."
+          "title": "Look for clusters, not singletons",
+          "body": "One flagged sentence means little; a run of five flagged sentences in a paragraph that otherwise reads mechanically is a finding you can quote. Skim the flags for geography: machine text tends to flag at the opening, transitions and conclusion."
+        },
+        {
+          "title": "Read flagged sentences aloud",
+          "body": "The classifier flags pattern, not truth. Read each flagged sentence and ask whether it says anything a specific person would say. A flagged sentence that is pure scaffolding — \"In today's rapidly evolving landscape…\" — supports the suspicion; a flagged sentence with a personal detail weakens it."
+        },
+        {
+          "title": "Compare flagged against unflagged style",
+          "body": "If the flagged passages differ sharply in tone and rhythm from the unflagged ones, you are probably looking at a mixed draft: part human, part pasted-in machine text. That difference is exactly what an editor needs to see before a review meeting."
         }
       ]
     },
     {
-      "id": "who-its-for",
-      "title": "Where this check fits — and where it must not",
-      "body": "Three uses fit this tool well: a self-check before you submit your own work, a teacher's first-pass triage before reading a stack of submissions closely, and an editor's early screen on incoming copy. One use it must never serve alone: a misconduct case, a grade, or a hiring decision. Any of those carries consequences far beyond what a statistical estimate can support, and the right move is to treat the score as one signal among several — a conversation, other evidence, the person's actual work — never as the deciding fact. If your school routes submissions through Turnitin, our [Turnitin AI detector](/turnitin-ai-detector/) page explains what that institutional score does and does not tell you.",
+      "id": "limits",
+      "title": "Limits of this chatgpt detector",
+      "body": "Every AI detector has failure modes, and pretending otherwise is how false accusations happen. These are this tool's known limits; read them before you act on any score.",
       "items": [
         {
-          "title": "The rule for decisions that matter",
-          "body": "If a decision affects a person's record, grade, or livelihood, this score is the beginning of an inquiry, not its conclusion."
+          "title": "False positives on human writing",
+          "body": "The classifier can flag work a person wrote, especially formal, formulaic or heavily edited prose, and the writing of non-native speakers is disproportionately affected — a pattern documented across detector research. Never treat a score as proof on its own. This is the single most important limit on this page."
+        },
+        {
+          "title": "No model attribution",
+          "body": "The tool reports how machine-like text reads, not which model produced it. Text from ChatGPT, Claude, Gemini or any other assistant scores the same way, and no detector on the market can reliably name the model behind a passage."
+        },
+        {
+          "title": "Editing changes the score",
+          "body": "Light editing of ChatGPT output often leaves the score high; a thorough human rewrite can bring it low. A score reflects the text as pasted, at this moment, not the history of how it was made."
+        },
+        {
+          "title": "Short texts are unreliable",
+          "body": "Below roughly a paragraph of text, the classifier has too little to weigh and percentages swing widely. Check a longer sample from the same source whenever you can."
+        },
+        {
+          "title": "English-first",
+          "body": "The classifier is trained mainly on English. Non-English passages and rough machine translations score less meaningfully, and a low score on them should not be read as confidence."
+        },
+        {
+          "title": "Not an institution's checker",
+          "body": "Schools and universities run their own tools, and their scores can differ from this one on the same text — [Turnitin's AI detector](/turnitin-ai-detector/) works from different signals and its own thresholds. Use this page for your own judgment, not to predict a specific institutional result."
         }
       ]
     },
     {
-      "id": "try-it-yourself",
-      "title": "See it for yourself",
-      "body": "You don't have to take any of this on faith. Paste a short ChatGPT-style sample into the box above and run it, then a plainly human sample, and check that both return an overall score with sentence highlights. Confirm the counter and run button behave on your phone the same as on your desktop, and — after the page has loaded — that the check still completes with your connection off. Every score shown carries the limits note beside it, so the caveats travel with the result. When you're ready, check your own text for ChatGPT-style writing at the top of this page."
+      "id": "chatgpt-detectors-compared",
+      "title": "Paid chatgpt detector tools, for context",
+      "body": "This page's checker is free and private because it runs on your device. Commercial tools add features this site's free tool does not have — accounts, history, plagiarism comparison — and charge subscriptions for them. Their public prices, as published on their own pricing pages on 30 December 2026, give you the comparison in one place.",
+      "table": {
+        "caption": "Published plans of two widely used detectors, as shown on each vendor's pricing page on 30 December 2026",
+        "columns": [
+          "Tool",
+          "Free use",
+          "Cheapest paid plan",
+          "What the paid plan adds"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Originality.ai",
+              "Free tier, no subscription: 10K words one-time (100 credits, 1 credit = 100 words)",
+              "All-in-One plan, monthly or annual (save up to 23%)",
+              "AI checker plus plagiarism, grammar, readability and fact-checking, with sentence-level precision and writing reports"
+            ],
+            "status": "working",
+            "recordKey": "originality-pricing",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://originality.ai/pricing"
+          },
+          {
+            "cells": [
+              "Copyleaks",
+              "Limited free scans (credit-gated)",
+              "Personal, $13.99/month ($167.88 billed annually); annual saves up to 25%",
+              "1,200 unified credits (about 300,000 words or 1,200 images), AI detection in 30+ languages, plagiarism in 100+ languages, browser extension, saved scans"
+            ],
+            "status": "working",
+            "recordKey": "copyleaks-pricing",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://copyleaks.com/pricing"
+          },
+          {
+            "cells": [
+              "AI Detection (this site)",
+              "Free paste-and-check with no stated cap, no account, nothing uploaded",
+              "Pro: $9.95/month or $99/year — 50 report exports a month, 10 files per batch scan, 90-day history",
+              "Teams: $19.95/month or $199/year — 300 exports, 50 files per batch, 365-day history, 5 seats"
+            ],
+            "status": "working",
+            "recordKey": "aidetection-pricing",
+            "evidenceRefs": [
+              "ev_052"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://aidetection.dev/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
+    },
+    {
+      "id": "choosing-a-chatgpt-detector",
+      "title": "Choosing between a free and a paid chatgpt detector",
+      "body": "A free chatgpt detector that runs in your browser covers the common case: judge one passage, quickly and privately. Paid tools earn their price when you need records you can keep and show.",
+      "items": [
+        {
+          "title": "You check occasionally",
+          "body": "A free chatgpt detector is the right tool when the job is a single judgment: is this passage machine-written, and which sentences? No account, no cost, nothing stored — and the result is as detailed as the paid tools' core score."
+        },
+        {
+          "title": "You need a record",
+          "body": "If the result must be shown later — to a teacher, an editor or a client — a chatgpt detector that saves scans and exports a dated report is worth paying for. That is what this site's Pro and Teams plans add on top of the free check."
+        },
+        {
+          "title": "You also need plagiarism checking",
+          "body": "A chatgpt detector answers how the text was written, not where it came from. If you need both questions answered in one pass, the commercial tools in the table above bundle plagiarism search with AI scoring — that bundle is what their subscriptions sell."
+        }
+      ]
+    },
+    {
+      "id": "when-a-chatgpt-check-matters",
+      "title": "When to run a chatgpt detector",
+      "body": "The same score means different things depending on what is at stake. Match how you act to the situation, and never let a percentage be the only evidence in a decision about a person.",
+      "items": [
+        {
+          "title": "Before you submit your own work",
+          "body": "If you drafted with ChatGPT's help and want to know how the text reads to a detector, check it first. Heavily AI-assisted text flags strongly even after editing; the earlier you know, the more time you have to rewrite in your own voice. Students should read the guidance on [checking work before submission](/ai-detector-for-students/)."
+        },
+        {
+          "title": "Reviewing incoming work",
+          "body": "For teachers and editors, a high score with clustered flags is grounds for a closer look, not for a penalty on its own. OpenAI's own consumer detector was withdrawn for low accuracy — a widely cited caution that applies to every detector, recorded in the [overview of AI content detection](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection). Academic libraries make the same point to students, as in [SUNY Erie's AI detector primer](https://libguides.ecc.edu/c.php?g=1324787&p=9750991)."
+        },
+        {
+          "title": "Vetting content you paid for",
+          "body": "If you commissioned writing and the contract says human-written, a chatgpt detector score plus flagged sentences gives you something concrete to raise with the writer. Ask about the flagged passages directly; a writer who drafted honestly can usually explain every one."
+        },
+        {
+          "title": "Checking text before publishing",
+          "body": "Some publishers and clients screen for machine-written copy. Running your own draft through the checker before delivery tells you what their screen will likely see, and the sentence flags show which paragraphs to rewrite first."
+        }
+      ]
+    },
+    {
+      "id": "check-your-text",
+      "title": "Check your text now",
+      "body": "The checker at the top of this page is live: paste a passage, get a percentage and its sentence flags, and keep the text entirely on your device."
     }
   ],
   "faq": [
     {
-      "question": "Is a ChatGPT detector accurate?",
-      "answer": "No detector is perfectly accurate, and this page claims no accuracy percentage. The score is a statistical estimate with error in both directions: human writing can flag as AI and AI-style writing can pass. Treat the result as a second opinion to investigate — triage, not proof."
+      "question": "Is my text uploaded anywhere when I check it?",
+      "answer": "No. The classifier runs on your device inside the browser, so the text you paste never reaches a server. That is why the tool is safe for confidential drafts, client work and student submissions — the document stays with you, and closing the page erases the check."
     },
     {
-      "question": "Can it tell which model or version wrote the text?",
-      "answer": "No. The detector reads writing habits typical of ChatGPT output — predictable word choice, even sentence rhythm. It does not fingerprint model versions and cannot identify which tool or person produced a text."
+      "question": "Can a chatgpt detector say for certain who wrote a text?",
+      "answer": "No, and none can. A score is a probability that text matches machine-writing patterns. Editing, translation, non-native but disciplined writing and plain formulaic prose all distort results. Treat a high score as a reason to look closer, and combine it with drafts, version history or a direct conversation before any conclusion about a person."
     },
     {
-      "question": "Why did my own writing get flagged?",
-      "answer": "Detectors flag patterns, and human writing produces those patterns too — formulaic phrasing, heavily structured prose, or a naturally consistent rhythm can all score high. Look at the flagged sentences and rewrite them to be more specific and more distinctly yours; the flag is a revision prompt, not evidence about authorship."
+      "question": "Does edited ChatGPT text still get flagged?",
+      "answer": "Often yes. Light edits — swapping a few words or reordering sentences — leave the underlying sentence rhythm intact, so the classifier still flags the passage. A thorough rewrite in your own voice changes the patterns and usually lowers the score, which is why the sentence flags matter: they show exactly which passages still read as machine-written."
     },
     {
-      "question": "Does it work without an account, and where does my text go?",
-      "answer": "No account is needed, and your text goes nowhere — the check runs entirely in your browser, so it never leaves your device. After the page loads you can even disconnect from the internet and the check still runs, which is how you can verify the local processing yourself."
+      "question": "Can this tool detect text from ChatGPT specifically, other tools, or both?",
+      "answer": "Both. The classifier is trained to recognise machine-writing patterns in general, and ChatGPT's output sits squarely inside them. It also scores text from other assistants and mixed human-AI drafts. It does not identify which model produced a text — no detector reliably does — and it reports probability, not attribution."
+    },
+    {
+      "question": "What file types can I check here?",
+      "answer": "Paste text directly, or upload a PDF, DOCX or TXT file: the page extracts the text from the file in your browser and scores it the same way, so the file itself never leaves your device. For a walkthrough of the file path, see the [PDF and DOCX checker](/ai-detector-for-pdf-docx/)."
+    },
+    {
+      "question": "How is this free when competitors charge subscriptions?",
+      "answer": "Because the analysis runs on your device, it costs nothing per check, so the paste-and-check core stays free with no account. The paid plans fund extras that need an account: saved history, batch file scans and report exports, from $9.95/month on the [pricing page](/pricing/). Commercial tools charge more largely because their analysis runs on their servers."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Detection — ChatGPT Detector",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://aidetection.dev/chatgpt-detector/",
+    "description": "Free ChatGPT detector that scores pasted text on your device with an overall AI-probability percentage and per-sentence flags, without uploading the text.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detection",
+      "url": "https://aidetection.dev/"
+    }
+  }
 }

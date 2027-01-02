@@ -1,47 +1,43 @@
 {
-  "title": "Contact AI Detection: Send a Message | AI Detection",
-  "description": "Write to AI Detection about a result that looks wrong, a billing question, a privacy request or a missing feature. The owner reads every message from the form.",
+  "title": "Contact the AI Detection Team",
+  "description": "Write to the owner of AI Detection about a wrong result, a missing feature, a billing question or your privacy. Tell us the input you used and what you expected.",
   "h1": "Contact AI Detection",
-  "heroText": "The message form below goes straight to the site's owner, an independent operator who reads every message. Tell the site what you need and include the details listed for your kind of message so it can be acted on.",
+  "heroText": "The message form below reaches the site's owner directly. Say what you were checking and what went wrong or what you need, and you will get a reply.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "One kind of message at a time, with what helps most in each.",
+      "body": "Anything about the checker, a paid plan or your data. To make a message answerable, include the details below.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Paste the text you checked, the overall score you got, and what you expected. A specific example can actually be investigated; a general complaint cannot."
-        },
-        {
-          "title": "A billing or plan question",
-          "body": "Name the plan, the date of the charge and the amount. Payments run through Waffo, so include the email address on the payment if it differs from your account."
-        },
-        {
-          "title": "A privacy or deletion request",
-          "body": "Say what data you are asking about (saved documents, account details or a contact message), and the site will confirm what exists and delete what you ask."
+          "body": "Paste the exact text you checked, the score you got, and the result you expected and why."
         },
         {
           "title": "A missing feature",
-          "body": "Describe the job you could not finish. Feature requests from real tasks shape what gets built next."
+          "body": "Name the file type, language or task the tool did not cover."
+        },
+        {
+          "title": "Billing or a plan question",
+          "body": "Include the email address you paid with and roughly when."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and the address the account is under."
         }
       ]
     },
     {
-      "id": "what-the-site-cannot-help-with",
-      "title": "What the site cannot help with",
-      "body": "The checker produces an estimate, and that bounds what anyone here can honestly do.",
-      "items": [
-        {
-          "title": "Judging a misconduct case",
-          "body": "The site cannot decide whether a student or colleague wrote a text, write letters for an academic-integrity process, or certify that any score proves anything."
-        },
-        {
-          "title": "Guaranteeing a score",
-          "body": "No detector can promise an outcome in advance, so requests to certify a document before submission get the same honest answer: run the check and read the limits."
-        }
-      ]
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "The site publishes probability estimates. It cannot adjudicate a plagiarism or academic-misconduct case, confirm who wrote a specific document, or overturn a decision a school or employer made. For those, speak to the institution that raised the case."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact AI Detection",
+    "url": "https://aidetection.dev/contact/"
+  }
 }

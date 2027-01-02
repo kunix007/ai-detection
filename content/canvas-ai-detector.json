@@ -1,80 +1,271 @@
 {
-  "title": "Does Canvas Detect AI? Check Your Draft Before You Submit",
-  "description": "Canvas doesn't check for AI itself — schools add plugins like Turnitin. Learn what it means for your submission, then self-check your draft in your browser.",
-  "h1": "Does Canvas Detect AI? What It Checks, and How to Self-Check First",
-  "heroText": "No — Canvas, the learning platform itself, has no built-in AI detection. What happens after you submit depends on what your school has plugged into it, most often Turnitin, and verified against Instructure's own documentation and each cited vendor's Canvas integration notes. That means the score a teacher sees is the first one attached to your work — unless you check it yourself first. The detector below runs in your browser: paste your draft, get an overall percentage with sentence-level flags, no sign-up, and the text never leaves your device.",
-  "ctas": [],
+  "title": "Canvas AI Detector: What It Reports and What It Misses | AI Detection",
+  "description": "How Canvas reports AI writing through Turnitin, who sees the percentage, what highlighted sentences mean, and why scores are wrong often enough to check twice.",
+  "h1": "Canvas AI Detector: what instructors see, and what it misses",
+  "heroText": "Canvas itself does not run its own AI check. When your school has Turnitin enabled in Canvas, each submission to an assignment gets a similarity report, and inside it Turnitin adds an AI writing indicator: one percentage estimating how much of the text was AI-generated, with the sentences it based that estimate on highlighted. Only the instructor sees it by default. This page walks through what the report shows, how the score is produced, and — more important than the number itself — how often it is wrong, because independent research puts every detector tested, Turnitin included, below 80% accuracy [Weber-Wulff et al., 2023](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection).",
+  "ctas": [
+    {
+      "label": "Check my text before I submit",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How Turnitin's detector works",
+      "href": "/turnitin-ai-detector/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "what-canvas-actually-checks",
-      "title": "Canvas itself has no AI detection",
-      "body": "Canvas is an assignment box, a speed control and a gradebook. None of those parts score text. The platform collects your submission, timestamps it and hands it to your teacher — it does not judge how the words were written. A result from any canvas ai checker only appears if your school has installed a third-party detection tool on top of Canvas, and those integrations are exactly that: optional add-ons chosen course by course. Policies vary by school and by course, so the only reliable way to know what yours uses is your syllabus or a direct question to your instructor."
+      "id": "direct-answer",
+      "title": "What Canvas actually reports",
+      "body": "If you are looking at a Canvas assignment and wondering what that AI percentage means, here is the short answer, then the details.\n\nThe score lives inside Turnitin's similarity report, not on Canvas's own screens. Canvas passes the submission to Turnitin; Turnitin returns two things: a similarity percentage (matched text from other sources) and, when AI writing detection is switched on for the account, an AI writing indicator. The AI indicator is a percentage of the submission the model estimates was AI-generated, and below it the specific sentences that drove the estimate are highlighted. In a standard setup the instructor opens SpeedGrader or the assignment's submission detail and sees both numbers; the student sees only what the instructor chooses to expose, which in most configurations is the similarity score, not the AI percentage.\n\nThat structure matters. The AI figure is not a verdict Canvas reached. It is one vendor's estimate, produced by a statistical model, delivered inside a report the instructor has to open and interpret. The vendor itself describes its false positive rate as under 1% and a false negative rate around 15% [Turnitin claims, via Wikipedia's summary](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection); independent testing has not reproduced that accuracy. A 2023 study of 14 detectors, Turnitin among them, found none reached 80% accuracy and only five exceeded 70% [Weber-Wulff et al.](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection). So the honest reading of a Canvas AI score is: this is Turnitin's model's opinion about this text on this day, expressed as a confident-looking number.\n\nThree consequences follow, and the rest of this page works through each. First, a Canvas AI detector score appears only where the school has licensed and enabled Turnitin's AI writing detection — many courses never produce one at all. Second, the number follows the text, not the author: paste the same essay twice and the estimate can move, because the classifier reads patterns, not authorship. Third, since no detector tested reached 80% accuracy, both a high and a low score carry real uncertainty, which is why some universities stopped using the feature rather than act on it."
     },
     {
-      "id": "what-schools-install",
-      "title": "What schools commonly install alongside Canvas",
-      "body": "When AI flagging shows up in Canvas, it almost always arrives through an integration. Turnitin is the most common, and it powers much of the AI flagging teachers see inside Canvas submissions; other schools pair Canvas with plugins in the GPTZero style. Each of these tools has its own score, its own thresholds and its own documented limitations. If your course uses Turnitin specifically, the page on [Turnitin's AI detector](/turnitin-ai-detector/) explains how that score is produced and why it cannot be self-checked before submission — which is precisely why a browser-side check before you submit is worth the two minutes."
-    },
-    {
-      "id": "what-teachers-see",
-      "title": "What your teacher actually sees",
-      "body": "In Canvas's grading interface, SpeedGrader, an installed detector shows up as an indicator or a percentage attached to your submission — a single number the teacher reads at a glance, not a per-sentence breakdown they can interrogate. The vendor reports behind that number are written for instructors making a judgment, grounded in the same documented limitations every detector carries. In practice this means the first detailed look your writing gets may be your own: a sentence-level check before submission tells you where a score would come from, before anyone else forms one."
-    },
-    {
-      "id": "canvas-ai-check",
-      "title": "Self-check your draft before you submit",
-      "body": "The detector embedded here is this site's own free AI detector, preset for a pre-submission pass on a Canvas assignment. Paste your draft into the box below — it stays visible and usable on a phone screen and on desktop — and run the check. You get an overall AI-probability percentage plus each sentence the model flags, with no sign-up in front of it, no character cap, and the text never leaving your device: the analysis runs entirely in your browser. It is the same tool as the [free AI detector](/free-ai-detector/) on the home page, and if you check drafts regularly across a term, the page for the [AI detector for students](/ai-detector-for-students/) covers the pre-submission routine in more depth. One short hint before you start: paste the finished draft as it will be submitted, so the score describes the text your teacher will actually receive.",
-      "items": [
+      "id": "how-it-works",
+      "title": "How the score is produced, step by step",
+      "body": "The path from your submission to the instructor's screen has four stages, and each one is a place where information is added or held back.\n\nNothing about the AI indicator is computed inside Canvas. The Canvas AI detector is, in reality, Turnitin operating behind the LMS; Canvas is the delivery mechanism, Turnitin is the analysis. That is why the same submission can be treated differently in two courses — if one instructor's Turnitin integration has AI writing detection enabled and the other's does not, one submission gets the indicator and the other never does.",
+      "steps": [
         {
-          "title": "Paste the draft",
-          "body": "Drop your finished text into the box, straight from your document."
+          "title": "1. You submit to the assignment",
+          "body": "You upload a file or paste text into a Canvas assignment that has Turnitin's plagiarism toolkit connected. Canvas stores the submission and forwards it to Turnitin over the integration. If the assignment does not use Turnitin, none of what follows happens: there is no AI score anywhere in the process."
         },
         {
-          "title": "Run the check",
-          "body": "The model runs in your browser; nothing is uploaded to a server."
+          "title": "2. Turnitin builds the similarity report",
+          "body": "Turnitin compares the text against its index of web pages, publications and past student papers and returns a similarity percentage. This is the older, familiar part of the report, and it is separate from AI detection: a high similarity score says nothing about AI, and an AI percentage says nothing about copied sources."
         },
         {
-          "title": "Read the results",
-          "body": "One overall percentage, plus the individual sentences that carried it."
+          "title": "3. The AI writing indicator is added",
+          "body": "On accounts where AI detection is enabled, Turnitin's classifier also estimates what share of the prose was AI-generated. It reports one overall percentage and highlights the sentence-level segments behind it. The model works from statistical patterns of AI writing — the indicator needs a minimum amount of prose to say anything at all, so very short submissions may return no estimate rather than a low one."
+        },
+        {
+          "title": "4. The instructor sees it; you may not",
+          "body": "The completed report lands back in Canvas's grading view — the moment the Canvas AI detector output reaches your instructor. Whether you can see the AI percentage as a student is set by the instructor and the institution's Turnitin settings — the common default shows students the similarity score but hides the AI indicator until the instructor decides to discuss it. If you cannot see an AI number in your submission view, that does not mean no score exists."
         }
       ]
     },
     {
-      "id": "read-the-score-sentence-by-sentence",
-      "title": "Read the score sentence by sentence, not just the overall percentage",
-      "body": "An overall percentage can hide more than it shows: a draft can score moderate overall because one flagged passage is pulling the number up, or read high because a single stylistic habit repeats across many sentences. The sentence-level flags are where the useful work happens — they name the exact passages worth rewriting before anyone else sees the draft, and they let you tell the difference between a draft with a problem and a draft with one weak paragraph. Keep this in mind as you read your result: a score from this detector is a second opinion, not a verdict. It estimates how much your text resembles patterns common in AI writing; it cannot determine who wrote it, and no single number should settle a judgment about your work."
+      "id": "limits",
+      "title": "Where the score goes wrong",
+      "body": "Every number in this section comes from published testing or documented institutional decisions, because the failure modes of AI detection are better studied than its successes.\n\nThe pattern across the research is consistent: detectors, including the one behind the Canvas AI detector indicator, are measurably inaccurate in both directions, and their errors fall hardest on identifiable groups of human writers. If your Canvas report shows a high AI percentage on writing you did yourself, that outcome is common enough that universities have disabled the feature entirely rather than adjudicate it.",
+      "items": [
+        {
+          "title": "False positives are documented at scale",
+          "body": "Turnitin states its false positive rate is under 1%; the Washington Post's 2023 test of the tool produced roughly 50% on its (small) sample; a study of seven detectors found an average false positive rate of 61.3% for writing by non-native English speakers [all documented here](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection). Common Sense Media reported a 20% false positive rate for Black students in September 2024."
+        },
+        {
+          "title": "Universities turned it off",
+          "body": "Cambridge and other Russell Group universities opted out of Turnitin's AI tool in April 2023, UT Austin followed within six months, and Vanderbilt disabled it in August 2023 after finding roughly 750 potentially falsely flagged papers among 75,000 submissions in its first months of use."
+        },
+        {
+          "title": "The model misses AI text too",
+          "body": "Detection fails in the other direction as well: Turnitin itself states about a 15% false negative rate, meaning roughly one submission in seven that is substantially AI-written gets no flag. The 2023 Weber-Wulff study also found that paraphrasing AI text degrades detector accuracy further."
+        },
+        {
+          "title": "Short and heavily edited text is least reliable",
+          "body": "The indicator estimates statistical patterns across a passage, so it needs enough prose to work with, and text that mixes human editing with AI drafting — the most common real workflow — is exactly the mixed case classifiers handle worst. A moderate percentage on a rewritten draft is closer to noise than to a finding."
+        },
+        {
+          "title": "Bias toward saying \"human\"",
+          "body": "The same 14-detector study found a systematic lean toward classifying text as human rather than AI. Practical consequence: a low score is weaker evidence than it looks, and a high score on genuinely human writing deserves a second look before any accusation."
+        },
+        {
+          "title": "What a Canvas AI detector score cannot establish",
+          "body": "No percentage distinguishes a student who drafted with AI help and edited heavily from one who wrote every word in the same even style. The score says the text resembles AI patterns; who produced it, with what tools, in how many sittings, is exactly the information the model does not have."
+        }
+      ]
     },
     {
-      "id": "if-your-writing-gets-flagged",
-      "title": "If your writing gets flagged wrongly",
-      "body": "Detectors flag honest work — carefully structured academic prose and writing by non-native English speakers are disproportionately mislabelled, which is why a flag should start a conversation, never end one. If it happens to you, the strongest response is evidence of how the text was written, and you likely already have it: quote your sources, keep your drafts and version history (Google Docs, Word, and Canvas's own submission records all keep this automatically), and never treat one detector score as the verdict on your integrity. The page on [AI detection false positives](/ai-detector-for-students/) goes deeper into why false flags happen and how to respond to one."
+      "id": "what-you-see",
+      "title": "Canvas report vs the research, side by side",
+      "body": "The table sets what a Canvas AI detector report shows against what independent testing found, row by row.",
+      "table": {
+        "caption": "What Canvas's AI writing indicator shows and how it holds up",
+        "columns": [
+          "What the report gives",
+          "What the evidence says",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One overall AI percentage per submission",
+              "Weber-Wulff 2023: none of 14 detectors (Turnitin included) reached 80% accuracy",
+              "unconfirmed for Canvas specifically; documented for Turnitin"
+            ],
+            "recordKey": "canvas-overall-percentage",
+            "evidenceRefs": [
+              "ev_062"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection"
+          },
+          {
+            "cells": [
+              "Highlighted sentences behind the score",
+              "Sentence flags are the model's own segments, not proof; bias toward classifying text as human documented in the same study",
+              "unconfirmed"
+            ],
+            "recordKey": "canvas-sentence-flags",
+            "evidenceRefs": [
+              "ev_062"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection"
+          },
+          {
+            "cells": [
+              "Turnitin-stated error rates (<1% false positive, ~15% false negative)",
+              "Washington Post test found ~50% false positives on a small sample; non-native writers averaged 61.3% across seven detectors",
+              "unconfirmed"
+            ],
+            "recordKey": "canvas-error-rates",
+            "evidenceRefs": [
+              "ev_063"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection"
+          },
+          {
+            "cells": [
+              "Institutional confidence in the feature",
+              "Cambridge, UT Austin and Vanderbilt disabled or opted out in 2023; Vanderbilt cited ~750 possibly falsely flagged papers of 75,000",
+              "working"
+            ],
+            "recordKey": "canvas-optouts",
+            "evidenceRefs": [
+              "ev_063"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
     },
     {
-      "id": "run-your-check",
-      "title": "Run your check before you submit",
-      "body": "The detector is on this page, set for exactly this job. Paste your draft into the box above, read the flags sentence by sentence, and revise anything that deserves it — then submit the version you can defend."
+      "id": "if-you-are-flagged",
+      "title": "If your submission gets a high score",
+      "body": "A high Canvas AI detector score is the start of a conversation, not the end of one — and the institutions above give you the strongest argument for why.\n\nWhat actually helps is evidence the detector cannot see: your drafting history in Google Docs or Word, your notes and outline, the timestamps of your revisions. Instructors and conduct boards weigh process evidence far more heavily than a percentage, precisely because the percentage's error rate is public. Ask which parts were flagged, compare them against your drafts, and bring both to the meeting. If you are still writing and want a private reading of how your draft looks to a classifier before anyone else sees it, the [free AI detector](/free-ai-detector/) on this site scores pasted text and [runs in your browser](/), on your device, with nothing uploaded — useful as a smoke test, though it is a different model with its own error rate, not a preview of Turnitin's exact number."
+    },
+    {
+      "id": "limits-check",
+      "title": "Before you submit",
+      "body": "Use the checks the report will never run. The Canvas AI detector reads patterns in finished prose; these steps build the evidence it cannot see.",
+      "steps": [
+        {
+          "title": "Read your own draft aloud",
+          "body": "Uniform rhythm and repeated sentence shapes are what classifiers key on. Passages you wrote in one sitting without revision are the ones most often mistaken for AI — and the easiest to fix with a rewrite."
+        },
+        {
+          "title": "Keep your process",
+          "body": "Version history, notes and early drafts are the evidence that settles a dispute. Write where the history is saved automatically, and export a copy before you submit."
+        },
+        {
+          "title": "Run a private check",
+          "body": "Paste the finished draft into the checker on [the home page](/) for a sentence-level reading on your own device, or use the [essay-focused checker](/ai-detector-for-essays/) for longer drafts. Treat a low score as weak reassurance and a high score on your own writing as a prompt to revise, since every classifier, this one included, is imperfect."
+        },
+        {
+          "title": "Know your institution's policy",
+          "body": "Whether Canvas shows you the AI indicator, and what happens after a flag, is set locally. If the policy is unclear, ask the instructor what the number is used for before the deadline, not after a flag."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: reading one report",
+      "body": "Numbers become clearer with a concrete case. Here is a fictional but realistic walkthrough of a Canvas AI detector report, showing how to read each part and what to check next.\n\nImagine a 1,200-word history essay submitted to a Canvas assignment with Turnitin enabled. The instructor opens the grading view and sees two figures. The similarity score is 4% — a few matched phrases from common historical phrasing, nothing concerning. Below it sits the AI writing indicator: 63%. The highlighted panel underneath shows 11 sentences the model associates with AI writing, concentrated in the introduction and conclusion.\n\nHow should the instructor read this? The 4% similarity is essentially noise: quoted primary sources routinely produce small matches. The 63% deserves attention, but not a conclusion. The flagged sentences are worth reading individually — if they are the essay's general framing statements, that pattern also appears in fully human writing, because introductions are formulaic by design. If the flagged sentences include specific cited details, the flag is weaker still, since detectors handle fact-dense passages poorly. The right next step is the same in every case: ask for process evidence — notes, drafts, version history — before treating the percentage as a finding.\n\nHow should the student read it? If the essay was written by hand and scored high, this is the documented false-positive problem, not proof of cheating; bring drafts to the conversation. If parts of the essay were AI-assisted, the mixed drafting behind a moderate score is exactly the case classifiers handle worst, so the number says little about how much was machine-written. Either way, checking a draft privately before submission — with a tool that scores the text on the writer's own device, like the [free AI detector](/free-ai-detector/) on this site — gives both sides a reading no one else has seen, at no cost and with no account."
     }
   ],
   "faq": [
     {
-      "question": "Does Canvas detect AI?",
-      "answer": "Not on its own. Canvas has no built-in AI detection; any AI score attached to a submission comes from a third-party tool your school has integrated with it."
+      "question": "Can students see the AI percentage in Canvas?",
+      "answer": "Usually not by default. Turnitin's AI writing indicator is an instructor-facing figure inside the similarity report; whether a student's submission view shows it depends on the institution's Turnitin settings and the instructor's choice. Many schools show students the similarity score but withhold the AI indicator until a teacher raises it. If your view shows no AI number, a score can still exist."
     },
     {
-      "question": "What AI checker does Canvas use?",
-      "answer": "It depends on your school's integration — there is no single tool. Turnitin is the most common, and some schools use GPTZero-style plugins instead. Your syllabus or instructor can tell you which applies to your course."
+      "question": "Can the Canvas AI score be wrong?",
+      "answer": "Yes, in both directions. A 2023 evaluation of 14 detectors including Turnitin found none above 80% accuracy. Turnitin states under 1% false positives and about 15% false negatives, but the Washington Post measured roughly 50% false positives on a small sample, and seven detectors averaged 61.3% false positives on non-native English speakers' writing. A high percentage is grounds for a conversation, not a conclusion."
     },
     {
-      "question": "Can students see the AI score?",
-      "answer": "Generally no. Detection results surface in the instructor-facing grading interface, so the first time most students encounter the score is in a conversation with their teacher — one more reason to run your own check first."
+      "question": "Why was my fully human writing flagged as AI?",
+      "answer": "Certain human writing statistically resembles AI output: formal, even, unrevised prose, and especially writing by non-native English speakers and neurodivergent writers, who are disproportionately false-flagged. If you were flagged, your drafting history — notes, outlines, version timestamps — is stronger evidence than arguing about the percentage."
     },
     {
-      "question": "Does Canvas check for AI without a plugin?",
-      "answer": "No. Without an installed integration, Canvas records and delivers your submission but performs no AI analysis on it."
+      "question": "Does every Canvas course run the AI detector?",
+      "answer": "No. It appears only where the institution licenses Turnitin, connects it to Canvas, and enables AI writing detection. An instructor whose assignments do not use Turnitin has no AI score at all. That is also why the same essay can face the indicator in one course and never in another."
     },
     {
-      "question": "How can I check my draft before submitting it in Canvas?",
-      "answer": "Paste it into the detector at the top of this page. The check runs in your browser, needs no sign-up, and gives you an overall percentage with sentence-level flags — the same details a third-party score would react to, in your hands first."
+      "question": "How is this site's checker different from the Canvas AI detector?",
+      "answer": "Different models, different purpose, different privacy. Canvas sends each submission to Turnitin, an external service, and hands the result to your instructor. This site's tool scores pasted text on your own device: nothing is uploaded, you see the percentage and flagged sentences yourself, and it is free with no sign-up. Use it to review a draft privately — not to predict Turnitin's exact number."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Canvas AI Detector: What It Reports and What It Misses",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Detection",
+          "url": "https://aidetection.dev/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Detection",
+          "url": "https://aidetection.dev/"
+        },
+        "mainEntityOfPage": "https://aidetection.dev/canvas-ai-detector/",
+        "about": {
+          "@type": "Thing",
+          "name": "Canvas AI detector"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can students see the AI percentage in Canvas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually not by default. Turnitin's AI writing indicator is an instructor-facing figure inside the similarity report; whether a student's submission view shows it depends on the institution's Turnitin settings and the instructor's choice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the Canvas AI score be wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in both directions. A 2023 evaluation of 14 detectors including Turnitin found none above 80% accuracy, and documented false positive rates range from Turnitin's stated under 1% to about 50% in a Washington Post test."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why was my fully human writing flagged as AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Formal, even, unrevised prose statistically resembles AI output, and non-native English speakers and neurodivergent writers are disproportionately false-flagged. Drafting history is stronger evidence than the percentage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does every Canvas course run the AI detector?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It appears only where the institution licenses Turnitin, connects it to Canvas, and enables AI writing detection. Assignments that do not use Turnitin have no AI score at all."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this site's checker different from what Canvas uses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Canvas delivers Turnitin's server-side verdict to your instructor. This site's tool runs an on-device classifier in your own browser: your text never leaves your computer, you see the results yourself, and it is free with no sign-up."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

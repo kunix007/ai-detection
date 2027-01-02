@@ -1,64 +1,144 @@
 {
-  "title": "AI Detection Refunds and Cancellation",
-  "description": "How to cancel an AI Detection plan, what cancelling stops, and how to ask for a refund through the contact form with the details we need.",
-  "h1": "Refunds and Cancellation",
-  "heroText": "",
+  "title": "Refund & Cancellation Policy | AI Detection",
+  "description": "How to cancel an AI Detection plan, when access ends, and how to request a refund through our contact form.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "This page explains how to cancel a paid AI Detection plan, when your access ends, and when a payment can be refunded. It sits under the Terms of Use and covers Pro, Pro yearly, Teams and Teams yearly.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancel-anytime",
-      "title": "Cancel anytime",
-      "body": "Both paid plans, Pro and Studio, are month-to-month or year-to-year with no contract. Cancelling stops the next charge; your plan stays active until the period you already paid for ends. Plan details and prices are on the [pricing page](/pricing/).",
+      "id": "cancelling-a-plan",
+      "title": "Cancelling a plan",
+      "body": "Every paid plan is a subscription you can cancel yourself, at any time, from your account settings. Cancelling stops the next charge.",
       "items": [
         {
-          "title": "How to cancel",
-          "body": "Cancel in your account settings. If that fails for any reason, write through the [contact form](/contact/) with the email on the account and we will cancel it for you."
+          "title": "Access runs to the end of the period",
+          "body": "After you cancel, the plan keeps working until the paid month or year you already covered runs out. No partial-period refund is issued for the remaining days of a period you chose to end early."
         },
         {
-          "title": "What you keep",
-          "body": "Cancelled plans keep their features to the end of the paid period, including saved documents and PDF export downloads within the plan limits."
+          "title": "Monthly and yearly work the same",
+          "body": "The same rule covers Pro and Teams, billed monthly, and their yearly versions. A yearly plan is one charge for twelve months; cancelling during that year ends the plan at the year's end, not at the month's."
         }
       ]
     },
     {
-      "id": "asking-for-refund",
-      "title": "Asking for a refund",
-      "body": "We review every refund request honestly. Write through the contact form and include the email on the account, the plan name, and the date and amount of the charge, so we can find the payment.",
+      "id": "when-we-issue-a-refund",
+      "title": "When we issue a refund",
+      "body": "Cancelling alone does not bring money back. A payment is refunded when it should not have been taken or when the plan clearly did not deliver what it describes.",
       "items": [
         {
-          "title": "The first-month offer",
-          "body": "The Pro plan opens at $1 for your first month, new customers only, then $9.95 a month, cancel anytime. If a first-month charge went through at the full price by mistake, tell us and we will refund the difference."
+          "title": "Charged in error",
+          "body": "A duplicate charge, a charge after you had already cancelled, or a charge you did not authorise is refunded in full. Tell us within 30 days of the charge."
         },
         {
-          "title": "Duplicate or wrong charges",
-          "body": "A charge you did not expect, a duplicate, or a renewal after you cancelled is refunded once we can match it to your account."
+          "title": "Plan not as described",
+          "body": "If a paid feature or limit does not match what the pricing page states, request a refund within 30 days of the charge. We refund in full for the first such period; later periods are refunded for the unused days."
+        },
+        {
+          "title": "What is not refundable",
+          "body": "Periods you used as intended and chose to cancel early are not refunded. Scan history kept past a plan's history window after cancellation is not a refundable feature."
+        }
+      ],
+      "table": {
+        "caption": "How refund requests are handled",
+        "columns": [
+          "Situation",
+          "What happens",
+          "Deadline"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Duplicate or unauthorised charge",
+              "Full refund",
+              "Within 30 days of the charge"
+            ],
+            "status": "working",
+            "recordKey": "refund-unauthorised-charge",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Paid feature not as described",
+              "Full refund for the first period, pro-rata after",
+              "Within 30 days of the charge"
+            ],
+            "status": "working",
+            "recordKey": "refund-not-as-described",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Cancelled early, period already used",
+              "No refund",
+              "Not applicable"
+            ],
+            "status": "working",
+            "recordKey": "refund-early-cancel",
+            "observedAt": "2026-12-30"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write to us through the form on our contact page. Include the email address on the account, the date and amount of the charge, and what went wrong. For a scan result that looks wrong, add the text you checked and the score you expected. We reply to every request.",
+      "items": [
+        {
+          "title": "Who handles it",
+          "body": "Refund requests are read and decided by the site's owner, not an automated queue. Decisions are made within a few working days; the payment provider's own processing time applies after that."
         }
       ]
     },
     {
-      "id": "what-we-cannot-do",
-      "title": "What a refund cannot cover",
-      "body": "A refund is not a way to reverse a detection result. No detector is beyond error: scores can misjudge text in either direction, and a second opinion from another tool or a human reader is the right step when a result matters, not a chargeback.",
+      "id": "how-this-compares",
+      "title": "How this compares with other detectors",
+      "body": "Our cancel-anytime rule is the industry norm, not a special offer. [Originality.ai](https://originality.ai/pricing) states \"You may cancel your subscription anytime\" on its pricing page (as of 30 Dec 2026), and [Copyleaks](https://copyleaks.com/pricing) shows \"Cancel anytime\" beside its Personal plan (as of 30 Dec 2026). What differs between detectors is what the plans cost and include; our [pricing page](/pricing/) lists them plainly.",
       "items": [
         {
-          "title": "If a result looks wrong",
-          "body": "Tell us through the contact form what you checked and what the result was. We use reports like these to improve the classifier, and we answer whether the behavior looks like a fault."
-        },
+          "title": "Why we state it on its own page",
+          "body": "Cancellation and refund terms are part of the purchase decision, so they get their own page instead of a line in a FAQ."
+        }
+      ]
+    },
+    {
+      "id": "related-terms",
+      "title": "Where this fits",
+      "body": "This page supplements the Terms of Use, which govern the agreement as a whole. The free checker needs no plan and no payment, so none of this applies to it.",
+      "items": [
         {
-          "title": "Before you rely on a score",
-          "body": "Treat the percentage as one signal, not a verdict. Academic decisions in particular deserve a second opinion and a conversation, not a single probability score."
+          "title": "Free use",
+          "body": "The free AI detector runs in your browser with no account and no subscription to cancel. Questions about it go to the same [contact form](/contact/)."
         }
       ]
     }
   ],
-  "faq": [
-    {
-      "question": "Does cancelling delete my saved documents right away?",
-      "answer": "No. Your plan stays active until the end of the period you paid for, and saved documents stay within that. What happens to account data after the period ends follows the privacy policy, and you can ask for deletion through the contact form at any time."
-    },
-    {
-      "question": "How long does a refund take?",
-      "answer": "We review requests as fast as we can match them to the payment. Once approved, the refund goes back through Waffo to the card you paid with; how fast your bank posts it depends on the bank, usually within a few business days."
-    }
-  ]
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://aidetection.dev/refund/#webpage",
+        "url": "https://aidetection.dev/refund/",
+        "name": "Refund & Cancellation Policy | AI Detection",
+        "description": "How to cancel an AI Detection plan, when access ends, and how to request a refund through our contact form.",
+        "publisher": {
+          "@id": "https://aidetection.dev/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://aidetection.dev/#website"
+        },
+        "about": {
+          "@id": "https://aidetection.dev/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://aidetection.dev/#organization",
+        "name": "AI Detection",
+        "url": "https://aidetection.dev/"
+      }
+    ]
+  }
 }

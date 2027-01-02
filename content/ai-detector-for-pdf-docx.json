@@ -1,219 +1,205 @@
 {
-  "title": "AI Detector for PDF — Check a PDF Document, Free",
-  "description": "Upload a PDF or DOCX and check it for AI-style writing in your browser. Overall score plus sentence-level flags, free, no sign-up, text never uploaded.",
-  "h1": "AI Detector for PDF: Check a PDF Document for AI-Style Writing",
-  "heroText": "Upload a PDF or DOCX below and get an overall AI-probability percentage plus sentence-by-sentence flags for AI-style writing — in your browser, free, with no sign-up. The text is extracted and checked on your device; the file is never uploaded to a server.",
+  "title": "AI Detector for PDF & DOCX — Check a File in Your Browser | AI Detection",
+  "description": "Check a PDF, DOCX or TXT file for AI-written text without uploading it. The file is extracted and scored on your device, and you get one percentage plus flagged sentences.",
+  "h1": "AI Detector for PDF & DOCX Files",
+  "heroText": "Drop a PDF, DOCX or TXT file and see how much of it reads as AI-written. The file is opened and scored on your own device, so nothing is uploaded, and the result shows one overall percentage plus every sentence the checker flags. Free, with no sign-up.",
   "ctas": [
     {
-      "label": "Prefer to paste? Use the free AI detector",
-      "href": "/free-ai-detector/"
+      "label": "Check my file",
+      "href": "/ai-detector-for-pdf-docx/",
+      "primary": true
+    },
+    {
+      "label": "Paste text instead",
+      "href": "/free-ai-detector/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "detector",
-      "title": "The check runs right here",
-      "body": "This is the same browser detection engine as our [free AI detector](/free-ai-detector/), preset so the upload control is front and center: choose a PDF or DOCX and the page does the rest. If you'd rather not pick a file, pasting text into the box works too — both routes end at the same result. In a few seconds you get an overall percentage for the document and highlighting on the individual sentences that read most like AI writing.",
-      "items": [
+      "id": "how-a-file-check-works",
+      "title": "How a file check works",
+      "body": "Three steps, all inside the browser tab. The file itself never leaves your computer at any point.",
+      "steps": [
         {
-          "title": "Built for saved documents",
-          "body": "This variant exists because your text often lives in a file by the time you want to check it — an exported draft, a downloaded submission. Here the document is the starting point, not something you have to open, copy, and paste. That is the whole premise of an AI detector for PDF files: the saved document itself is the input, not a retyped copy of it."
+          "title": "Open the file",
+          "body": "Pick a PDF, DOCX or TXT from your device, or drag it in. The tool reads the file's text layer in the browser."
+        },
+        {
+          "title": "The text is scored",
+          "body": "The same on-device classifier that scores pasted text judges the whole document and returns one overall AI-probability percentage."
+        },
+        {
+          "title": "Read the flags",
+          "body": "Each sentence scored as likely AI-written is listed, so you can see where the pattern concentrates instead of trusting the headline number alone."
         }
       ]
     },
     {
-      "id": "upload-flow",
-      "title": "From file to score, step by step",
-      "body": "The flow is three steps, and none of them asks for an account or a fee. Choose or drop your PDF, DOCX, or TXT into the control above. The page extracts the text locally, then the same overall AI-probability percentage and sentence-level highlighting you'd get from a paste appear underneath. That's the whole run — no character limit, no sign-up standing between you and the result. It is what separates an AI detector for PDF documents from a paste-only checker: the file you already hold is the input.",
+      "id": "which-files-it-takes",
+      "title": "Files the checker can read",
+      "body": "The checker reads documents that carry real text. That covers most working files and rules out one common case.",
       "items": [
         {
-          "title": "1. Choose or drop your file",
-          "body": "Pick the document with the file control, or drag it onto the upload area. The tool handles the whole document in one run."
+          "title": "PDF with a text layer",
+          "body": "Any PDF produced by a word processor or exported digitally. Length limits follow your device, not a quota."
         },
         {
-          "anchor": "text-extraction",
-          "title": "2. Text is extracted on your device",
-          "body": "The page pulls the text out of the file in your browser before any analysis begins — nothing is sent anywhere."
+          "title": "DOCX and TXT",
+          "body": "Word documents and plain text files are read directly, formatting included where it carries text."
         },
         {
-          "title": "3. Read the result",
-          "body": "An overall percentage for the whole document, plus each sentence marked so you can see exactly which lines carried the score."
+          "title": "Scanned PDFs",
+          "body": "A scan is a picture of a page and holds no text layer, so there is nothing to extract. Run the text through a converter first, or check the typed text instead."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example: the same sheet, checked twice",
-      "body": "Numbers help, so here is what a run looks like end to end. Load this page, press **Use sample text** in the control above, and the sheet fills with a short passage that mixes plainly human sentences with a few machine-flavoured ones. Run the check: an overall percentage lands beside the text, and the sentences that carried it are marked in the margin, highest first. Now clear the sheet, upload your own PDF or DOCX, and compare the two results side by side. The sample is your calibration — it shows what a deliberately mixed passage scores before you lean on a number about your own work. Because the sample text is editable, you can rewrite one sentence in place and watch the margin move, which teaches the engine's taste faster than any explanation."
-    },
-    {
-      "id": "inside-docx",
-      "title": "What the reader sees inside a DOCX",
-      "body": "A DOCX is a zip archive, and the words live in one XML part of it: the document body. The extractor opens that archive inside your browser tab, walks the body paragraphs in order, and joins each paragraph's text runs into the lines it checks — no conversion service sits in between, which is one practical benefit of DOCX being an open standard ([ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)). Several familiar parts of a Word file live outside the body and are therefore not part of the check: running headers and footers, footnotes and endnotes, margin comments, and the revision history. If part of your argument lives in those, move it into the body before checking, or paste the passage in separately.",
+      "id": "free-vs-paid-file-checking",
+      "title": "How this compares with paid file scanners",
+      "body": "The paid suites also take file uploads — behind an account and a credit quota. The difference here is what happens to the file and what the check costs.",
       "items": [
         {
-          "title": "Tracked changes",
-          "body": "Inserted text is read; text struck out under track changes is not. The checked text is therefore close to the accepted version — for certainty, accept or reject the changes and save before you check."
-        },
-        {
-          "title": "Text boxes and captions",
-          "body": "Words sitting in floating boxes are part of the body file and do get read, though possibly out of visual order. Flow them into the main text if their placement matters to the reading."
+          "title": "What the paid suites add",
+          "body": "Both bundle a plagiarism checker with AI detection and keep scan history in your account: Originality.ai on Pro and above ([their pricing page](https://originality.ai/pricing), read 30 Dec 2026), Copyleaks across its plans ([its pricing page](https://copyleaks.com/pricing), read 30 Dec 2026). If you need source matching, that is what you would be paying for."
         }
-      ]
-    },
-    {
-      "id": "inside-pdf",
-      "title": "What the reader sees inside a PDF",
-      "body": "A PDF stores text as positioned glyphs on a page rather than as flowing paragraphs, and the open standard behind the format ([ISO 32000-2](https://www.iso.org/standard/63534.html)) lets each authoring tool choose the order it writes them in. The bundled reader walks every page, follows that writing order, and rebuilds lines from it. For a normal top-to-bottom document the reconstruction is exact; for a magazine-style layout with columns, sidebars or rotated captions it can braid neighbouring strands together. If a two-column paper comes back with interleaved sentences, that is the reading order, not the detector — paste the column text straight into the box for a clean second reading. Reading order aside, this step is what sets an AI detector for PDF tool apart from a paste box: it reads the artifact you will actually hand in, not a transcription of it.",
-      "items": [
-        {
-          "title": "Fonts and encodings",
-          "body": "Text set in standard fonts extracts cleanly. Rare custom encodings can shed odd characters; if the extracted preview looks garbled, copy the text from your PDF viewer and paste it instead."
-        },
-        {
-          "title": "Page order",
-          "body": "Pages are read front to back, cover page and appendices included, so the percentage describes the whole document — not only the chapters."
-        }
-      ]
-    },
-    {
-      "id": "pdf-vs-docx",
-      "title": "PDF or DOCX: which file should you check?",
-      "body": "When both exist — Word and its exported PDF — check the DOCX when you can. Its text arrives in paragraph order with no layout reconstruction, so what the engine reads is exactly what you wrote. The PDF is the right file when it is the only copy you hold, or when the version being handed in is itself a PDF and the checked text should be that version. Either way this AI detector for PDF and Word documents ends at the same engine and the same kind of result; the formats differ only in how faithfully the extracted text mirrors your draft.",
+      ],
       "table": {
-        "caption": "The same document, checked in each format",
-        "columns": ["", "DOCX", "PDF"],
+        "caption": "File checking: this tool against the paid suites, as their pricing pages state it (read 30 Dec 2026)",
+        "columns": [
+          "AI Detection",
+          "Originality.ai",
+          "Copyleaks"
+        ],
         "rows": [
-          { "cells": ["Where the text lives", "A structured archive of paragraphs", "Positioned text painted on pages"] },
-          { "cells": ["What is read", "Body paragraphs, in order", "The text layer, page by page"] },
-          { "cells": ["Layout surprises", "None — text comes out as written", "Columns and captions can interleave"] },
-          { "cells": ["Best when", "You still hold the source document", "The PDF is the copy being submitted"] }
-        ]
+          {
+            "cells": [
+              "Checking a file requires",
+              "Nothing — open it here",
+              "An account and credits"
+            ],
+            "status": "working",
+            "recordKey": "filecheck-aidetection",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://aidetection.dev/"
+          },
+          {
+            "cells": [
+              "Where the file goes",
+              "Stays on your device",
+              "Uploaded to their servers"
+            ],
+            "status": "working",
+            "recordKey": "filecheck-upload",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://aidetection.dev/"
+          },
+          {
+            "cells": [
+              "Cheapest paid tier",
+              "No paid tier needed to check files",
+              "Pro, $14.95/month"
+            ],
+            "status": "working",
+            "recordKey": "filecheck-price",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_051"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://originality.ai/pricing"
+          },
+          {
+            "cells": [
+              "Word allowance on that tier",
+              "No quota",
+              "200K words per month"
+            ],
+            "status": "working",
+            "recordKey": "filecheck-quota",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_051"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://copyleaks.com/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
       }
     },
     {
-      "id": "scanned-ocr",
-      "title": "Scanned pages, pictures and OCR",
-      "body": "A scan is a photograph of paper, and a photograph has no text layer to read. When the extractor opens such a file and finds nothing selectable, the page says so plainly instead of inventing a score — an honest empty result is worth more than a confident wrong one. The fix is to run the file through OCR first, in your PDF application or your scanner's own software, which adds a selectable text layer; bring the OCR'd copy back and the check runs normally. Expect the OCR pass to introduce small imperfections of its own — a wrong character here, a swallowed space there — so read the flagged sentences rather than trusting only the overall number.",
-      "items": [
-        {
-          "title": "How to tell before uploading",
-          "body": "Open the PDF and drag your cursor across a line. Letter-by-letter highlighting means a real text layer; a rubber-band box over the whole page means the sheet is a picture. That five-second test tells you whether an AI detector for PDF files can read the document at all."
-        }
-      ]
-    },
-    {
-      "id": "troubleshooting",
-      "title": "If a file will not check",
-      "body": "Failures surface in the same sheet as the tool, beside the file you chose — never hidden in a console or a popup. Three situations cover nearly everything, and each has the same way out: get the text into a form this AI detector for PDF page can read, whether that is an export, an OCR pass, or a paste.",
-      "items": [
-        {
-          "title": "The format is not supported",
-          "body": "The page reads PDF, DOCX and plain text, so files that land here are usually PAGES, ODT, RTF, old .doc files or a Google Docs shortcut. Export to PDF or DOCX — or save as plain text — and try again."
-        },
-        {
-          "title": "No readable text",
-          "body": "The file opened but carried no text layer, which almost always means a scan. Run OCR first, or copy the text out of the source and paste it."
-        },
-        {
-          "title": "A rare failure message",
-          "body": "Usually a damaged or password-protected file. Remove the password, re-save the document, and check again; if it still refuses, paste the text instead."
-        }
-      ]
-    },
-    {
-      "id": "long-documents",
-      "title": "Long documents: chapters, theses and reports",
-      "body": "There is no page cap and no word cap: the entire file is extracted and scored in one run, limited by your machine's patience rather than a server's quota. For a full thesis that means one percentage blending a literature review, methodology prose and several data-heavy chapters — useful as a first glance, blunt as a verdict. Read the flags the way an examiner would: a highlighted methods section written in uniform procedure sentences deserves less alarm than a highlighted paragraph of sweeping claims, and appendices built from tables often score strangely because fragments are not prose. A checker that stopped at a page limit would force exactly the fragmenting this page advises against, which is why this AI detector for PDF reader takes the whole file in one pass.",
-      "items": [
-        {
-          "title": "Checking chapter by chapter",
-          "body": "Export one chapter at a time when you want scores you can act on; a per-chapter figure locates the pattern far better than a document-wide average."
-        }
-      ]
-    },
-    {
-      "id": "before-you-submit",
-      "title": "A routine for the night before you submit",
-      "body": "Export late, check the export, revise the source. Editing the flagged sentences inside the PDF itself is wasted effort — the next export overwrites them — so every correction belongs in the document you author, with the checked file regenerated afterwards. The loop is short: fix two or three flagged sentences in the source, re-export, re-check, compare the margins. Two passes usually settle a draft, and because every run happens on your device the tenth check costs exactly what the first did: nothing.",
-      "items": [
-        {
-          "title": "Keep the checked export as a record",
-          "body": "The file you ran is the artifact you can point to later — the exact version the score describes."
-        }
-      ]
-    },
-    {
-      "id": "privacy",
-      "title": "Your file never leaves your device",
-      "body": "Both halves of the run — text extraction and detection — happen in your browser, on the same engine as the free tool. There is no server step where the file's text could land, so the document is not uploaded, stored, or logged anywhere. As with every page on this site, the claim is testable: load the page, disconnect from the network, and run a check. If it still completes, the analysis really did happen on your device.",
-      "items": [
-        {
-          "title": "Why that matters for a draft",
-          "body": "An unsubmitted thesis chapter or a colleague's unpublished manuscript shouldn't have to travel to a stranger's server just to get checked. Here it doesn't."
-        }
-      ]
-    },
-    {
-      "id": "limits",
-      "title": "What the score is — and what it must never be",
-      "body": "The percentage is a probability estimate, not proof of anything. False positives happen with genuinely human writing: formulaic academic prose, heavily structured essays, and non-native phrasing can all flag. A score alone must never be treated as evidence of misconduct — not for a student, not for anyone. Results on non-English documents are also outside what the tool is built for, so don't lean on a score for text it wasn't designed to read. The [students' guide](/ai-detector-for-students/) explains false positives and the full before-you-submit workflow in detail.",
-      "items": [
-        {
-          "title": "A second opinion, not a verdict",
-          "body": "If a decision affects a person's record or grade, this score is the beginning of an inquiry — a conversation, other evidence, the person's actual work — never its conclusion."
-        }
-      ]
-    },
-    {
-      "id": "who-its-for",
-      "title": "Who this page is for",
-      "body": "Two situations fit this tool. Students running a final pre-submission check: your draft is finished and exported as a PDF or DOCX, and you want to see which sentences look AI-ish before anyone else reads it — the [essay detector](/ai-detector-for-essays/) covers the same check from the writing side. Teachers screening submissions: drop in a document before reading it closely and use the sentence flags to decide where to look first — the [teachers' guide](/ai-detector-for-teachers/) walks through that workflow and what a flag does and doesn't justify.",
-      "items": [
-        {
-          "title": "Before anyone acts on a flag",
-          "body": "Whatever your role, read the false-positive explanation before treating a highlighted sentence as a finding. The score describes patterns, not authorship."
-        }
-      ]
-    },
-    {
-      "id": "try-it-yourself",
-      "title": "Check your document now",
-      "body": "The tool is at the top of this page. Choose or drop your PDF or DOCX, let the page extract the text on your device, and read the overall percentage and sentence flags a few seconds later. If your text is still in a document or a chat window rather than a file, paste it straight into the box — same engine, same result, same privacy. That is the whole routine of an AI detector for PDF check: drop the file, read the margin, revise the source."
+      "id": "when-to-check-a-file",
+      "title": "When a file check is the right check",
+      "body": "Paste when you have text in front of you. Open a file when the document is the thing under review: a draft before it goes to a supervisor, a submission before grading, a report before publishing. [The Turnitin guide](/turnitin-ai-detector/) covers how the platforms used in schools read files; [the essay checker page](/ai-detector-for-essays/) covers essay-length text in detail; and the [free detector](/free-ai-detector/) handles pasted text in the same tab."
     }
   ],
   "faq": [
     {
-      "question": "Does it work with scanned PDFs?",
-      "answer": "No. A scanned or image-only PDF is a picture of a page with no text layer, and the detector reads the text layer. The page will tell you plainly when a document can't be checked rather than returning a meaningless score — copy the text out of the source and paste it instead."
+      "question": "Is my PDF or Word document uploaded anywhere?",
+      "answer": "No. The text is extracted and scored in your browser, and the file stays on your device. The site's servers receive nothing from the check — not the file, not the text, not the score."
     },
     {
-      "question": "What file types are supported?",
-      "answer": "PDF, DOCX, and plain-text TXT files. Other formats aren't supported here — export to one of those three, or paste the text directly."
+      "question": "Why does my scanned PDF not work?",
+      "answer": "A scanned PDF is an image of a page, not text, so there is nothing for the checker to read. Run it through a PDF text converter first, then check the result here — the same applies to photographs of printed pages."
     },
     {
-      "question": "Is my file uploaded anywhere?",
-      "answer": "No. Extraction and detection both run in your browser, so the file's text never leaves your device. You can verify it: load the page, disconnect from the network, and the check will still complete."
+      "question": "How large a file can I check?",
+      "answer": "There is no quota and no sign-up. The practical ceiling is your device: a very large document takes longer to score on an older laptop or phone. A scanned image inside a PDF adds nothing but reading time."
     },
     {
-      "question": "Will the PDF and the DOCX of the same document score differently?",
-      "answer": "Usually by a little, not by a lot. The DOCX extract is the cleaner read — plain paragraphs in order — while the PDF extract rebuilds lines from page layout, which can nudge sentence boundaries. If the two numbers disagree strongly, paste the text straight in; a paste is the ground truth both files came from."
+      "question": "Does the file check give a different result from pasting the same text?",
+      "answer": "No. Both paths score the text with the same on-device classifier, so the same words return the same overall percentage and the same flagged sentences either way."
     },
     {
-      "question": "Does the check include comments, footnotes and headers?",
-      "answer": "No. Only the body text of the file is read. Footnotes, endnotes, running headers and reviewer comments live outside the body, so move anything you want checked into the body or paste it separately."
-    },
-    {
-      "question": "Can I check a Google Docs or Apple Pages file?",
-      "answer": "Not directly. Download or export the document as DOCX or PDF first, then check the export — that also guarantees the text you checked is the text a recipient will see."
-    },
-    {
-      "question": "Is there a file-size or page limit?",
-      "answer": "No artificial one. Extraction and analysis run on your device, so the practical ceiling is your browser's memory; a normal essay, report or thesis chapter sits comfortably inside it."
-    },
-    {
-      "question": "Why does a high percentage deserve a second look before anyone is accused?",
-      "answer": "Because the number describes statistical patterns, not authorship. Human writing flags regularly — formulaic coursework especially — so a high result is a reason to read the flagged sentences and ask questions, never by itself a reason to conclude anything about who wrote the text."
+      "question": "Can I check files without paying?",
+      "answer": "Yes. File checking is part of the free checker — open the file on this page and read the result. The paid plans exist for people who need report exports, batch file scans and saved history, not for basic checking."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Detector for PDF & DOCX",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (browser-based)",
+        "url": "https://aidetection.dev/ai-detector-for-pdf-docx/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my PDF or Word document uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The text is extracted and scored in your browser, and the file stays on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my scanned PDF not work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A scanned PDF is an image of a page, not text, so there is nothing for the checker to read. Convert it to text first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the file check give a different result from pasting the same text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both paths use the same on-device classifier, so the same words return the same score."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

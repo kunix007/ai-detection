@@ -1,53 +1,49 @@
 {
   "title": "Privacy Policy | AI Detection",
-  "description": "How AI Detection handles your data: text and files stay on your device, accounts and contact messages are stored only where the service needs them.",
+  "description": "What AI Detection collects: nothing from the text you check, because the scan runs on your device. Messages you send and billing records are handled as described here.",
   "h1": "Privacy Policy",
-  "heroText": "AI Detection is built so the private part of the job (your text and your files) never reaches a server. This page covers the small exceptions.",
+  "heroText": "The short version: the text you check never leaves your device, so the site has nothing to store from a scan.",
   "ctas": [],
   "sections": [
     {
-      "id": "on-your-device",
-      "title": "What never leaves your device",
-      "body": "The scan is local by design.",
+      "id": "your-text",
+      "title": "Your text and files",
+      "body": "Scoring happens in your browser. Pasted text and PDF, DOCX or TXT files are read and judged on your device and are not uploaded, logged or stored by the site.",
       "items": [
         {
-          "title": "Pasted text",
-          "body": "Text you paste into the checker is scored in your browser and is not transmitted, logged or stored anywhere."
+          "title": "No scan records",
+          "body": "The free checker keeps no history. Once you close the tab, the site has no copy of what you checked."
         },
         {
-          "title": "Files",
-          "body": "A PDF, DOCX or TXT file you open in the checker is read and extracted on your device. The site's servers never receive the file, a copy of it, or its name."
+          "title": "Site logs",
+          "body": "Like most websites, the hosting layer records basic technical request data (such as IP address and page requested) for security and uptime."
         }
       ]
     },
     {
-      "id": "what-is-stored",
-      "title": "What the site stores",
-      "body": "A few things have to live on the site's side of the connection.",
+      "id": "messages-and-billing",
+      "title": "Messages and billing",
+      "body": "The contact form keeps the messages visitors send so the owner can answer them. Paid subscriptions are processed by a payment provider, which holds the billing records the purchase requires.",
       "items": [
-        {
-          "title": "Paid accounts",
-          "body": "If you buy Pro or Studio, an account stores your sign-in details and the documents you choose to save, up to your plan's limit. Delete a saved document and it is gone."
-        },
-        {
-          "title": "Payments",
-          "body": "Payments are processed by Waffo. The site receives your plan and payment status, not your full card details."
-        },
         {
           "title": "Contact messages",
-          "body": "A message sent through the contact form is kept so it can be answered and acted on. Include only the details you are comfortable sharing."
+          "body": "Kept until the conversation is resolved, then deleted."
+        },
+        {
+          "title": "Billing data",
+          "body": "Held by the payment provider under its own privacy policy; the site does not store card details."
+        },
+        {
+          "title": "Deletion requests",
+          "body": "Write through the contact page and anything the site holds about you is removed."
         }
       ]
-    },
-    {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If this policy changes, the updated version is published on this page with a new date. Questions about it go through the contact form."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://aidetection.dev/privacy/"
+  }
 }

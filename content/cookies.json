@@ -1,49 +1,39 @@
 {
-  "title": "AI Detection Cookie Policy: What We Store and Why",
-  "description": "Which cookies AI Detection uses for sign-in and checkout, why the AI detector itself needs none of your text, and how to control cookies in your browser.",
+  "title": "Cookie Policy | AI Detection",
+  "description": "AI Detection uses only the cookies the site needs to run. No advertising cookies, no cross-site tracking, and no cookies set by the free checker itself.",
   "h1": "Cookie Policy",
-  "heroText": "",
+  "heroText": "The site keeps cookies to a minimum: essentials only, nothing for advertising.",
   "ctas": [],
   "sections": [
     {
-      "id": "no-cookies-needed",
-      "title": "Checking text needs no cookie",
-      "body": "You can use the free AI detector on the home page with cookies fully blocked. Your text is scored in your browser, so the overall probability score and every flagged sentence are computed on your device and never reach our servers.",
+      "id": "what-the-site-sets",
+      "title": "What the site sets",
+      "body": "Essential cookies only, used to keep the site working and, for signed-in paid accounts, to keep you signed in.",
       "items": [
         {
-          "title": "What this covers",
-          "body": "Pasted text and files you check, including the sentence-level results, stay in your browser. No cookie is set to store them, because they are never uploaded."
+          "title": "No advertising cookies",
+          "body": "The site runs no ad network and sets no marketing or cross-site tracking cookies."
         },
         {
-          "title": "Model updates",
-          "body": "When the on-device model version changes, we update this page if how the detector runs changes. The way you use the tool does not."
-        }
-      ]
-    },
-    {
-      "id": "cookies-we-use",
-      "title": "Cookies we do use",
-      "body": "The detector page itself sets no tracking or advertising cookies. Two situations do use cookies, both limited to what the feature needs.",
-      "items": [
-        {
-          "title": "Sign-in",
-          "body": "If you create an account for the paid plans, a sign-in cookie keeps you logged in. You can delete it by signing out."
+          "title": "No scan cookies",
+          "body": "The checker stores nothing about what you checked, on your device or elsewhere."
         },
         {
-          "title": "Checkout",
-          "body": "Payments run on Waffo, which sets its own cookies during checkout for fraud prevention. We never see those cookie contents; read the Waffo cookie notice at checkout."
+          "title": "Payment-provider cookies",
+          "body": "Checkout may set the cookies the payment provider needs to complete a purchase securely."
         }
       ]
     },
     {
       "id": "controlling-cookies",
       "title": "Controlling cookies",
-      "body": "Your browser lets you block or delete cookies per site, and the detector still works when you do. To ask us to delete account data connected to you, write to us through the [contact form](/contact/) and say which email the account uses."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If what we store changes, we update this page and its date. The rule that stays: text you check, with its sentence-level results, is processed on your device and never stored by us. For the wider picture of what data the site holds, read the [privacy policy](/privacy/)."
+      "body": "You can clear or block cookies in your browser settings at any time. Blocking the essential ones may stop sign-in and checkout from working; the free checker keeps working without them."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://aidetection.dev/cookies/"
+  }
 }
