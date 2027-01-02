@@ -1,5 +1,5 @@
 {
-  "title": "AI Detector for PDF & DOCX — Check a File in Your Browser | AI Detection",
+  "title": "Check a File in Your Browser | AI Detection",
   "description": "Check a PDF, DOCX or TXT file for AI-written text without uploading it. The file is extracted and scored on your device, and you get one percentage plus flagged sentences.",
   "h1": "AI Detector for PDF & DOCX Files",
   "heroText": "Drop a PDF, DOCX or TXT file and see how much of it reads as AI-written. The file is opened and scored on your own device, so nothing is uploaded, and the result shows one overall percentage plus every sentence the checker flags. Free, with no sign-up.",
@@ -98,7 +98,7 @@
             "cells": [
               "Cheapest paid tier",
               "No paid tier needed to check files",
-              "Pro, $14.95/month"
+              "Pro, $9.95/month"
             ],
             "status": "working",
             "recordKey": "filecheck-price",

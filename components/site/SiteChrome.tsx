@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
-import { uiStringsFor } from "../../lib/ui-strings";
+import { formatMessage, uiStringsFor } from "../../lib/ui-strings";
+import { AccountArea } from "../AccountArea";
 import { SiteEvents } from "../SiteEvents";
 import { OfferEvents } from "./OfferEvents";
 
@@ -13,11 +14,31 @@ function isCurrent(pathname: string, href: string) {
   return pathname === href || pathname === normalized;
 }
 
+/** The plan badge's words: a tier id from the pricing contract shown as the tier's own name. */
+function planDisplayName(planId: string): string {
+  const base = planId.replace(/-(yearly|annual)$/, "");
+  const names: Record<string, string> = { free: "Free", pro: "Pro", teams: "Teams" };
+  return names[base] ?? (planId === "free" ? "Free" : planId.charAt(0).toUpperCase() + planId.slice(1));
+}
+
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname() || currentPath || "/";
   const [open, setOpen] = useState(false);
   const t = uiStringsFor(config.language);
-  const links = config.nav ?? [];
+  const navLinks = config.nav ?? [];
+  const groupLinks = (config.navGroups ?? []).flatMap((group) => group.items);
+  const desktopLinks = navLinks
+    .filter((link) => link.href !== "/" && link.label !== config.brandName)
+    .concat(groupLinks);
+  const accountLabels: ComponentProps<typeof AccountArea>["labels"] = {
+    signIn: t.signIn,
+    comingSoon: t.comingSoon,
+    signOut: t.signOut,
+    manage: t.managePlan,
+    upgrade: t.upgrade,
+    account: t.accountMenu,
+    plan: (name) => formatMessage(t.accountPlan, { name }),
+  };
 
   return (
     <header className="site-header">
@@ -35,17 +56,16 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <span className="brand-word">{config.brandName}</span>
         </Link>
         <nav className="header-nav" aria-label={config.brandName}>
-          {links
-            .filter((link) => link.href !== "/" && link.label !== config.brandName)
-            .map((link) => {
-              const current = isCurrent(pathname, link.href);
-              return (
-                <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
-                  {link.label}
-                </Link>
-              );
-            })}
+          {desktopLinks.map((link) => {
+            const current = isCurrent(pathname, link.href);
+            return (
+              <Link key={link.href} href={link.href} aria-current={current ? "page" : undefined}>
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
+        <AccountArea className="header-account" labels={accountLabels} planName={planDisplayName} />
         <button
           type="button"
           className="menu-button"
@@ -58,7 +78,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       </div>
       {open ? (
         <nav id="site-menu" className="header-drawer" aria-label={config.brandName}>
-          {links.map((link) => {
+          {[...navLinks, ...groupLinks].map((link) => {
             const current = isCurrent(pathname, link.href);
             return (
               <Link
@@ -71,6 +91,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               </Link>
             );
           })}
+          <AccountArea layout="list" className="header-account-list" labels={accountLabels} planName={planDisplayName} />
         </nav>
       ) : null}
     </header>
@@ -102,6 +123,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         ))}
       </div>
       <div className="footer-base">
+        <p className="footer-copyright">© {config.brandName}</p>
         {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
         <p className="footer-credit">
           <a href="https://shipsite.ai" rel="noreferrer noopener">

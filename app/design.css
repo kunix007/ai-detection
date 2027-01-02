@@ -1,8 +1,9 @@
 /* AI Detection — the site's own look.
    One idea: the tool is a sheet of paper lying on a deep pine desk, and every
    score lives in the paper's right-hand margin, beside the sentence it marks.
-   The rest of the site is quiet: Besley for headings, Public Sans for reading,
-   rose used only where the tool answers (marks, progress, the one primary). */
+   The rest of the site is quiet: Source Serif 4 for headings, Atkinson
+   Hyperlegible for reading, rose used only where the tool answers (marks,
+   progress, the one primary). */
 
 :root {
   /* --text is the desk ink: one warm white serves the dark pine field; the
@@ -10,29 +11,44 @@
      whichever ground paints, per the cascade rule. */
   --desk: #0B2B26;
   --desk-deep: #082119;
-  --desk-ink: #F2F1EA;
+  --desk-ink: #F3F1EA;
   --text: var(--desk-ink);
+  --text-muted: var(--desk-muted);
+  --line: rgba(242, 241, 234, 0.35);
   --desk-muted: #A9BDB3;
-  --paper: #F8F7F1;
+  --paper: #F7F4EC;
   --paper-soft: #F0EEE4;
   --paper-line: #D8D4C6;
-  --ink: #22312B;
+  --ink: #1C1915;
   --ink-muted: #54655E;
   --field-line: #857F6B;
+  --surface: #163832;
+  --surface-alt: #0F332C;
   --secondary: #3F5D55;
-  --accent: #C2496F;
-  --accent-deep: #A93B5E;
-  --accent-press: #A4285C;
-  --rose-ink: #A4285C;
+  --accent: #B4234A;
+  --accent-deep: #8E1B3A;
+  --accent-press: #6E152E;
+  --rose-ink: #B4234A;
   --rose-bright: #E88FB0;
   --on-accent: #FFFFFF;
   --radius: 10px;
+  --radius-control: 8px;
   --radius-sm: 8px;
   --gap: 30px;
   --measure: 64ch;
   --edge: 1120px;
   --font-serif: var(--font-serif-loaded), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-sans-loaded), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Paper grounds alias the shared tokens to their own ink, so kit hints,
+   borders and controls read on cream the way they read on the desk. */
+.copy-band,
+.sheet,
+.ss-tool {
+  --text: var(--ink);
+  --text-muted: var(--ink-muted);
+  --line: var(--field-line);
 }
 
 *,
@@ -237,6 +253,31 @@ img {
   .header-bar {
     padding: 10px 18px;
     gap: 16px;
+  }
+}
+
+/* the header's account area: the desk's own colors, one obvious action */
+.header-account a:focus-visible,
+.header-account button:focus-visible,
+.header-account-list a:focus-visible,
+.header-account-list button:focus-visible {
+  outline: 3px solid var(--focus-ring, #F3C15A);
+  outline-offset: 2px;
+}
+.header-account-list {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(242, 241, 234, 0.2);
+  color: var(--desk-ink);
+}
+.header-account-list a,
+.header-account-list button {
+  color: var(--desk-ink);
+}
+@media (max-width: 480px) {
+  /* the drawer carries the account on narrow phones so the bar still fits */
+  .header-account {
+    display: none;
   }
 }
 
@@ -1604,6 +1645,10 @@ main {
   justify-content: space-between;
   font-size: 13.5px;
   color: var(--desk-muted);
+}
+.footer-copyright {
+  color: var(--desk-ink);
+  font-weight: 700;
 }
 .footer-note,
 .footer-credit {

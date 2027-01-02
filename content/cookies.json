@@ -1,39 +1,25 @@
 {
-  "title": "Cookie Policy | AI Detection",
-  "description": "AI Detection uses only the cookies the site needs to run. No advertising cookies, no cross-site tracking, and no cookies set by the free checker itself.",
+  "title": "Cookie Policy — AI Detection",
+  "description": "Cookie Policy for AI Detection: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "The site keeps cookies to a minimum: essentials only, nothing for advertising.",
+  "heroText": "This page states the cookie policy for AI Detection. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-the-site-sets",
-      "title": "What the site sets",
-      "body": "Essential cookies only, used to keep the site working and, for signed-in paid accounts, to keep you signed in.",
-      "items": [
-        {
-          "title": "No advertising cookies",
-          "body": "The site runs no ad network and sets no marketing or cross-site tracking cookies."
-        },
-        {
-          "title": "No scan cookies",
-          "body": "The checker stores nothing about what you checked, on your device or elsewhere."
-        },
-        {
-          "title": "Payment-provider cookies",
-          "body": "Checkout may set the cookies the payment provider needs to complete a purchase securely."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "controlling-cookies",
-      "title": "Controlling cookies",
-      "body": "You can clear or block cookies in your browser settings at any time. Blocking the essential ones may stop sign-in and checkout from working; the free checker keeps working without them."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://aidetection.dev/cookies/"
+    "dateModified": "2027-01-02"
   }
 }

@@ -296,7 +296,7 @@
     {
       "id": "free-vs-paid",
       "title": "What costs money here",
-      "body": "Ai detection here is free: checking text needs no account and has no stated cap on use — the check runs on your device, so it costs us nothing per use and costs you nothing ever. What a paid plan adds is convenience around the check: exportable reports, scanning many files in one batch, and scan history. [The plans page](/pricing/) lists prices and limits; [the about page](/about/) explains how the classifier works and who runs the site, and [contact](/contact/) reaches the owner directly if a result looks wrong."
+      "body": "Ai detection here is free: checking text needs no account, has no stated cap on use, and nothing to pay — the check runs in your browser, not on a metered service. What a paid plan adds is convenience around the check: exportable reports, scanning many files in one batch, and scan history. [The plans page](/pricing/) lists prices and limits; [the about page](/about/) explains how the classifier works and who runs the site, and [contact](/contact/) reaches the owner directly if a result looks wrong."
     },
     {
       "id": "plain-words",

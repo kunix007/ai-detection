@@ -1,19 +1,20 @@
 import type { ReactNode } from "react";
-import { Besley, Public_Sans } from "next/font/google";
+import { Atkinson_Hyperlegible, Source_Serif_4 } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import AnalyticsTags from "@/components/AnalyticsTags";
 import "./frame.css";
 import "./globals.css";
 import "./design.css";
 
-const serif = Besley({
+const serif = Source_Serif_4({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-serif-loaded",
 });
 
-const sans = Public_Sans({
+const sans = Atkinson_Hyperlegible({
   subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
   variable: "--font-sans-loaded",
 });
